@@ -1,11 +1,22 @@
 from collections.abc import Awaitable
 from datetime import date
-from typing import final
+from typing import Literal, NotRequired, TypedDict, final
 
 from typing_extensions import override
 
 from juriscraper.lib.string_utils import convert_date_string
 from juriscraper.OralArgumentSite import OralArgumentSite
+
+
+class Case(TypedDict):
+    url: str
+    docket: str
+    name: str
+    date: str
+    judge: NotRequired[str]
+    attorney: NotRequired[str]
+
+    created_date: NotRequired[str]  # TODO: only for the benefit of ca9 sorting
 
 
 class OralArgumentSiteLinear(OralArgumentSite):
@@ -17,7 +28,7 @@ class OralArgumentSiteLinear(OralArgumentSite):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.cases = []
+        self.cases: list[Case] = []
         self.status = None
 
     @override
@@ -49,10 +60,27 @@ class OralArgumentSiteLinear(OralArgumentSite):
     # optional getters below
 
     @final
-    def _get_optional_field_by_id(self, id):
-        if self.cases and id in self.cases[0]:
-            return [case[id] for case in self.cases]
-        return None
+    def _get_optional_field_by_id(
+        self, id: Literal["judge"] | Literal["attorney"]
+    ) -> list[str] | None:
+        if not self.cases:
+            return None
+
+        # The repetition below is done for the benefit of the type checker.
+        match id:
+            case "judge":
+                values = [case[id] for case in self.cases if "judge" in case]
+            case "attorney":
+                values = [
+                    case[id] for case in self.cases if "attorney" in case
+                ]
+
+        # If field omitted from any case, omit from all (return `None`)
+        # TODO: optional-ize type so that any present values are conserved.
+        if len(values) != len(self.cases):
+            return None
+
+        return values
 
     @final
     @override
