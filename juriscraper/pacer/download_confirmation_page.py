@@ -30,7 +30,7 @@ class DownloadConfirmationPage(BaseReport):
         ]:
             self.is_appellate = True
 
-    async def query(self, pacer_doc_id):
+    async def query(self, pacer_doc_id: str):
         """Query the "confirmation download page" endpoint and set the results
         to self.response.
 
