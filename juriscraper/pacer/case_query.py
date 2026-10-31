@@ -229,7 +229,7 @@ class CaseQuery(BaseDocketReport, BaseReport):
         self._metadata = data
         return data
 
-    async def query(self, pacer_case_id):
+    async def query(self, pacer_case_id: str):
         """Use a district court's PACER query function with a known case ID
 
         At the top of every district PACER court, there's a button that says,
