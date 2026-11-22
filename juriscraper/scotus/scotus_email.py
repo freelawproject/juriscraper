@@ -5,7 +5,7 @@ import re
 import sys
 from datetime import datetime
 from email.message import Message
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Never, TypedDict
 from urllib.parse import ParseResult, parse_qs, urlparse
@@ -29,7 +29,7 @@ from .scotus_docket_report_html import SCOTUSDocketReportHTML
 logger = make_default_logger()
 
 
-class SCOTUSEmailType(Enum):
+class SCOTUSEmailType(StrEnum):
     """
     Enum for the different types of emails that can be received from SCOTUS.
     """
@@ -70,7 +70,7 @@ class SCOTUSEmailData(TypedDict):
     UNKNOWN: None).
     """
 
-    email_type: str
+    email_type: SCOTUSEmailType
     followup_url: str
     email_datetime: datetime | None
     data: SCOTUSNotificationEmail | None
@@ -81,26 +81,11 @@ class SCOTUSDocketEntryEmailHandlingResult(TypedDict):
     Schema for result of handling SCOTUS docket entry emails.
     """
 
-    email_type: Literal["docket_entry"]
+    email_type: Literal[SCOTUSEmailType.DOCKET_ENTRY]
     data: Docket | dict[Never, Never]
 
 
-class SCOTUSConfirmationEmailHandlingResult(TypedDict):
-    """
-    Schema for result of handling SCOTUS confirmation emails.
-    """
-
-    email_type: Literal["confirmation"]
-    data: str
-
-
-SCOTUSEmailHandlingResult = (
-    SCOTUSDocketEntryEmailHandlingResult
-    | SCOTUSConfirmationEmailHandlingResult
-)
-
-
-class SCOTUSConfirmationResult(Enum):
+class SCOTUSConfirmationResult(StrEnum):
     """
     Enum for the possible results of attempting to confirm a subscription to
     SCOTUS emails.
@@ -128,6 +113,21 @@ class SCOTUSConfirmationResult(Enum):
     Should never appear in practice and exists only for future-proofing."""
 
 
+class SCOTUSConfirmationEmailHandlingResult(TypedDict):
+    """
+    Schema for result of handling SCOTUS confirmation emails.
+    """
+
+    email_type: Literal[SCOTUSEmailType.CONFIRMATION]
+    data: SCOTUSConfirmationResult
+
+
+SCOTUSEmailHandlingResult = (
+    SCOTUSDocketEntryEmailHandlingResult
+    | SCOTUSConfirmationEmailHandlingResult
+)
+
+
 class _SCOTUSConfirmationPageScraper:
     """
     Special-purpose scraper for parsing the subscription confirmation page for
@@ -146,7 +146,7 @@ class _SCOTUSConfirmationPageScraper:
         self.tree: HtmlElement | None = None
 
     @property
-    def data(self) -> str:
+    def data(self) -> SCOTUSConfirmationResult:
         """
         Determine the result of our attempt to confirm our subscription.
 
@@ -168,7 +168,7 @@ class _SCOTUSConfirmationPageScraper:
             or (script := script_tag.text_content()) is None
             or (match := re.search(r"true\)\s\{([^}]+)", script)) is None
         ):
-            return SCOTUSConfirmationResult.NoVerify.value
+            return SCOTUSConfirmationResult.NoVerify
 
         statement_body = match.group(1)
         visibility_calls = [
@@ -186,20 +186,20 @@ class _SCOTUSConfirmationPageScraper:
         )
 
         if confirmation_status == "badrequest":
-            return SCOTUSConfirmationResult.BadRequest.value
+            return SCOTUSConfirmationResult.BadRequest
         if confirmation_status == "fail":
-            return SCOTUSConfirmationResult.Failed.value
+            return SCOTUSConfirmationResult.Failed
         if confirmation_status == "noverifymessage":
-            return SCOTUSConfirmationResult.NoVerify.value
+            return SCOTUSConfirmationResult.NoVerify
         if confirmation_status == "linkexpired":
-            return SCOTUSConfirmationResult.LinkExpired.value
+            return SCOTUSConfirmationResult.LinkExpired
         if confirmation_status == "notfound":
-            return SCOTUSConfirmationResult.NotFound.value
+            return SCOTUSConfirmationResult.NotFound
         if confirmation_status == "duplicate":
-            return SCOTUSConfirmationResult.AlreadySubscribed.value
+            return SCOTUSConfirmationResult.AlreadySubscribed
         if confirmation_status == "ok":
-            return SCOTUSConfirmationResult.Success.value
-        return SCOTUSConfirmationResult.Unknown.value
+            return SCOTUSConfirmationResult.Success
+        return SCOTUSConfirmationResult.Unknown
 
     def _parse_text(self, text: str) -> None:
         """Parse raw HTML and store a lxml tree."""
@@ -251,7 +251,7 @@ class SCOTUSEmail:
             data = None
 
         return SCOTUSEmailData(
-            email_type=self.email_type.value,
+            email_type=self.email_type,
             followup_url=followup_url if followup_url is not None else "",
             email_datetime=self._parse_datetime(),
             data=data,
@@ -292,7 +292,7 @@ class SCOTUSEmail:
             scotus_docket_report_html = SCOTUSDocketReportHTML(self.court_id)
             scotus_docket_report_html._parse_text(response.text)
             return SCOTUSDocketEntryEmailHandlingResult(
-                email_type=self.email_type.value,
+                email_type=self.email_type,
                 data=scotus_docket_report_html.data,
             )
 
@@ -302,7 +302,7 @@ class SCOTUSEmail:
         )
         scotus_confirmation_page_scraper._parse_text(response.text)
         return SCOTUSConfirmationEmailHandlingResult(
-            email_type=self.email_type.value,
+            email_type=self.email_type,
             data=scotus_confirmation_page_scraper.data,
         )
 

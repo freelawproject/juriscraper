@@ -18,7 +18,7 @@ Features:
 -
 
 Changes:
--
+- Adopt `StrEnum` for enumerations in `scotus`.
 
 Fixes:
 -
