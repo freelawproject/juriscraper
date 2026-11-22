@@ -19,6 +19,7 @@ Features:
 
 Changes:
 - Adopt `StrEnum` for enumerations in `scotus`.
+- Adopt tagged dictionary approach for `SCOTUSEmailData`.
 
 Fixes:
 -

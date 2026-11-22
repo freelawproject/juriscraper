@@ -54,9 +54,9 @@ class SCOTUSNotificationEmail(TypedDict):
     entry_description: str
 
 
-class SCOTUSEmailData(TypedDict):
+class SCOTUSDocketEntryEmailData(TypedDict):
     """
-    Schema for data extracted from SCOTUS emails.
+    Schema for data extracted from SCOTUS docket entry emails.
 
     :ivar email_type: The type of email this data is extracted from.
     :ivar followup_url: The URL to perform the next action in the email flow
@@ -65,15 +65,57 @@ class SCOTUSEmailData(TypedDict):
     otherwise.
     :ivar email_datetime: The time (extracted from the "Date" email header) the
     email was sent.
-    :ivar data: The data extracted from the email. Type corresponds to
-    `email_type` (DOCKET_ENTRY: SCOTUSNotificationEmail; CONFIRMATION,
-    UNKNOWN: None).
+    :ivar data: The data extracted from the email.
     """
 
-    email_type: SCOTUSEmailType
+    email_type: Literal[SCOTUSEmailType.DOCKET_ENTRY]
     followup_url: str
     email_datetime: datetime | None
-    data: SCOTUSNotificationEmail | None
+    data: SCOTUSNotificationEmail
+
+
+class SCOTUSConfirmationEmailData(TypedDict):
+    """
+    Schema for data extracted from SCOTUS confirmation emails.
+
+    :ivar email_type: The type of email this data is extracted from.
+    :ivar followup_url: The URL to perform the next action in the email flow
+    (confirmation link for confirmation emails, case URL for docket entry
+    emails). Must be set if the email type is valid and must be an empty string
+    otherwise.
+    :ivar email_datetime: The time (extracted from the "Date" email header) the
+    email was sent.
+    :ivar data: Always None - present for compatibility reasons.
+    """
+
+    email_type: Literal[SCOTUSEmailType.CONFIRMATION]
+    followup_url: str
+    email_datetime: datetime | None
+    data: None  # TODO[interface-break]: remove
+
+
+class SCOTUSInvalidEmailData(TypedDict):
+    """
+    Schema for data extracted from invalid SCOTUS emails.
+
+    :ivar email_type: The type of email this data is extracted from.
+    :ivar followup_url: Always empty - present for compatibility reasons.
+    :ivar email_datetime: The time (extracted from the "Date" email header) the
+    email was sent.
+    :ivar data: Always None - present for compatibility reasons.
+    """
+
+    email_type: Literal[SCOTUSEmailType.INVALID]
+    followup_url: Literal[""]  # TODO[interface-break]: remove
+    email_datetime: datetime | None
+    data: None  # TODO[interface-break]: remove
+
+
+SCOTUSEmailData = (
+    SCOTUSDocketEntryEmailData
+    | SCOTUSConfirmationEmailData
+    | SCOTUSInvalidEmailData
+)
 
 
 class SCOTUSDocketEntryEmailHandlingResult(TypedDict):
@@ -235,27 +277,41 @@ class SCOTUSEmail:
         `None` if the email type is unknown or parsing fails.
         """
 
-        if self.email_type == SCOTUSEmailType.DOCKET_ENTRY:
-            _, followup_parse_result, __ = self._first_link_with_filename
-            followup_url = followup_parse_result.geturl()
-            data = SCOTUSNotificationEmail(
-                docket_number=self._parse_docket_number(),
-                case_name=self._parse_case_name(),
-                entry_description=self._parse_filing_name(),
-            )
-        elif self.email_type == SCOTUSEmailType.CONFIRMATION:
-            followup_url = self._parse_first_link()
-            data = None
-        else:
-            followup_url = None
-            data = None
+        email_datetime = self._parse_datetime()
 
-        return SCOTUSEmailData(
-            email_type=self.email_type,
-            followup_url=followup_url if followup_url is not None else "",
-            email_datetime=self._parse_datetime(),
-            data=data,
-        )
+        match self.email_type:
+            case SCOTUSEmailType.DOCKET_ENTRY:
+                _, followup_parse_result, __ = self._first_link_with_filename
+                followup_url = followup_parse_result.geturl()
+                return SCOTUSDocketEntryEmailData(
+                    email_type=SCOTUSEmailType.DOCKET_ENTRY,
+                    followup_url=followup_url
+                    if followup_url is not None
+                    else "",
+                    email_datetime=email_datetime,
+                    data=SCOTUSNotificationEmail(
+                        docket_number=self._parse_docket_number(),
+                        case_name=self._parse_case_name(),
+                        entry_description=self._parse_filing_name(),
+                    ),
+                )
+            case SCOTUSEmailType.CONFIRMATION:
+                followup_url = self._parse_first_link()
+                return SCOTUSConfirmationEmailData(
+                    email_type=SCOTUSEmailType.CONFIRMATION,
+                    followup_url=followup_url
+                    if followup_url is not None
+                    else "",
+                    email_datetime=email_datetime,
+                    data=None,
+                )
+            case SCOTUSEmailType.INVALID:
+                return SCOTUSInvalidEmailData(
+                    email_type=SCOTUSEmailType.INVALID,
+                    followup_url="",
+                    email_datetime=email_datetime,
+                    data=None,
+                )
 
     async def handle_email(
         self, timeout: float = 10.0
@@ -273,7 +329,8 @@ class SCOTUSEmail:
 
         :return: Result of handling the email.
         """
-        if self.email_type == SCOTUSEmailType.INVALID:
+        email_data = self.data
+        if email_data["email_type"] == SCOTUSEmailType.INVALID:
             raise TypeError("Unknown email type.")
 
         # The `followup_url` property is guaranteed to be present if the
@@ -282,17 +339,17 @@ class SCOTUSEmail:
             http2=True, follow_redirects=True
         ) as client:
             response = await client.get(
-                self.data["followup_url"],
+                email_data["followup_url"],
                 headers={"User-Agent": "Free Law Project"},
                 timeout=timeout,
             )
         response.raise_for_status()
 
-        if self.email_type == SCOTUSEmailType.DOCKET_ENTRY:
+        if email_data["email_type"] == SCOTUSEmailType.DOCKET_ENTRY:
             scotus_docket_report_html = SCOTUSDocketReportHTML(self.court_id)
             scotus_docket_report_html._parse_text(response.text)
             return SCOTUSDocketEntryEmailHandlingResult(
-                email_type=self.email_type,
+                email_type=SCOTUSEmailType.DOCKET_ENTRY,
                 data=scotus_docket_report_html.data,
             )
 
@@ -302,7 +359,7 @@ class SCOTUSEmail:
         )
         scotus_confirmation_page_scraper._parse_text(response.text)
         return SCOTUSConfirmationEmailHandlingResult(
-            email_type=self.email_type,
+            email_type=SCOTUSEmailType.CONFIRMATION,
             data=scotus_confirmation_page_scraper.data,
         )
 
