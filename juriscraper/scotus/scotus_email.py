@@ -345,23 +345,25 @@ class SCOTUSEmail:
             )
         response.raise_for_status()
 
-        if email_data["email_type"] == SCOTUSEmailType.DOCKET_ENTRY:
-            scotus_docket_report_html = SCOTUSDocketReportHTML(self.court_id)
-            scotus_docket_report_html._parse_text(response.text)
-            return SCOTUSDocketEntryEmailHandlingResult(
-                email_type=SCOTUSEmailType.DOCKET_ENTRY,
-                data=scotus_docket_report_html.data,
-            )
-
-        # The only remaining possibility is a confirmation email.
-        scotus_confirmation_page_scraper = _SCOTUSConfirmationPageScraper(
-            self.court_id
-        )
-        scotus_confirmation_page_scraper._parse_text(response.text)
-        return SCOTUSConfirmationEmailHandlingResult(
-            email_type=SCOTUSEmailType.CONFIRMATION,
-            data=scotus_confirmation_page_scraper.data,
-        )
+        match email_data["email_type"]:
+            case SCOTUSEmailType.DOCKET_ENTRY:
+                scotus_docket_report_html = SCOTUSDocketReportHTML(
+                    self.court_id
+                )
+                scotus_docket_report_html._parse_text(response.text)
+                return SCOTUSDocketEntryEmailHandlingResult(
+                    email_type=SCOTUSEmailType.DOCKET_ENTRY,
+                    data=scotus_docket_report_html.data,
+                )
+            case SCOTUSEmailType.CONFIRMATION:
+                scotus_confirmation_page_scraper = (
+                    _SCOTUSConfirmationPageScraper(self.court_id)
+                )
+                scotus_confirmation_page_scraper._parse_text(response.text)
+                return SCOTUSConfirmationEmailHandlingResult(
+                    email_type=SCOTUSEmailType.CONFIRMATION,
+                    data=scotus_confirmation_page_scraper.data,
+                )
 
     def _determine_email_type(self) -> SCOTUSEmailType:
         """Determine the type of the email (docket update/confirmation) based
@@ -403,37 +405,38 @@ class SCOTUSEmail:
 
         n_anchors = sum(1 for _ in self.tree.iterfind(".//a"))
 
-        if email_type == SCOTUSEmailType.DOCKET_ENTRY:
-            if self.message.get("Date") is None:
-                logger.error("Unable to find 'Date' header in email")
-                return
+        match email_type:
+            case SCOTUSEmailType.DOCKET_ENTRY:
+                if self.message.get("Date") is None:
+                    logger.error("Unable to find 'Date' header in email")
+                    return
 
-            if n_anchors < 2:
-                logger.error(
-                    "Unable to find at least two links in email body (should "
-                    "be case link and unsubscribe link); found %d",
-                    n_anchors,
-                )
-                return
+                if n_anchors < 2:
+                    logger.error(
+                        "Unable to find at least two links in email body (should "
+                        "be case link and unsubscribe link); found %d",
+                        n_anchors,
+                    )
+                    return
 
-            text = self.tree.text_content()
-            if self.TITLE_REGEX.match(text) is None:
-                logger.error(
-                    "Unable to find match for docket entry title regex in "
-                    "email"
-                )
-                return
+                text = self.tree.text_content()
+                if self.TITLE_REGEX.match(text) is None:
+                    logger.error(
+                        "Unable to find match for docket entry title regex in "
+                        "email"
+                    )
+                    return
 
-            self.email_type = email_type
-        elif email_type == SCOTUSEmailType.CONFIRMATION:
-            if n_anchors != 1:
-                logger.error(
-                    "Incorrect number of links in email body. Should be "
-                    "exactly one (confirmation link); found %d",
-                    n_anchors,
-                )
-                return
-            self.email_type = email_type
+                self.email_type = email_type
+            case SCOTUSEmailType.CONFIRMATION:
+                if n_anchors != 1:
+                    logger.error(
+                        "Incorrect number of links in email body. Should be "
+                        "exactly one (confirmation link); found %d",
+                        n_anchors,
+                    )
+                    return
+                self.email_type = email_type
 
     def _parse_datetime(self) -> datetime | None:
         """Extract the "Date" header in the notification email message into a
