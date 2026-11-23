@@ -4,6 +4,9 @@ Author: mlr
 """
 
 import datetime
+from datetime import date
+
+from typing_extensions import override
 
 from juriscraper.lib.html_utils import (
     get_table_column_links,
@@ -32,13 +35,16 @@ class Site(OralArgumentSite):
             "field_oa_hearing_date_value[max][date]=%s"
         ) % (start, end)
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list[str]:
         return get_table_column_links(self.html, 6)
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list[str]:
         return get_table_column_text(self.html, 3)
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list[str] | None:
         dockets = get_table_column_text(self.html, 2)
         # Handle case where "no results" message is put in table cell, see: ca10_example_2.html
         return (
@@ -47,7 +53,8 @@ class Site(OralArgumentSite):
             else dockets
         )
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list[date | None]:
         return [
             convert_date_string(ds)
             for ds in get_table_column_text(self.html, 4)
