@@ -7,6 +7,9 @@ import pathlib
 import sys
 import time
 import unittest
+from types import GenericAlias
+
+from pydantic import TypeAdapter
 
 from juriscraper.lib.importer import build_module_list
 from juriscraper.lib.string_utils import CaseNameTweaker
@@ -14,6 +17,7 @@ from juriscraper.lib.test_utils import (
     warn_generated_compare_file,
     warn_or_crash_slow_parser,
 )
+from juriscraper.OralArgumentSite import OralArgumentSiteItem
 
 
 class ScraperExampleTest(unittest.IsolatedAsyncioTestCase):
@@ -26,7 +30,9 @@ class ScraperExampleTest(unittest.IsolatedAsyncioTestCase):
         # Re-enable logging
         logging.disable(logging.NOTSET)
 
-    async def run_tests_on_module_str(self, module_str: str) -> None:
+    async def run_tests_on_module_str(
+        self, module_str: str, item_type_expectation: type | None = None
+    ) -> None:
         """Finds all the $module_example* files and tests them with the sample
         scraper.
         """
@@ -95,6 +101,21 @@ class ScraperExampleTest(unittest.IsolatedAsyncioTestCase):
                     f"{path.stem}{json_compare_extension}"
                 )
                 json_data = json.loads(site.to_json())
+
+                # If a type is specified for the iterable item, validate the
+                # generated content. Pydantic doesn't like validating against
+                # 3.11's `TypedDict`, so we skip on that version.
+                if (
+                    sys.version_info >= (3, 12)
+                    and item_type_expectation is not None
+                ):
+                    type_adapter = TypeAdapter(
+                        GenericAlias(list, (item_type_expectation,))
+                    )
+                    _ = type_adapter.validate_python(
+                        list(site), strict=True, extra="forbid"
+                    )
+
                 if json_path.is_file():
                     # Compare result with corresponding json file
                     with (
@@ -198,7 +219,9 @@ class ScraperExampleTest(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_scrape_oral_arg_example_files(self):
-        await self.run_tests_on_module_str("juriscraper.oral_args")
+        await self.run_tests_on_module_str(
+            "juriscraper.oral_args", OralArgumentSiteItem
+        )
 
     async def test_scrape_opinion_territories_example_files(self):
         await self.run_tests_on_module_str(
