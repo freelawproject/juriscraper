@@ -56,7 +56,7 @@ class Site(OpinionSiteLinear):
     def _process_html(self) -> None:
         for paragraph in self.html.xpath("//main//p"):
             text = " ".join(paragraph.text_content().split())
-            match = re.search(r"No[.\-]?\s*(\d{2})[-–]\s*(\d+)", text, re.I)
+            match = re.search(r"No[.\-]?\s*(\d{2})\s*[-–]\s*(\d+)", text, re.I)
             links = paragraph.xpath(".//a[contains(@href, '.pdf')]/@href")
             if not match or not links:
                 continue
@@ -65,7 +65,7 @@ class Site(OpinionSiteLinear):
             year = 2000 + short_year if short_year < 50 else 1900 + short_year
             docket = f"{short_year:02d}-{int(match.group(2)):02d}"
             summary = re.sub(
-                r"^No[.\-]?\s*\d{2}[-–]\s*\d+\s*(\(PDF\))?\s*[–-]?\s*",
+                r"^No[.\-]?\s*\d{2}\s*[-–]\s*\d+\s*(\(PDF\))?\s*[–-]?\s*",
                 "",
                 text,
                 flags=re.I,
@@ -84,13 +84,18 @@ class Site(OpinionSiteLinear):
             )
 
     async def _download_backwards(self, year: int) -> None:
+        # super()._download() always reads self.url, so keep the index URL intact
+        # across calls — otherwise the next year would re-fetch a year page.
+        index_url = self.url
         index_html = await super()._download()
         for card in self._get_cards(index_html):
             if str(year) in card.get("heading", ""):
                 self.url = card["link"]["url"]
                 self.html = await super()._download()
+                self.url = index_url
                 return
         self.html = None
+        self.url = index_url
 
     @override
     def extract_from_text(self, scraped_text: str) -> dict:
