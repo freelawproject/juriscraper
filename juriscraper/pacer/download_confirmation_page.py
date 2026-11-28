@@ -1,5 +1,6 @@
 import re
 from datetime import datetime
+from typing import TypedDict, Never
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import (
@@ -12,6 +13,15 @@ from .reports import BaseReport
 from .utils import is_pdf, make_doc1_url, make_docs1_url
 
 logger = make_default_logger()
+
+
+class DownloadConfirmationPageData(TypedDict):
+    document_number: str | None
+    docket_number: str | None
+    cost: str | None
+    billable_pages: str | None
+    document_description: str | None
+    transaction_date: datetime | None
 
 
 class DownloadConfirmationPage(BaseReport):
@@ -60,7 +70,7 @@ class DownloadConfirmationPage(BaseReport):
         self.parse()
 
     @property
-    def data(self):
+    def data(self) -> DownloadConfirmationPageData | dict[Never, Never]:
         """Get data back from the query for the matching document entry.
 
         :return: If lookup fails, an empty dict. Else, a dict containing the
