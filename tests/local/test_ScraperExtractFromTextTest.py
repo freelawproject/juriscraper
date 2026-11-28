@@ -2305,6 +2305,36 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.attorney_general.coloag": [
+            (
+                """FORMAL                         )
+OPINION                        )                No. 23-03
+                                                  )            October 26, 2023
+                      PHILIP J. WEISER                    )
+                       Attorney General
+            Jena Griswold, Secretary of State, requested this Formal Opinion under § 24-
+      31-101(1)(d)(IV), C.R.S.""",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2023-10-26",
+                        "date_filed_is_approximate": False,
+                        "judges": "Philip J. Weiser",
+                    }
+                },
+            ),
+            (
+                """FORMAL OPINION No. 26-01
+4/13/2026
+JOHN W. SUTHERS, Attorney General""",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2026-04-13",
+                        "date_filed_is_approximate": False,
+                        "judges": "John W. Suthers",
+                    }
+                },
+            ),
+        ],
     }
 
     def test_extract_from_text(self):
