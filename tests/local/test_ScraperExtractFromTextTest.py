@@ -2305,6 +2305,16 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.attorney_general.flaag": [
+            (
+                "Sincerely, James Uthmeier Attorney General [1] See Letter from Clay Yarborough, Fla. Senate, to James Uthmeier, Att'y Gen. of Fla.",
+                {"OpinionCluster": {"judges": "James Uthmeier"}},
+            ),
+            (
+                "Sincerely, Robert A. Butterworth Attorney General RAB/tjw",
+                {"OpinionCluster": {"judges": "Robert A. Butterworth"}},
+            ),
+        ],
     }
 
     def test_extract_from_text(self):
