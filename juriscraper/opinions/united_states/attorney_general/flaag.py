@@ -95,16 +95,17 @@ class Site(OpinionSiteLinear):
         if len(rows) >= 200:
             self.url = f"{base}&page=1"
             second_page = await super()._download()
-            for row in second_page.xpath(
-                "//tr[.//td[@headers='view-field-number-table-column']]"
-            ):
-                parent = row.getparent()
-                if parent is not None:
-                    parent.append(row)
+            bodies = self.html.xpath("//tbody")
+            if bodies:
+                for row in second_page.xpath(
+                    "//tr[.//td[@headers='view-field-number-table-column']]"
+                ):
+                    bodies[0].append(row)
+            self.url = base
 
     @override
     def extract_from_text(self, scraped_text: str) -> dict:
-        text = re.sub(r"\s+", " ", scraped_text[:3000])
+        text = re.sub(r"\s+", " ", scraped_text[:20000])
         match = re.search(
             r"Sincerely,\s*(.+?)\s+Attorney General\b", text, re.I
         )
