@@ -18,6 +18,9 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `massappct_u`, covering February 2008
+  onwards. The scraper returned no opinions after the site changed its
+  markup; that is fixed.
 -
 
 Changes:
