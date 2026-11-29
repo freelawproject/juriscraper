@@ -2,6 +2,8 @@ import pathlib
 import sys
 import time
 import unittest
+from pathlib import Path
+from typing import Protocol
 
 import jsondate3 as json
 import pydantic_core
@@ -10,10 +12,24 @@ from pydantic import BaseModel
 from juriscraper.lib.test_utils import warn_or_crash_slow_parser
 
 
+class _InformalParserProtocol(Protocol):
+    """`PacerParseTestCase` is used for a number of thing besides `BaseReport` this informal protocol specifies the requirements of the value."""
+
+    def __init__(self, court_id: str) -> None: ...
+    @property
+    def data(self) -> object: ...
+    def _parse_text(self, text: str) -> None: ...
+
+
 class PacerParseTestCase(unittest.TestCase):
     """A mixin to add a parsing test."""
 
-    def parse_files(self, path_root, file_ext, test_class):
+    def parse_files(
+        self,
+        path_root: Path,
+        file_ext: str,
+        test_class: type[_InformalParserProtocol],
+    ) -> None:
         """Can we do a simple query and parse?"""
         paths = sorted(pathlib.Path(path_root).rglob(file_ext))
         path_max_len = max(len(str(path)) for path in paths) + 2
@@ -38,11 +54,10 @@ class PacerParseTestCase(unittest.TestCase):
 
             # Does the metadata function work too? It usually, but not always,
             # gets called by report.data
-            try:
-                _ = report.metadata
-            except AttributeError:
+            if hasattr(report, "metadata"):
                 # Some reports don't have this method.
-                pass
+                _ = report.metadata
+
             data = report.data
             if isinstance(data, BaseModel) or (
                 isinstance(data, list)
