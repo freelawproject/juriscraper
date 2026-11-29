@@ -3,6 +3,7 @@ CourtID:	ca6
 Court Contact:	WebSupport@ca6.uscourts.gov
 """
 
+from datetime import date
 from urllib.parse import urljoin
 
 from typing_extensions import override
@@ -48,18 +49,25 @@ class Site(OpinionSiteLinear):
         "WDH": "Whitney D. Hermandorfer",  # July 17, 2025
     }
     bap_scraper = False
+    # "Only published opinions issued since January 1, 2000 and unpublished
+    # opinions issued since October 1, 2004 appear on this system"
+    first_opinion_date = date(2000, 1, 1)
+    days_interval = 7
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
         self.url = "http://www.opn.ca6.uscourts.gov/opinions/opinions.php"
         self.should_have_results = True
+        self.make_backscrape_iterable(kwargs)
 
     @override
     def _process_html(self) -> None:
-        for row in self.html.xpath("//table/tr[not(th)]"):
+        # skips headers and the "No Opinions were found" placeholder row
+        for row in self.html.xpath("//table/tr[td/a]"):
             filename = row.xpath("td[1]/a/text()")[0].lower()
-            lower_court = row.xpath("td[4]/font/text()")[0]
+            # some old rows have no lower court
+            lower_court = row.xpath("string(td[4]/font)")
 
             # other entities that appeal to `ca6`: FCC, BIA
             if "District" in lower_court:
@@ -87,7 +95,8 @@ class Site(OpinionSiteLinear):
             else:
                 status = "Unknown"
 
-            panel_initials = row.xpath("td[5]/text()")[0]
+            # empty for the oldest opinions
+            panel_initials = row.xpath("string(td[5])")
 
             self.cases.append(
                 {
@@ -101,6 +110,26 @@ class Site(OpinionSiteLinear):
                 }
             )
 
+    @override
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Query the opinions date search for the given range
+
+        The search form posts to the same URL and returns the same tables
+        as the "last 10 days" page used by the regular scraper
+
+        :param dates: (start, end) tuple, both inclusive
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        self.method = "POST"
+        self.parameters = {
+            "FROMDATE": start.strftime("%m/%d/%Y"),
+            "TODATE": end.strftime("%m/%d/%Y"),
+        }
+        self.html = await self._download()
+        self._process_html()
+
     def parse_judges(self, initials: str) -> str:
         """Parse judge initials into full names
 
@@ -109,7 +138,7 @@ class Site(OpinionSiteLinear):
         """
         judges = ""
 
-        for initial in initials.split(","):
+        for initial in filter(None, initials.split(",")):
             judge = self.initials_to_judges.get(initial.strip())
             if not judge:
                 logger.info("No judge name for initial %s", initial)
