@@ -18,7 +18,7 @@ Features:
 -
 
 Changes:
--
+- `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
 
 Fixes:
 -
