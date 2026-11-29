@@ -18,6 +18,10 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- `ala` and `alacivapp` can backscrape the archived release lists of May
+  2014 to May 2023 when the backscrape arguments are dates; page numbers
+  keep selecting pages of the current API. The case name and docket number
+  of the archived opinions come from `extract_from_text`.
 -
 
 Changes:
