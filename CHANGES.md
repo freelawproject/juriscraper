@@ -21,6 +21,9 @@ Features:
 -
 
 Changes:
+- `ca11_p` and `ca11_u` backscrapers take a `backscrape_start` /
+  `backscrape_end` date range instead of walking the whole listing by
+  offset. `ca11_u` was requesting the published opinions listing.
 -
 
 Fixes:
