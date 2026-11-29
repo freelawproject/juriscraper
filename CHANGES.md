@@ -15,6 +15,9 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+- Add a date-range backscraper to the `calctapp*` districts. It reads the
+  review-granted opinions listing, which goes back to 2001; opinions where
+  review was not granted can't be backscraped.
 -
 
 Changes:
