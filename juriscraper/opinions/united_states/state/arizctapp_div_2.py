@@ -8,14 +8,22 @@ History:
     2014-07-23: Created by Andrei Chelaru
     2021-12-10: URL changed to recent opinions page, satsuki-chan
     2026-10-28: Updated for redesigned recent opinions page. See #2367
+    2026-11-29: Added backscraper using the court's public cases API
 """
 
+import json
 import re
+from datetime import date, datetime, timedelta
+from urllib.parse import urlencode
 
+import httpx
 from lxml.html import HtmlElement
 from typing_extensions import override
 
-from juriscraper.AbstractSite import logger
+from juriscraper.AbstractSite import (
+    UnexpectedRequestResponseException,
+    logger,
+)
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.opinions.united_states.state import ariz
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
@@ -23,6 +31,17 @@ from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 class Site(OpinionSiteLinear):
     extract_from_text = ariz.Site.extract_from_text
+    # Documented at https://www.appeals2.az.gov/api-readme.md
+    api_url = "https://www.appeals2.az.gov/api/cases"
+    # Oldest opinion with a document in the API
+    first_opinion_date = datetime(2002, 7, 30)
+    # Every interval downloads the cases of the whole lookback window, so
+    # use big intervals to make fewer and lighter requests
+    days_interval = 365
+    # The API filters by the date the appeal was filed, not by the date the
+    # opinion was published. Over 99% of opinions are published within 5
+    # years of the appeal's filing
+    lookback_days = 5 * 365
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -31,6 +50,7 @@ class Site(OpinionSiteLinear):
         self.url = "https://www.appeals2.az.gov/RecentOpinionsHTML.php"
         self.cases = []
         self.should_have_results = True
+        self.make_backscrape_iterable(kwargs)
 
     @override
     def _process_html(self) -> None:
@@ -64,6 +84,74 @@ class Site(OpinionSiteLinear):
                     "docket": links[0].text_content().strip(),
                     "url": links[0].get("href"),
                     "summary": " ".join(summary.split()),
+                    "status": "Published",
+                }
+            )
+
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Collect the opinions published in the date range from the API
+
+        The API can only be filtered by the appeal's filing date, so request
+        the cases filed up to `lookback_days` before the range and keep the
+        opinions published inside it
+
+        :param dates: (start, end) tuple, both inclusive
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        params = {
+            "from_date": start - timedelta(days=self.lookback_days),
+            "to_date": end,
+            # A single request streaming a JSON object per line. The paginated
+            # mode needs around 50 requests for a range, which triggers the
+            # API's rate limit
+            "format": "ndjson",
+        }
+        url = f"{self.api_url}?{urlencode(params)}"
+        logger.info("Now downloading case page at: %s", url)
+        # Prevents the regular scraper from running in parse()
+        self.downloader_executed = True
+        await self._request_url_get(url)
+        self._post_process_response()
+        response = self.request["response"]
+        if not isinstance(response, httpx.Response):
+            raise UnexpectedRequestResponseException
+        cases = [
+            json.loads(line) for line in response.text.splitlines() if line
+        ]
+        self._process_api_cases(cases, start, end)
+
+    def _process_api_cases(self, cases: list, start: date, end: date) -> None:
+        """Parse the API cases, keeping opinions published in the range
+
+        :param cases: the case objects returned by the API
+        :param start: first published date to collect
+        :param end: last published date to collect
+        :return: None
+        """
+        for case in cases:
+            published = case["published_date"]
+            url = case["decision_document"]
+            # Memorandum decisions and orders are not collected by the
+            # regular scraper either
+            if case["decision_type"] != "Opinion" or not (published and url):
+                continue
+            # "2017-08-16T00:00:00-07:00"
+            published = published[:10]
+            if not start <= date.fromisoformat(published) <= end:
+                continue
+            self.cases.append(
+                {
+                    "name": self._case_name(
+                        " ".join(case["case_title"].split())
+                    ),
+                    "date": published,
+                    "docket": case["case_number"],
+                    "url": url,
+                    "summary": " ".join(
+                        (case["issues_summary"] or "").split()
+                    ),
                     "status": "Published",
                 }
             )
