@@ -18,6 +18,9 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `mo` and `moctapp_*`, covering 1997
+  onwards. Opinions without an "Overview/Summary" link, which were skipped,
+  are now collected.
 -
 
 Changes:
