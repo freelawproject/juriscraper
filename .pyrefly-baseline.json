@@ -1564,13 +1564,6 @@
     },
     {
       "column": 20,
-      "path": "juriscraper/opinions/united_states/state/va.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 20,
       "path": "juriscraper/opinions/united_states/state/vactapp_p.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
