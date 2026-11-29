@@ -18,6 +18,8 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `ca6`, covering published opinions from
+  2000 and unpublished ones from October 2004.
 -
 
 Changes:
