@@ -21,6 +21,8 @@ Changes:
 -
 
 Fixes:
+- `lactapp_4` returned no opinions after the site was redesigned. Its
+  backscraper reaches back to February 2016.
 -
 
 ## 4.0.6 - 2026-11-26
