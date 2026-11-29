@@ -6,6 +6,8 @@ Author: William Palin
 Court Contact: SJCReporter@sjc.state.ma.us (617) 557-1030
 Reviewer:
 Date: 2020-02-27
+History:
+ - 2026-11-29: Updated row parsing to the current markup; added backscraper
 """
 
 from datetime import date, timedelta
@@ -13,11 +15,19 @@ from urllib.parse import urlencode
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    # oldest release date available in 128archive.com
+    first_opinion_date = date(2008, 2, 25)
+    days_interval = 30
+    # the search returns every result in a single page up to this size;
+    # a month has around 150 dispositions
+    page_size = 1000
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.case_date = date.today()
@@ -26,6 +36,7 @@ class Site(OpinionSiteLinear):
         self.url = self.make_url()
         self.court_id = self.__module__
         self.expected_content_types = ["text"]
+        self.make_backscrape_iterable(kwargs)
 
     def make_url(self) -> str:
         """Build the urls to query
@@ -52,7 +63,7 @@ class Site(OpinionSiteLinear):
             ("SortOrder", ""),
             ("CurrentPageNo", "1"),
             ("Pages", "1"),
-            ("PageSize", "100"),
+            ("PageSize", str(self.page_size)),
         )
         return f"{self.base}/?{urlencode(self.parameters)}"
 
@@ -62,17 +73,43 @@ class Site(OpinionSiteLinear):
 
         :return: None
         """
-        for row in self.html.xpath("//div[@data-rowtype]"):
-            docket, name, date = row.xpath(
-                ".//div[@class='col-md-7 font-bold']/text()"
+        html = self.html
+        if html is None:
+            return
+
+        rows = html.xpath("//li[@data-rowtype]")
+        if len(rows) >= self.page_size:
+            logger.error(
+                "massappct_u: got %s rows, results may be truncated. "
+                "Use a smaller date range",
+                len(rows),
+            )
+
+        for row in rows:
+            name, docket, release_date = row.xpath(
+                ".//div[@class='col-md-9 font-bold']/text()"
             )
             path = row.xpath(".//div/div/a/@href")[0]
             self.cases.append(
                 {
-                    "date": date.strip(),
+                    "date": release_date.strip(),
                     "docket": docket.strip(),
                     "name": titlecase(name.strip()),
                     "url": path,
                     "status": "Unpublished",
                 }
             )
+
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Query the release date range and parse the results
+
+        :param dates: (start, end) date tuple
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        self.case_date = end
+        self.backwards_days = (end - start).days
+        self.url = self.make_url()
+        self.html = await self._download()
+        self._process_html()
