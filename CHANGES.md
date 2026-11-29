@@ -27,6 +27,14 @@ Features:
   of the archived opinions come from `extract_from_text`.
 - `ca3_p`, `ca3_u` and `lactapp_1` get the case name from `extract_from_text`,
   since their backscraper sources don't have it.
+- Add date-range backscrapers to `ca7` (1999 onwards), `ca10` (2007
+  onwards; the status comes from `extract_from_text`), `cafc` (2004
+  onwards), `cadc` / `cadc_u` / `cadc_pi`, `cit` (2010 onwards), `uscfc` and
+  `uscfc_vaccine` (from govinfo, 2014 onwards), `ind` / `indctapp` / `indtc`
+  (2005 onwards), `mo` and `moctapp_*` (1997 onwards), `ri` (1999 onwards),
+  `delaware` and the modules that inherit from it (1998 onwards), `dc`
+  (1998 onwards), `arizctapp_div_2` (2002 onwards) and `massappct_u` (2008
+  onwards).
 
 Changes:
 - `ca11_p` and `ca11_u` backscrapers take a date range instead of walking
@@ -43,6 +51,9 @@ Fixes:
 - `ca11_u` backscraper requested the published opinions listing.
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned.
+- `massappct_u` returned no opinions after the site changed its markup.
+- `dc` skipped documents with an upper case `.PDF` extension.
+- `mo` skipped opinions without an "Overview/Summary" link.
 
 ## 4.0.6 - 2026-11-26
 
