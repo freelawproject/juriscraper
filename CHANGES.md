@@ -18,6 +18,8 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add date-range backscrapers to `ind`, `indctapp` (both 2005 onwards) and
+  `indtc` (2009 onwards). Case names in all upper case are title cased.
 -
 
 Changes:

@@ -7,23 +7,36 @@ Reviewer: mlr
 History:
     2014-09-03: Created by Jon Andersen
     2025-07-09: Updated bt luism add new fields for lower court details and judge names
+    2026-11-29: Added backscraper over the search API date filters
 """
+
+from datetime import date, timedelta
+from urllib.parse import urlencode
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
+from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
     page_court_id = "9510"
+    search_url = "https://public.courts.in.gov/Decisions/api/Search"
+    # The search API returns at most this many rows, most recent first
+    max_results = 251
+    # Oldest opinion served by the search API
+    first_opinion_date = date(2005, 6, 7)
+    days_interval = 30
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
         self.court_name = "Supreme Court"
         self.status = "Published"
-        self.url = f"https://public.courts.in.gov/Decisions/api/Search?courtId={self.page_court_id}"
+        self.url = f"{self.search_url}?courtId={self.page_court_id}"
         self.should_have_results = True
+        self.make_backscrape_iterable(kwargs)
 
     @override
     def _process_html(self) -> None:
@@ -54,9 +67,14 @@ class Site(OpinionSiteLinear):
                 else ""
             )
 
+            name = case["style"]
+            if name.isupper():
+                # records up to early 2017 have all caps names
+                name = titlecase(name).replace("Idcs", "IDCS")
+
             self.cases.append(
                 {
-                    "name": case["style"],
+                    "name": name,
                     "docket": case["caseNumber"],
                     "date": case["date"],
                     "url": f"https://public.courts.in.gov/Decisions/{case['opinionUrl']}",
@@ -68,6 +86,34 @@ class Site(OpinionSiteLinear):
                     "per_curiam": case.get("opinion").get("perCuriam"),
                 }
             )
+
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Scrape the opinions filed in a date range
+
+        Memorandum decisions are excluded by the API unless
+        `showMemorandum=true` is sent, same as in the regular scrape
+
+        :param dates: (start_date, end_date) tuple
+        :return None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        params = {
+            "courtId": self.page_court_id,
+            "fromDate": start.strftime("%m/%d/%Y"),
+            "toDate": end.strftime("%m/%d/%Y"),
+        }
+        self.url = f"{self.search_url}?{urlencode(params)}"
+        self.html = await self._download()
+
+        if len(self.html) >= self.max_results and start < end:
+            # Results were truncated; split the range in halves
+            middle = start + (end - start) // 2
+            await self._download_backwards((start, middle))
+            await self._download_backwards((middle + timedelta(days=1), end))
+            return
+
+        self._process_html()
 
     @staticmethod
     def clean_judge_name(name: str) -> str:
