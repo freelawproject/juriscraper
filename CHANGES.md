@@ -18,6 +18,8 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `ca9_p` (2005 onwards) and `ca9_u` (last
+  six months only, which is all the court's memoranda listing serves).
 -
 
 Changes:
