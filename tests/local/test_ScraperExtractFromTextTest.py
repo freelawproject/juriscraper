@@ -1790,6 +1790,34 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
+        "juriscraper.opinions.united_states.federal_appellate.ca3_p": [
+            # https://www2.ca3.uscourts.gov/opinarch/172481np.pdf
+            (
+                "                                                          NOT PRECEDENTIAL\n\n                 UNITED STATES COURT OF APPEALS\n                      FOR THE THIRD CIRCUIT\n                           ___________\n\n                               No. 17-2481\n                               ___________\n\n\n                            DIANE R. GOCHIN,\n                                      Appellant\n\n                                     v.\n\n   JUDGE RICHARD P. HAAZ, Individually and in his Official Capacity;\nPAUL C. TROY, ESQ., Individually and in his Capacity as Officer of the Court;\n   RANDEE FELDMAN, ESQ., Individually and in her Official Capacity\n        as an Officer of the Court; COUNTY OF MONTGOMERY;\n  JUDGE WILLIAM J. FURBER, Individually and in his Official Capacity;\n      MONTGOMERY COUNTY COURT OF COMMON PLEAS;\n       PENNSYLVANIA SUPREME COURT; JANE/JOHN DOES\n\n                 ____________________________________\n\n               On Appeal from the United States District Court\n                  for the Eastern District of Pennsylvania\n                        (E.D. Pa. No. 2-16-cv-05359)\n                 District Judge: Honorable Paul S. Diamond\n                ____________________________________",
+                {
+                    "OpinionCluster": {
+                        "case_name": "Diane R. Gochin v. Judge Richard P. Haaz"
+                    },
+                    "Docket": {
+                        "case_name": "Diane R. Gochin v. Judge Richard P. Haaz"
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.federal_appellate.ca3_u": [
+            # https://www2.ca3.uscourts.gov/opinarch/172893np.pdf
+            (
+                "                                                     NOT PRECEDENTIAL\n                        UNITED STATES COURT OF APPEALS\n                             FOR THE THIRD CIRCUIT\n                                  _____________\n\n                                       No. 17-2893\n                                      _____________\n\n                      ACE AMERICAN INSURANCE COMPANY\n\n                                             v.\n\n                                ANTHONY GUERRIERO,\n                                                 Appellant\n                                   _____________\n\n                     On Appeal from the United States District Court\n                             for the District of New Jersey\n                                (D.C. No. 2-17-cv-00820)\n                         District Judge: Hon. Claire C. Cecchi\n                                   _______________\n",
+                {
+                    "OpinionCluster": {
+                        "case_name": "Ace American Insurance Company v. Anthony Guerriero"
+                    },
+                    "Docket": {
+                        "case_name": "Ace American Insurance Company v. Anthony Guerriero"
+                    },
+                },
+            ),
+        ],
         "juriscraper.opinions.united_states.federal_appellate.ca5": [
             (
                 "         United States Court of Appealsfor the Fifth Circuit____________United States Court of AppealsFifth CircuitNo. 25-30051Summary Calendar                                  FILED____________                                August 26, 2025Lyle W. CayceUnited States of America,                                                          ClerkPlaintiff—Appellee,versus Bobby Glenn Wall, Jr.,Defendant—Appellant.______________________________ Appeal from the United States District Court for the Middle District of Louisiana USDC No. 3:24-CR-20-2 ______________________________ Before Jones, Richman, and Duncan, Circuit Judges.Per Curiam: *Bobby Glenn Wall, Jr. pleaded guilty to the distribution of childpornography. He was sentenced above the advisory guidelines to 192 monthsof imprisonment and 15 years of supervised release. Wall challenges thesubstantive reasonableness of his sentence.",
