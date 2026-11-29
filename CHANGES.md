@@ -15,13 +15,34 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
--
+- Add backscrapers that take a `backscrape_start` / `backscrape_end` date
+  range to `cavc` (2000 onwards), `ca6` (2000 onwards; unpublished from
+  October 2004), `ca9_p` (2005 onwards), `ca3_p` / `ca3_u` (reliable from
+  mid-2015), `va` (1995 onwards), `lactapp_1` (docket years 2006 onwards)
+  and the `calctapp*` districts (review-granted published opinions, 2001
+  onwards).
+- `ala` and `alacivapp` can backscrape the archived release lists of May
+  2014 to May 2023 when the backscrape arguments are dates; page numbers
+  keep selecting pages of the current API. The case name and docket number
+  of the archived opinions come from `extract_from_text`.
+- `ca3_p`, `ca3_u` and `lactapp_1` get the case name from `extract_from_text`,
+  since their backscraper sources don't have it.
 
 Changes:
--
+- `ca11_p` and `ca11_u` backscrapers take a date range instead of walking
+  the whole listing by offset.
+- `ca9_u` can only backscrape the last six months, which is all that the
+  court's memoranda listing serves.
+- `va` collects consolidated cases, which were skipped.
 
 Fixes:
--
+- `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
+  times, and returned its cases each time, when a year of results fit in a
+  single page. Date bounds of `backscrape_over_paginated_results` are now
+  inclusive.
+- `ca11_u` backscraper requested the published opinions listing.
+- `lactapp_3` and `lactapp_4` returned no opinions after their sites were
+  redesigned.
 
 ## 4.0.6 - 2026-11-26
 
