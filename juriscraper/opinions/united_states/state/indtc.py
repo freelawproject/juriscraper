@@ -9,6 +9,7 @@ History:
 """
 
 import re
+from datetime import date
 
 from typing_extensions import override
 
@@ -18,6 +19,7 @@ from juriscraper.OpinionSite import ExtractedMetaData
 
 class Site(ind.Site):
     page_court_id = "9550"
+    first_opinion_date = date(2009, 12, 17)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
