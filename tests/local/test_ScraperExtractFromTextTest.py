@@ -1228,6 +1228,38 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.state.lactapp_1": [
+            (
+                # https://lafcca.hosted2.civiclive.com/common/pages/GetFile.ashx?key=RVMDALms
+                "                                STATE OF LOUISIANA\n\n                                  COURT OF APPEAL\n\n                                    FIRST CIRCUIT\n\n                                    2017 CA 0050\n\n                         RICKY PATRICK, BY AND THROUGH\n                            GLENN PATRICK HIS AGENT\n\n                                        VERSUS\n\n                    J. PATRICK, INC. MACHINE, PUMP &\n              FABRICATION, MELISA PATRICK AND DALE PATRICK\n\n\n                                          Judgment Rendered:         NOV O 1 2017\n\n                                      ******\n                  On Appeal from the Eighteenth Judicial District Court\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2017-11-01",
+                        "date_filed_is_approximate": False,
+                        "case_name": "Ricky Patrick, by and Through Glenn Patrick His Agent v. J. Patrick, Inc. Machine, Pump & Fabrication, Melisa Patrick and Dale Patrick",
+                    },
+                    "Docket": {
+                        "case_name": "Ricky Patrick, by and Through Glenn Patrick His Agent v. J. Patrick, Inc. Machine, Pump & Fabrication, Melisa Patrick and Dale Patrick"
+                    },
+                },
+            ),
+            (
+                # OCR noise in the caption: only the date is returned
+                # https://lafcca.hosted2.civiclive.com/common/pages/GetFile.ashx?key=LVMDANGs
+                "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\n2017 CA 0007\n{tuJ                            RONALD HERNDON\n0\\ \\t                                 VERSUS\nJudgment Rendered: _·_SE_··P_2_1_2_0_17__\n*****\nOn Appeal from the\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2017-09-21",
+                        "date_filed_is_approximate": False,
+                    },
+                },
+            ),
+            (
+                # misread year: nothing is returned
+                "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\nNO. 2016 CA 1530\nCONNIE B. VILLENUVE\nVERSUS\nMICHAEL EUGENE CASH AND BRENDA SUE CASH\nJudgment Rendered:   ,SEP 2 1 2011\n",
+                {},
+            ),
+        ],
         "juriscraper.opinions.united_states.state.lactapp_2": [
             (
                 # https://www.la2nd.org/wp-content/uploads/2025/04/56139-40ca.pdf,
