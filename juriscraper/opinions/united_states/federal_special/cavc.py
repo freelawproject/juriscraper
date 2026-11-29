@@ -5,6 +5,7 @@ History:
  - 2012-06-07: Created by Brian Carver
  - 2014-08-06: Updated by mlr.
  - 2023-01-23: Update by William Palin
+ - 2026-11-29: Add backscraper
 """
 
 import datetime
@@ -13,18 +14,24 @@ from datetime import date
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    # The opinions page lists every opinion since 2000 in a single document
+    first_opinion_date = date(2000, 1, 1)
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.url = "http://www.uscourts.cavc.gov/opinions.php"
         self.court_id = self.__module__
         self.last_month = date.today() - datetime.timedelta(weeks=4)
+        self.end_date = date.today()
         self.status = "Published"
+        self.make_backscrape_iterable(kwargs)
 
     @override
     def _process_html(self) -> None:
@@ -34,11 +41,17 @@ class Site(OpinionSiteLinear):
         """
         if self.test_mode_enabled():
             self.last_month = datetime.datetime(2022, 12, 27).date()
-        cases = self.html.xpath(".//tbody/tr/td/a/parent::td/parent::tr")
+        html = self.html
+        if html is None:
+            return
+        # Rows are sorted by date, most recent first, across all years
+        cases = html.xpath(".//tbody/tr/td/a/parent::td/parent::tr")
         for case in cases:
             try:
                 _, date = case.xpath(".//td/text()")
                 clean_date = datetime.datetime.strptime(date, "%d%b%y")
+                if clean_date.date() > self.end_date:
+                    continue
                 if self.last_month > clean_date.date():
                     break
                 self.cases.append(
@@ -52,6 +65,44 @@ class Site(OpinionSiteLinear):
             except ValueError:
                 # The table has a malformed row
                 continue
+
+    @override
+    def make_backscrape_iterable(self, kwargs: dict) -> None:
+        """Build a single (start, end) date tuple
+
+        The source has all the opinions in a single page, so a single
+        element is used to download it only once
+
+        :param kwargs: may contain `backscrape_start` and `backscrape_end`
+            in "%Y/%m/%d" format. Defaults to all the available opinions
+        :return: None; sets self.back_scrape_iterable in place
+        """
+        start = kwargs.get("backscrape_start")
+        end = kwargs.get("backscrape_end")
+
+        start = (
+            datetime.datetime.strptime(start, "%Y/%m/%d").date()
+            if start
+            else self.first_opinion_date
+        )
+        end = (
+            datetime.datetime.strptime(end, "%Y/%m/%d").date()
+            if end
+            else date.today()
+        )
+        self.back_scrape_iterable = [(start, end)]
+
+    @override
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Collect the opinions filed in the date range
+
+        :param dates: (start, end) tuple, both inclusive
+        :return: None
+        """
+        self.last_month, self.end_date = dates
+        logger.info("Backscraping for range %s %s", *dates)
+        self.html = await self._download()
+        self._process_html()
 
     @override
     def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:

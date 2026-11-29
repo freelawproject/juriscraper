@@ -534,13 +534,6 @@
       "severity": "error"
     },
     {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/federal_special/cavc.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 20,
       "path": "juriscraper/opinions/united_states/federal_special/fisc.py",
       "name": "missing-attribute",
