@@ -21,6 +21,10 @@ Changes:
 -
 
 Fixes:
+- `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
+  times, and returned its cases each time, when a year of results fit in a
+  single page. Date bounds of `backscrape_over_paginated_results`, also used
+  by `nd`, are now inclusive.
 -
 
 ## 4.0.6 - 2026-11-26
