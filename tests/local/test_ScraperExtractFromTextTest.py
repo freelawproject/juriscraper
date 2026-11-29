@@ -1810,6 +1810,16 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.federal_appellate.ca10": [
+            (
+                "Appellate Case: 17-9515     Document: 01019940292        Date Filed: 02/05/2018    Page: 1\n                                                                                   FILED\n                                                                       United States Court of Appeals\n                                        PUBLISH                                Tenth Circuit\n\n                       UNITED STATES COURT OF APPEALS                        February 5, 2018\n",
+                {"OpinionCluster": {"precedential_status": "Published"}},
+            ),
+            (
+                "Appellate Case: 17-1353      Document: 01019939169         Date Filed: 02/01/2018       Page: 1\n                                                                                      FILED\n                                                                          United States Court of Appeals\n                        UNITED STATES COURT OF APPEALS                            Tenth Circuit\n\n                              FOR THE TENTH CIRCUIT                             February 1, 2018\n                          _________________________________\n JOE MOOREHEAD, Warden USP                                       (D. Colo.)\n Colorado,\n       Respondent - Appellee.\n                       _________________________________\n                               ORDER AND JUDGMENT\n                          _________________________________\n Before BRISCOE, HOLMES, and MATHESON, Circuit Judges.\n",
+                {"OpinionCluster": {"precedential_status": "Unpublished"}},
+            ),
+        ],
         "juriscraper.opinions.united_states.federal_appellate.ca11_p": [
             (
                 "USCA11 Case: 23-12178      Document: 72-1      Date Filed: 05/08/2025   Page: 1 of 17\n\n\n\n\n                                                                [PUBLISH]\n                                      In the\n                 United States Court of Appeals\n                           For the Eleventh Circuit\n\n                            ____________________\n\n                                   No. 23-12178\n                            ____________________\n\n        JEREMY JONES,\n                                                         Plaintiﬀ-Appellant,\n        versus\n        DAVID CEINSKI, JR.,\n        Oﬃcer, in his individual capacity,\n\n\n                                                       Defendant-Appellee.\n\n\n                            ____________________\n\n                  Appeal from the United States District Court\n                       for the Middle District of Florida\n                     D.C. Docket No. 8:22-cv-00231-AAS\n                           ____________________\nUSCA11 Case: 23-12178      Document: 72-1      Date Filed: 05/08/2025     Page: 2 of 17",
