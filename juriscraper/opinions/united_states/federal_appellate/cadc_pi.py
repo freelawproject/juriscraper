@@ -10,12 +10,15 @@ History:
 
 """
 
+from datetime import date
+
 from juriscraper.opinions.united_states.federal_appellate import cadc
 from juriscraper.OpinionSite import OpinionSite
 
 
 class Site(cadc.Site):
     extract_from_text = OpinionSite.extract_from_text
+    first_opinion_date = date(2019, 1, 1)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
