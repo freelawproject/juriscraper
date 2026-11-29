@@ -18,6 +18,9 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `ca3_p` and `ca3_u`, reliable from
+  mid-2015. Both are now `OpinionSiteLinear` and get the case name from
+  `extract_from_text`, since the backscraper source doesn't have it.
 -
 
 Changes:
