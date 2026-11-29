@@ -8,8 +8,10 @@ Date created: 2013-08-10
 History:
     Date created: 2013-08-10 by Brian W. Carver
     2022-05-02: Updated by William E. Palin, to use JSON responses
+    2026-11-29: Add backscraper using a date range refinement filter
 """
 
+from datetime import date
 from urllib.parse import quote
 
 import httpx
@@ -19,18 +21,30 @@ from typing_extensions import override
 from juriscraper.AbstractSite import (
     MissingRequestResponseException,
     UnexpectedRequestResponseException,
+    logger,
 )
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    first_opinion_date = date(1999, 9, 9)
+    days_interval = 30
+    row_limit = 50
+    # The search has no pagination in the scraper; this is big enough to
+    # get every result of a `days_interval` sized range in a single request
+    backscrape_row_limit = 500
+    # the date range refinement filter is inserted before this tag
+    xml_filter_anchor = (
+        '<SetProperty Id="609" ObjectPathId="597" Name="Culture">'
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
         self.status = "Published"
         self.url = "https://www.courts.ri.gov/Pages/ood.aspx#k=#l=1033"
         self.search_key = "0e5a1158-d281-44df-aa6c-2a734804a382Default"
-        row_limit = 50
+        row_limit = self.row_limit
 
         # Parameters are set in XML on this website - with adjustable values
         self.data_xml = (
@@ -50,6 +64,44 @@ class Site(OpinionSiteLinear):
         )
 
         self.should_have_results = True
+        # XML sent to the search endpoint; the backscraper modifies it
+        self.query_xml = self.data_xml
+        self.make_backscrape_iterable(kwargs)
+
+    @override
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Query the search endpoint filtering by a date range
+
+        :param dates: (start, end) date tuple
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        # Opinion dates are indexed as midnight in Eastern time (04:00Z or
+        # 05:00Z), so UTC day bounds include both `start` and `end`
+        date_filter = (
+            '<Method Name="Add" Id="6080" ObjectPathId="605"><Parameters>'
+            '<Parameter Type="String">RefinableDate03:range('
+            f"{start.isoformat()}T00:00:00Z, {end.isoformat()}T23:59:59Z)"
+            "</Parameter></Parameters></Method>"
+        )
+        number = '<Parameter Type="Number">{}</Parameter>'
+        self.query_xml = self.data_xml.replace(
+            self.xml_filter_anchor, date_filter + self.xml_filter_anchor
+        ).replace(
+            number.format(self.row_limit),
+            number.format(self.backscrape_row_limit),
+        )
+
+        self.html = await self._download()
+        await self._process_html()
+        if len(self.cases) >= self.backscrape_row_limit:
+            logger.error(
+                "ri: got %s results for %s - %s, some may be missing. Use a smaller `days_interval`",
+                len(self.cases),
+                start,
+                end,
+            )
 
     async def fetch_json(self) -> None:
         """Fetch JSON data from the site.
@@ -58,7 +110,7 @@ class Site(OpinionSiteLinear):
         """
         if self.test_mode_enabled():
             return
-        self.parameters = self.data_xml
+        self.parameters = self.query_xml
         content = html.tostring(self.html)
         request_digest = (
             str(content).split("formDigestElement.value")[3].split("'")[1]
