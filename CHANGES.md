@@ -15,6 +15,8 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+- Add a backscraper to `lactapp_1` that selects docket years (2006 onwards).
+  The case name and date of those opinions come from `extract_from_text`.
 -
 
 Changes:
