@@ -18,6 +18,8 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `delaware` and the modules that inherit
+  from it, covering 1998 onwards.
 -
 
 Changes:
