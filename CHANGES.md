@@ -15,6 +15,17 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+## 4.0.7 - 2026-11-29
+
+Features:
 - Add backscrapers that take a `backscrape_start` / `backscrape_end` date
   range to `cavc` (2000 onwards), `ca6` (2000 onwards; unpublished from
   October 2004), `ca9_p` (2005 onwards), `ca3_p` / `ca3_u` (reliable from
