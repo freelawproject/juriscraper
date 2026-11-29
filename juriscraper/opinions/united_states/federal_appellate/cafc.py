@@ -8,9 +8,11 @@ History:
     2016-05-10: Created by Dave Voutila, @voutilad
     2021-01-24: Item's title split fixed to extract opinions name, @satsuki-chan
     2025-08-26: Added extract_from_text, @lmanzur.
+    2026-11-29: Added backscraper over the Opinions & Orders table
 """
 
 import re
+from datetime import date
 
 import feedparser
 import httpx
@@ -20,6 +22,7 @@ from typing_extensions import override
 from juriscraper.AbstractSite import (
     MissingRequestResponseException,
     UnexpectedRequestResponseException,
+    logger,
 )
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSite import ExtractedMetaData
@@ -27,6 +30,27 @@ from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    # The Opinions & Orders page holds a wpDataTables table that can be
+    # filtered by release date. The table endpoint requires a nonce that is
+    # embedded in the page
+    base_url = "https://www.cafc.uscourts.gov"
+    backscrape_page = f"{base_url}/home/case-information/opinions-orders/"
+    backscrape_url = (
+        f"{base_url}/wp-admin/admin-ajax.php?action=get_wdtable&table_id=1"
+    )
+    backscrape_columns = [
+        "Release_Date",
+        "Appeal_Number",
+        "Origin",
+        "Document_Type",
+        "Case_Name",
+        "Status",
+        "File_Path",
+    ]
+    # oldest release date in the table
+    first_opinion_date = date(2004, 10, 1)
+    days_interval = 30
+
     def __init__(self, *args, **kwargs):
         kwargs.setdefault("verify", False)
         super().__init__(*args, **kwargs)
@@ -39,6 +63,7 @@ class Site(OpinionSiteLinear):
             }
         )
         self.should_have_results = True
+        self.make_backscrape_iterable(kwargs)
 
     @override
     def _process_html(self) -> None:
@@ -64,6 +89,60 @@ class Site(OpinionSiteLinear):
                     "url": f"https://cafc.uscourts.gov{slug}",
                     "name": titlecase(title),
                     "status": self._get_status(item["title"].lower()),
+                }
+            )
+
+    @override
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Get the documents released in a date range
+
+        :param dates: (start, end) tuple, both inclusive
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+
+        self.url = self.backscrape_page
+        html = await self._download()
+        if html is None:
+            raise MissingRequestResponseException
+        nonce = html.xpath(
+            "//input[@id='wdtNonceFrontendServerSide_1']/@value"
+        )[0]
+
+        self.url = self.backscrape_url
+        self.method = "POST"
+        self.parameters = {
+            "draw": "1",
+            "start": "0",
+            "length": "-1",
+            "order[0][column]": "0",
+            "order[0][dir]": "asc",
+            "wdtNonce": nonce,
+        }
+        for index, name in enumerate(self.backscrape_columns):
+            self.parameters[f"columns[{index}][data]"] = str(index)
+            self.parameters[f"columns[{index}][name]"] = name
+            self.parameters[f"columns[{index}][searchable]"] = "true"
+        self.parameters["columns[0][search][value]"] = (
+            f"{start.strftime('%m/%d/%Y')}|{end.strftime('%m/%d/%Y')}"
+        )
+
+        await self._download()
+        response = self.request["response"]
+        if not isinstance(response, httpx.Response):
+            raise UnexpectedRequestResponseException
+
+        for row in response.json()["data"]:
+            release_date, docket, _, _, link, status, file_path = row
+            title = fromstring(link).text_content()
+            self.cases.append(
+                {
+                    "date": release_date,
+                    "docket": docket,
+                    "url": f"{self.base_url}/{file_path}",
+                    "name": titlecase(title.rsplit(" [", 1)[0]),
+                    "status": self._get_status(status.lower()),
                 }
             )
 
