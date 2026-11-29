@@ -18,6 +18,8 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a date-range backscraper to `uscfc` and `uscfc_vaccine`. It reads
+  govinfo, which has the opinions from 2014 onwards.
 -
 
 Changes:
