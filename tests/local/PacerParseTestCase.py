@@ -7,7 +7,7 @@ from typing import Protocol
 
 import jsondate3 as json
 import pydantic_core
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter
 
 from juriscraper.lib.test_utils import warn_or_crash_slow_parser
 
@@ -29,6 +29,7 @@ class PacerParseTestCase(unittest.TestCase):
         path_root: Path,
         file_ext: str,
         test_class: type[_InformalParserProtocol],
+        data_type_expectation: type | None = None,
     ) -> None:
         """Can we do a simple query and parse?"""
         paths = sorted(pathlib.Path(path_root).rglob(file_ext))
@@ -65,6 +66,21 @@ class PacerParseTestCase(unittest.TestCase):
                 and isinstance(data[0], BaseModel)
             ):
                 data = pydantic_core.to_jsonable_python(data)
+
+            # If a type is specified for `data`, validate the generated content.
+            # Pydantic does not appreciate `dict[Never, Never]` so we filter those out
+            # with `data != {}`. Pydantic also doesn't like validating against 3.11's
+            # `TypedDict`, so we skip on that version.
+            if (
+                data_type_expectation is not None
+                and data != {}
+                and sys.version_info >= (3, 12)
+            ):
+                type_adapter = TypeAdapter(data_type_expectation)
+                _ = type_adapter.validate_python(
+                    data, strict=True, extra="forbid"
+                )
+
             if not json_path.exists():
                 with json_path.open("w") as f:
                     print(f"Creating new file at {json_path}")

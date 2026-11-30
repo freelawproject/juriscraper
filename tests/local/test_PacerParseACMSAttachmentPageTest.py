@@ -1,4 +1,5 @@
 from juriscraper.pacer import ACMSAttachmentPage
+from juriscraper.pacer.acms_attachment_page import ACMSAttachmentPageData
 from tests import TESTS_ROOT_EXAMPLES_PACER
 from tests.local.PacerParseTestCase import PacerParseTestCase
 
@@ -13,4 +14,9 @@ class PacerParseAppellateDocketTest(PacerParseTestCase):
         path_root = (
             TESTS_ROOT_EXAMPLES_PACER / "appellate_attachment_pages" / "acms"
         )
-        self.parse_files(path_root, "*.compare.json", ACMSAttachmentPage)
+        self.parse_files(
+            path_root,
+            "*.compare.json",
+            ACMSAttachmentPage,
+            ACMSAttachmentPageData,
+        )
