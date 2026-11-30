@@ -27,6 +27,7 @@ Features:
 -
 
 Changes:
+- `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
 - Adopt `StrEnum` for enumerations in `scotus`.
 - Adopt tagged dictionary approach for `SCOTUSEmailData`.
 
