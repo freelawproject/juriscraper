@@ -29,7 +29,7 @@ class PossibleCaseNumberApi(BaseReport):
 
     PATH = "cgi-bin/possible_case_numbers.pl"
 
-    async def query(self, docket_number):
+    async def query(self, docket_number: str):
         """Query the "possible case numbers" endpoint and return the results.
 
         :param docket_number: A string representing a docket number

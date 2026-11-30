@@ -177,6 +177,32 @@ unknown-variable-type = false
 unused-call-result = false
 
 [[sub-config]]
+matches = "juriscraper/oral_args/**"
+
+# Opt in
+check-unannotated-defs = true
+infer-return-types = "checked"
+
+[sub-config.errors]
+# Opt in
+bad-override-param-name = false
+explicit-any = false
+implicit-any-attribute = false
+implicit-any-empty-container = false
+implicit-any-lambda = false
+implicit-any-parameter = false
+implicit-any-type-argument = false
+implicit-bool = false
+implicitly-defined-attribute = false
+missing-override-decorator = false
+no-any-return-explicit = true
+no-any-return-implicit = true
+unannotated-return = false
+unknown-argument-type = false
+unknown-variable-type = false
+unused-call-result = false
+
+[[sub-config]]
 matches = "juriscraper/pacer/**"
 
 # Opt in

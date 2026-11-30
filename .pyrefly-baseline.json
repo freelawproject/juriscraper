@@ -794,13 +794,6 @@
     },
     {
       "column": 20,
-      "path": "juriscraper/opinions/united_states/state/dc.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 20,
       "path": "juriscraper/opinions/united_states/state/delaware.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
@@ -902,20 +895,6 @@
       "path": "juriscraper/opinions/united_states/state/lactapp_1.py",
       "name": "unsupported-operation",
       "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/opinions/united_states/state/lactapp_3.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/lactapp_3.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
     },
     {
@@ -1787,6 +1766,62 @@
       "severity": "error"
     },
     {
+      "column": 21,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_links`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 41,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 45,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca11.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
       "column": 20,
       "path": "juriscraper/oral_args/united_states/federal_appellate/ca2.py",
       "name": "missing-attribute",
@@ -1796,6 +1831,20 @@
     {
       "column": 20,
       "path": "juriscraper/oral_args/united_states/federal_appellate/ca3.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca4.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca4.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
@@ -1815,10 +1864,52 @@
       "severity": "error"
     },
     {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 49,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
       "column": 15,
       "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
       "name": "bad-override",
       "concise_description": "Class member `Site._download` overrides parent class `OralArgumentSiteLinear` in an inconsistent manner",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `URL | str` in function `httpx._client.AsyncClient.post`",
+      "severity": "error"
+    },
+    {
+      "column": 51,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str` is not assignable to parameter `data` with type `Mapping[str, Any] | None` in function `httpx._client.AsyncClient.post`",
       "severity": "error"
     },
     {
@@ -1843,8 +1934,50 @@
       "severity": "error"
     },
     {
+      "column": 35,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
+      "name": "bad-specialization",
+      "concise_description": "`Unknown | None` is not assignable to any of constraints `str`, `bytes` of type variable `AnyStr`",
+      "severity": "error"
+    },
+    {
       "column": 21,
       "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 58,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `strftime`",
+      "severity": "error"
+    },
+    {
+      "column": 52,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 41,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"

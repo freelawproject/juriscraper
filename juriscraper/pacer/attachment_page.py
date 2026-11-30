@@ -51,7 +51,7 @@ class AttachmentPage(BaseReport):
         # document number, only the attachment numbers.
         self.is_bankruptcy = self.court_id.endswith("b")
 
-    async def query(self, document_number):
+    async def query(self, document_number: str):
         """Query the "attachment page" endpoint and set the results to self.response.
 
         :param document_number: The internal PACER document ID for the item.
