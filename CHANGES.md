@@ -27,7 +27,8 @@ Features:
 -
 
 Changes:
--
+- Adopt `StrEnum` for enumerations in `scotus`.
+- Adopt tagged dictionary approach for `SCOTUSEmailData`.
 
 Fixes:
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
