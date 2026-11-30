@@ -21,6 +21,9 @@ Features:
 - Add a backscraper to `lactapp_1` that selects docket years (2006
   onwards). The case name and date of those opinions come from
   `extract_from_text`.
+- Add a date-range backscraper to `dc`, covering August 1998 onwards.
+  Documents with an upper case `.PDF` extension, which were skipped, are now
+  collected.
 -
 
 Changes:
