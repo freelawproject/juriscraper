@@ -10,7 +10,7 @@ import urllib.request
 from collections.abc import Awaitable, Callable
 from datetime import datetime
 from http.client import HTTPResponse
-from typing import Literal, TypedDict
+from typing import Literal, TypedDict, Self
 
 import certifi
 import httpx
@@ -171,7 +171,7 @@ class AbstractSite:
         self._req_attrs: list[str] = []
         self._all_attrs: list[str] = []
 
-    async def __aenter__(self):
+    async def __aenter__(self) -> Self:
         await self.request["session"].__aenter__()
         return self
 
