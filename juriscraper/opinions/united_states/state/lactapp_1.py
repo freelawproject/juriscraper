@@ -5,19 +5,66 @@ Author: mmantel
 History:
   2019-11-24: Created by mmantel
   2025-07-21: Updated by quevon24
+  2026-11-29: Added backscraper over the yearly archive pages
 """
 
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime
 
+import httpx
 from typing_extensions import override
 
-from juriscraper.AbstractSite import logger
+from juriscraper.AbstractSite import UnexpectedRequestResponseException, logger
+from juriscraper.lib.string_utils import titlecase
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    # The "Decisions" page links to a page for each year. Up to 2005 the
+    # years are grouped in a single page, which is not supported
+    decisions_url = "https://lafcca.hosted2.civiclive.com/decisions"
+    first_opinion_date = date(2006, 1, 1)
+    # ContentItemListUI('214426', null, '[]', {"ContextId":214425,...
+    list_params_regex = re.compile(
+        r"ContentItemListUI\('(?P<parent_id>\d+)'[^{]+(?={)"
+    )
+    list_params_keys = (
+        "ContextId",
+        "OneLink",
+        "RawUrl",
+        "Extension",
+        "PortalId",
+        "PageId",
+        "InstanceId",
+    )
+
+    # The archive pages group the documents by the year of the docket
+    # number, and name them like "2017 CA 0050 Decision Appeal", with no
+    # case name. Their creation date is the date of a bulk upload. The
+    # case name and the decision date are only available in the document
+    placeholder_name = "Placeholder case name"
+    archive_name_regex = re.compile(
+        r"^(\d{4} [A-Z]{2} \d+R? )?(R\s+)?(Deci\w+\s+[A-Z]|Notice\s+Judgment)"
+        r"|\bRecord\s+Vol"
+    )
+    archive_opinion_regex = re.compile(r"Decision\s+Appeal")
+    # The decision date is stamped next to "Judgment Rendered:", and the
+    # OCR reads it like "NOV O 1 2017", "_S_E_P_l_5_2_01_7_" or "1JAN 2 3 2018"
+    judgment_regex = re.compile(
+        r"(?:Judgmen\s?t\s+Rendered|Date\s+of\s+Judgment)(?P<stamp>[^\n]*)",
+        re.I,
+    )
+    stamp_regex = re.compile(
+        r"(?P<month>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*?"
+        r"(?P<day>[\dOoIl]{1,2}?)(?P<year>20[\dOoIl]{2})(?![\dOoIl])",
+        re.I,
+    )
+    docket_regex = re.compile(r"\b(?P<year>20\d{2})\s?[A-Z]{2}\s?\d{4}\b")
+    # Captions with characters out of this set have OCR noise
+    clean_name_regex = re.compile(r"[A-Z0-9 .,'&()/#:;-]{5,400}", re.I)
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
@@ -53,11 +100,15 @@ class Site(OpinionSiteLinear):
             "Accept": "application/json",
             "User-Agent": "Juriscraper",
         }
+        self.backscrape_year: int | None = None
+        self.make_backscrape_iterable(kwargs)
 
     async def _download(self, request_dict=None):
         if self.test_mode_enabled():
             return await super()._download(request_dict)
 
+        # prevents `parse` from downloading again when backscraping
+        self.downloader_executed = True
         await self._request_url_post(self.url)
         self._post_process_response()
         return self._return_response_text_object()
@@ -88,4 +139,132 @@ class Site(OpinionSiteLinear):
                 "docket": docket,
                 "status": self.status,
             }
+            if self.backscrape_year and self.archive_name_regex.search(
+                clean_name
+            ):
+                # Writ actions and rehearing denials are 1 page orders
+                if not docket or not self.archive_opinion_regex.search(
+                    clean_name
+                ):
+                    continue
+                case["name"] = self.placeholder_name
+                case["date"] = f"{self.backscrape_year}/12/31"
+                case["date_filed_is_approximate"] = True
             self.cases.append(case)
+
+    @override
+    def make_backscrape_iterable(self, kwargs: dict) -> None:
+        """Build the list of years to backscrape
+
+        The source can't be queried by date: each archive page lists all the
+        documents of the cases docketed on a year, so the years of the
+        date range are used. Note that many opinions are decided the year
+        after the case was docketed
+
+        :param kwargs: may contain `backscrape_start` and `backscrape_end`
+            in "%Y/%m/%d" format
+        :return: None; sets self.back_scrape_iterable in place
+        """
+        start = kwargs.get("backscrape_start")
+        end = kwargs.get("backscrape_end")
+
+        start = (
+            datetime.strptime(start, "%Y/%m/%d").date()
+            if start
+            else self.first_opinion_date
+        )
+        end = (
+            datetime.strptime(end, "%Y/%m/%d").date() if end else date.today()
+        )
+        self.back_scrape_iterable = list(range(start.year, end.year + 1))
+
+    @override
+    async def _download_backwards(self, year: int) -> None:
+        """Download the documents of the cases docketed on a year
+
+        :param year: the year of the archive page
+        :return: None
+        """
+        logger.info("Backscraping docket year %s", year)
+        index = await self._get_html_tree_by_url(self.decisions_url)
+        links = index.xpath(f"//a[normalize-space()='{year}']/@href")
+        if not links:
+            logger.error("lactapp_1: no archive page for year %s", year)
+            return
+
+        await self._request_url_get(links[0])
+        self._post_process_response()
+        response = self.request["response"]
+        if not isinstance(response, httpx.Response):
+            raise UnexpectedRequestResponseException
+        page = response.text
+        match = self.list_params_regex.search(page)
+        if not match:
+            logger.error("lactapp_1: no documents list on %s", links[0])
+            return
+
+        params, _ = json.JSONDecoder().raw_decode(page, match.end())
+        self.payload = {
+            "parentId": match.group("parent_id"),
+            "Params": json.dumps(
+                {key: params[key] for key in self.list_params_keys}
+            ),
+        }
+        self.parameters = json.dumps(self.payload)
+        self.backscrape_year = year
+        self.html = await self._download()
+        self._process_html()
+
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
+        """Get the decision date and the case name from the first page
+
+        The documents of the archive pages are scraped with an approximate
+        date and a placeholder name, so nothing is returned when the
+        stamped date can't be read
+
+        :param scraped_text: the document's text
+        :return: a dictionary in the shape of Courtlistener's models
+        """
+        first_page = scraped_text[:3000]
+        judgment = self.judgment_regex.search(first_page)
+        docket = self.docket_regex.search(first_page)
+        if not judgment or not docket:
+            return {}
+
+        stamp = re.sub(r"[^A-Za-z0-9]", "", judgment.group("stamp"))
+        match = self.stamp_regex.search(stamp)
+        if not match:
+            return {}
+
+        digits = match.group("day") + " " + match.group("year")
+        digits = re.sub(r"[Oo]", "0", re.sub(r"[Il]", "1", digits))
+        try:
+            date_filed = datetime.strptime(
+                f"{match.group('month')} {digits}", "%b %d %Y"
+            ).date()
+        except ValueError:
+            return {}
+
+        # Protects against a misread year
+        if not 0 <= date_filed.year - int(docket.group("year")) <= 3:
+            return {}
+
+        result: ExtractedMetaData = {
+            "OpinionCluster": {
+                "date_filed": date_filed.isoformat(),
+                "date_filed_is_approximate": False,
+            }
+        }
+
+        name = re.sub(
+            r"\s+", " ", first_page[docket.end() : judgment.start()]
+        ).strip()
+        if self.clean_name_regex.fullmatch(name) and not re.search(
+            r"^VERSUS|VERSUS$", name
+        ):
+            name = re.sub(r" Versus ", " v. ", titlecase(name.upper()))
+            result["OpinionCluster"]["case_name"] = name
+            result["Docket"] = {"case_name": name}
+
+        return result
