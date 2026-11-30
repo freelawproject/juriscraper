@@ -49,7 +49,7 @@ class AppellateAttachmentPage(BaseReport):
     def __init__(self, court_id: str, pacer_session=None):
         super().__init__(court_id, pacer_session)
 
-    async def query(self, document_number):
+    async def query(self, document_number: str):
         """Query the "attachment page" endpoint and set the results to self.response.
 
         The appellate attachment page uses the a variable called dls_id

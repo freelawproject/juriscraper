@@ -263,9 +263,10 @@ async def backscrape_over_paginated_results(
     :param url_template: string to apply .format() to, like "url&page={}"
         where the argument to pass will be the page number
 
-    :return: the list of cases between the dates
+    :return: the list of cases between the dates, both inclusive
     """
     cases = []
+    previous_page_cases = None
 
     if isinstance(start_date, datetime):
         start_date = start_date.date()
@@ -297,6 +298,13 @@ async def backscrape_over_paginated_results(
             logger.info("No cases in this page; breaking the loop")
             break
 
+        # some sites answer with the last page when asked for a page that
+        # does not exist
+        if site.cases == previous_page_cases:
+            logger.info("Page %s repeats the previous one; breaking", page)
+            break
+        previous_page_cases = site.cases
+
         # results are ordered by desceding date
         earliest = datetime.strptime(site.cases[-1]["date"], date_fmt).date()
         latest = datetime.strptime(site.cases[0]["date"], date_fmt).date()
@@ -305,7 +313,7 @@ async def backscrape_over_paginated_results(
         )
 
         # no intersection between date ranges
-        if max(earliest, start_date) >= min(latest, end_date):
+        if max(earliest, start_date) > min(latest, end_date):
             # if earliest date from results is earlier than
             # the start date, no need to iterate any further
             if earliest < start_date:
@@ -321,7 +329,7 @@ async def backscrape_over_paginated_results(
         # collect the matching cases
         for case in site.cases:
             case_date = datetime.strptime(case["date"], date_fmt).date()
-            if case_date < end_date and case_date > start_date:
+            if start_date <= case_date <= end_date:
                 cases.append(case)
 
     return cases
