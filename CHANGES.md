@@ -18,6 +18,9 @@ Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
+- Add a backscraper to `lactapp_1` that selects docket years (2006
+  onwards). The case name and date of those opinions come from
+  `extract_from_text`.
 -
 
 Changes:
@@ -28,6 +31,9 @@ Fixes:
   times, and returned its cases each time, when a year of results fit in a
   single page. Date bounds of `backscrape_over_paginated_results`, also used
   by `nd`, are now inclusive.
+- `lactapp_3` and `lactapp_4` returned no opinions after their sites were
+  redesigned. Their backscrapers reach back to September 2003 and February
+  2016.
 -
 
 ## 4.0.6 - 2026-11-26
