@@ -39,6 +39,10 @@ Fixes:
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned. Their backscrapers reach back to September 2003 and February
   2016.
+- `lactapp_1` `extract_from_text` finds the date in more documents: it reads
+  a stamp on the line below or above its label, and more forms of the label.
+  It no longer returns a case name with OCR noise of the margins, or the
+  docket numbers of consolidated cases.
 -
 
 ## 4.0.6 - 2026-11-26
