@@ -44,7 +44,6 @@ class Site(OralArgumentSiteLinear):
                 {
                     "date": item["published"].split()[0],
                     "url": item["link"],
-                    "status": "Unknown",
                     "docket": item["id"].split(" ", 2)[1].strip(","),
                     "name": item["id"].split(" ", 2)[2],
                 }
