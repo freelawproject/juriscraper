@@ -50,10 +50,8 @@ class Site(OpinionSiteLinear):
         r"|\bRecord\s+Vol"
     )
     archive_opinion_regex = re.compile(r"Decision\s+Appeal")
-    # The decision date is stamped next to "Judgment Rendered:", or on the
-    # line below or above it, and the OCR reads it like "NOV O 1 2017",
-    # "_S_E_P_l_5_2_01_7_" or "1JAN 2 3 2018". The stamp has 2 day digits, so
-    # a single digit means that the OCR lost the other one
+    # The date is stamped next to "Judgment Rendered:", or on the line below
+    # or above it. The OCR reads it like "NOV O 1 2017" or "1JAN 2 3 2018"
     judgment_regex = re.compile(
         r"^(?P<above>.*)\s*\n.*?(?:Rendered|Date\s+\w+\s*Judgment)"
         r"(?P<stamp>.*)\s*(?P<below>.*)",
@@ -73,7 +71,7 @@ class Site(OpinionSiteLinear):
         rf"(?:\bCONSOLIDATED\s+WITH\b|\bC/ ?W\b|{docket_regex.pattern})",
         re.I,
     )
-    # Text in a line of the layout, up to a gap of 3 spaces
+    # Columns of the layout are 3 or more spaces apart
     segment_regex = re.compile(r"\S+(?: {1,2}\S+)*")
     # Captions with characters out of this set have OCR noise
     clean_name_regex = re.compile(r"[A-Z0-9][A-Z0-9 .,'&()/#:;-]{4,399}", re.I)
@@ -294,11 +292,10 @@ class Site(OpinionSiteLinear):
     def get_name_from_caption(
         self, first_page: str, docket: re.Match[str], caption_end: int
     ) -> str:
-        """Get the case name from the lines after the docket number
+        """Get the case name from the caption under the docket number
 
-        The margins have OCR noise from signatures and stamps. The caption
-        is centered, so only the text that shares columns with the docket
-        number is used
+        Only the text in the columns of the docket number is used, because
+        the margins have OCR noise from signatures and stamps
 
         :param first_page: the first page of the document
         :param docket: the match of the docket number
@@ -320,7 +317,7 @@ class Site(OpinionSiteLinear):
         if not number or number.start() == 0:
             return ""
 
-        # Keeps the columns of the text that follows the docket number
+        # The caption starts after the docket number
         lines[0] = " " * docket_end + lines[0][docket_end:]
         caption = []
         for caption_line in lines:
