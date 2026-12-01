@@ -40,7 +40,7 @@ Fixes:
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned. Their backscrapers reach back to September 2003 and February
   2016.
--
+- Exception raised in `download_content()` when content XML/HTML contains encoding directive. #2199
 
 ## 4.0.6 - 2026-11-26
 
