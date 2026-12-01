@@ -30,6 +30,7 @@ Changes:
 - `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
 - Adopt `StrEnum` for enumerations in `scotus`.
 - Adopt tagged dictionary approach for `SCOTUSEmailData`.
+- Structure the types of `OralArgumentSite`.
 
 Fixes:
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
