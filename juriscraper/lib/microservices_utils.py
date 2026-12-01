@@ -5,6 +5,7 @@ import httpx
 from httpx import AsyncClient, Response, TimeoutException
 from lxml import html
 
+from juriscraper.lib.html_utils import clean_html
 from juriscraper.lib.log_tools import make_default_logger
 
 MICROSERVICE_URLS = {
@@ -40,7 +41,9 @@ async def test_for_meta_redirections(
     if extension != ".html":
         return False, None
 
-    html_tree = html.fromstring(r.text)
+    # Clean text so that parsing problems are avoided. #2199
+    response_text = clean_html(r.text)
+    html_tree = html.fromstring(response_text)
 
     path = (
         "//meta[translate(@http-equiv, 'REFSH', 'refsh') = 'refresh']/@content"
