@@ -31,6 +31,7 @@ Changes:
 - Adopt `StrEnum` for enumerations in `scotus`.
 - Adopt tagged dictionary approach for `SCOTUSEmailData`.
 - Structure the types of `OralArgumentSite`.
+- Add a GitHub issue template for reporting failing scrapers #2482
 
 Fixes:
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
