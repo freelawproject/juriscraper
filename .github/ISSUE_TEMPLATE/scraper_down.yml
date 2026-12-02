@@ -78,7 +78,7 @@ body:
       description: |
         - Sentry issue link(s) and number of events (e.g. "335 events since 2026-07-07, every hourly run").
         - The error message and the frames inside `juriscraper/`. Do not paste the generic `cl_scrape_opinions.py` frames only.
-        - For silent failures there is no Sentry error: paste the output of a manual run (`python sample_caller.py -c juriscraper.opinions.united_states.state.<court_id> --save-responses`) or link the saved response in S3.
+        - For silent failures there is no Sentry error: paste the output of a manual run (`python sample_caller.py -c <module path> --save-responses`) or link the saved response in S3. Use the full module path of the affected scraper, e.g. `juriscraper.opinions.united_states.state.miss`, `juriscraper.opinions.united_states.federal_appellate.ca9_p` or `juriscraper.oral_args.united_states.federal_appellate.ca9`.
       placeholder: |
         Sentry: https://freelawproject.sentry.io/issues/COURTLISTENER-XXX (335 events since 2026-07-07)
 
@@ -111,6 +111,7 @@ body:
       description: |
         Compare our latest document on CourtListener with the source, and estimate how many documents we are missing in the date range(s) above.
         Link a CourtListener query for each court covering the affected date range: `https://www.courtlistener.com/?q=court_id%3A<court_id>&type=o&order_by=dateFiled%20desc&filed_after=MM%2FDD%2FYYYY&filed_before=MM%2FDD%2FYYYY&stat_Published=on&stat_Unpublished=on&stat_Unknown=on` (drop `filed_before` if the failure is ongoing).
+        For oral argument scrapers, query the oral arguments collection instead: `https://www.courtlistener.com/?q=court_id%3A<court_id>&type=oa&order_by=dateArgued%20desc&argued_after=MM%2FDD%2FYYYY&argued_before=MM%2FDD%2FYYYY`
       placeholder: |
         CourtListener query for the range: https://www.courtlistener.com/?q=court_id%3Amiss&type=o&order_by=dateFiled%20desc&filed_after=07%2F30%2F2026 (0 results)
         Latest `miss` opinion on CourtListener: 2026-07-30
@@ -138,11 +139,12 @@ body:
         Implementation ideas, so they are discussed here and not in the PR.
         - **Discarded fixes**: what you tried that did not work, and why.
         - **Promising fixes**: say if one needs a maintainer to test it in prod (common with IP or User-Agent blocks, which do not reproduce locally).
+        If you have not identified a fix, write "None identified".
       placeholder: |
         Discarded: switching to `use_urllib`; the request reaches the origin but still gets a 401.
         Promising: send the User-Agent the court whitelisted. Needs a maintainer to test from the prod server.
     validations:
-      required: false
+      required: true
 
   - type: checkboxes
     id: checks
