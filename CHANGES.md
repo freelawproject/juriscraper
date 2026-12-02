@@ -215,7 +215,7 @@ Changes:
 -
 
 Fixes:
--
+- Improve HTML entity sanitization to remove all invalid XML character entities (Issue #348)
 
 ## 3.0.42 - 2026-09-29
 
