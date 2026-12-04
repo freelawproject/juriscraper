@@ -7,7 +7,9 @@ History:
  - 2014-07-22: download_url fixed by mlr
 """
 
-from datetime import datetime
+from datetime import date, datetime
+
+from typing_extensions import override
 
 from juriscraper.lib.string_utils import clean_if_py3
 from juriscraper.OralArgumentSite import OralArgumentSite
@@ -31,20 +33,23 @@ class Site(OralArgumentSite):
                 self.items.append(item)
 
         # Set self.html to None so it can't be misused.
-        return None
+        return
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list[str]:
         return [item.xpath("./enclosure/@url")[0] for item in self.items]
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list[str]:
         case_names = []
         for txt in [item.xpath("./title/text()")[0] for item in self.items]:
             case_name = clean_if_py3(txt).split(": ", 1)[1]
             case_names.append(case_name)
         return case_names
 
-    def _get_case_dates(self):
-        case_dates = []
+    @override
+    def _get_case_dates(self) -> list[date | None]:
+        case_dates: list[date | None] = []
         for txt in [
             item.xpath("./description/text()")[0] for item in self.items
         ]:
@@ -54,7 +59,8 @@ class Site(OralArgumentSite):
             case_dates.append(datetime.strptime(case_date, "%m/%d/%Y").date())
         return case_dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list[str] | None:
         docket_numbers = []
         for txt in [item.xpath("./title/text()")[0] for item in self.items]:
             docket_number = clean_if_py3(txt).split(": ", 1)[0]
