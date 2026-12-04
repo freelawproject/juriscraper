@@ -24,6 +24,7 @@ Features:
 - Add a date-range backscraper to `dc`, covering August 1998 onwards.
   Documents with an upper case `.PDF` extension, which were skipped, are now
   collected.
+- Add `flra` scraper for Federal Labor Relations Authority decisions #1787
 -
 
 Changes:
