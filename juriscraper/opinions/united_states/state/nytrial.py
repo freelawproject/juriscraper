@@ -11,7 +11,6 @@ History:
 
 import re
 from datetime import date
-from typing import Any
 from urllib.parse import urljoin
 
 import httpx
@@ -26,6 +25,7 @@ from juriscraper.lib.exceptions import ParsingException
 from juriscraper.lib.judge_parsers import normalize_judge_string
 from juriscraper.lib.string_utils import clean_string, harmonize
 from juriscraper.opinions.united_states.state import ny
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 # "[111 Misc 3d 222]"; corrected, officially reported opinions use
@@ -43,13 +43,24 @@ docket_regex = re.compile(
 )
 # NYSCEF stamp on top of each PDF page: "INDEX NO. 2023-50982",
 # "INDEX NO. E2020010270", "CLAIM NO. 136668". The PDF layout may split it,
-# as in "INDEX\n PM NO. LT-000568-26/QU"
+# as in "INDEX\n PM NO. LT-000568-26/QU". OCR text may change the
+# punctuation, as in "INDEX NO: 605580/2022" or "INDEX NO.: 601403/2016"
 pdf_stamp_regex = re.compile(
-    r"\b(?P<kind>INDEX|CLAIM)\s+([AP]M\s+)?NO\.\s*(?P<number>[A-Z]*-?\d[\w/-]*)"
+    r"\b(?P<kind>INDEX|CLAIM)\s+([AP]M\s+)?NO\.?:?\s*(?P<number>[A-Z]*-?\d[\w/-]*)"
 )
 # docket in the PDF caption, used when there is no NYSCEF stamp
 pdf_caption_regex = re.compile(
     r"\b(Index|Claim|File|Docket) No\.:?\s*(L&T )?[A-Z]*-?\d[\w/-]*"
+)
+# Monroe County "Index #:" stamp mixed up with the NYSCEF stamp, as in:
+# "INDEX     : E2019012159" or "INDEX  #: E2019012159"
+pdf_county_stamp_regex = re.compile(
+    r"\bINDEX\s+#?\s*:\s*(?P<number>[A-Z]*-?\d[\w/-]*)"
+)
+# two overlapping NYSCEF stamps, as in:
+# "INDEX NO.\n INDEX     605773/2023\n NO. 605773/2023"
+pdf_double_stamp_regex = re.compile(
+    r"\bINDEX\s+(?P<number>[A-Z]*-?\d[\w/-]*)\s+NO\.\s*(?P=number)"
 )
 
 
@@ -247,7 +258,8 @@ class Site(OpinionSiteLinear):
         self.is_backscrape = True
         self.url = self.build_url(target_date)
 
-    def extract_from_text(self, scraped_text: str) -> dict[str, Any]:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract values from opinion's text
 
         The document may be a HTML or a PDF. We use different regexes for each
@@ -255,7 +267,7 @@ class Site(OpinionSiteLinear):
         :param scraped_text: pdf or html string contents
         :return: dict where keys match courtlistener model objects
         """
-        metadata: dict[str, Any] = {
+        metadata: ExtractedMetaData = {
             "Citation": {},
             "Docket": {},
             "Opinion": {},
@@ -283,6 +295,12 @@ class Site(OpinionSiteLinear):
                 metadata["Docket"]["docket_number"] = f"{kind} No. {number}"
             elif pdf_docket := pdf_caption_regex.search(target_text):
                 metadata["Docket"]["docket_number"] = pdf_docket.group()
+            elif pdf_docket := (
+                pdf_county_stamp_regex.search(target_text)
+                or pdf_double_stamp_regex.search(target_text)
+            ):
+                number = pdf_docket.group("number")
+                metadata["Docket"]["docket_number"] = f"Index No. {number}"
             else:
                 logger.error(
                     "nytrial: unable to extract_from_text docket number",
@@ -372,7 +390,7 @@ class Site(OpinionSiteLinear):
         return {k: v for k, v in metadata.items() if v}
 
     @staticmethod
-    def extract_from_current_template(scraped_text: str) -> dict[str, Any]:
+    def extract_from_current_template(scraped_text: str) -> ExtractedMetaData:
         """Extract values from the opinion template used since April 2026
 
         The header is a <div> with the <h1> case name, the slip opinion and
@@ -385,7 +403,7 @@ class Site(OpinionSiteLinear):
         :param scraped_text: html string contents, after cleanup_content
         :return: dict where keys match courtlistener model objects
         """
-        metadata: dict[str, Any] = {
+        metadata: ExtractedMetaData = {
             "Citation": {},
             "Docket": {},
             "Opinion": {},
@@ -441,7 +459,8 @@ class Site(OpinionSiteLinear):
     def cleanup_content(content: bytes) -> bytes:
         return ny.Site.cleanup_content(content)
 
-    def make_backscrape_iterable(self, kwargs) -> None:
+    @override
+    def make_backscrape_iterable(self, kwargs: dict) -> None:
         """Make back scrape iterable
 
         :param kwargs: the back scraping params

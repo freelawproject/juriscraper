@@ -1,17 +1,21 @@
 # Scraper for California's First District Court of Appeal
-# CourtID: calctapp_1st
+# CourtID: calctapp1d
 # Court Short Name: Cal. Ct. App.
 
 import re
 
+from typing_extensions import override
+
 from juriscraper.opinions.united_states.state import cal
+from juriscraper.OpinionSite import ExtractedMetaData
 
 
 class Site(cal.Site):
     court_code = "A"
     division = "1st App. Dist."
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract lower court from the scraped text.
 
         :param scraped_text: The text to extract from.

@@ -1,6 +1,6 @@
 import argparse
 import asyncio
-import os
+import pathlib
 import pprint
 import re
 import sys
@@ -8,10 +8,12 @@ from html import unescape
 
 import feedparser
 from httpx import AsyncClient, Timeout
+from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import clean_string, harmonize
 from juriscraper.lib.utils import clean_court_object
+from juriscraper.pacer.docket_report import DocketNumberComponents
 
 from .docket_report import DocketReport
 from .utils import (
@@ -171,16 +173,15 @@ class PacerRssFeed(DocketReport):
             # But that had stopped happening by 2020.
             # Special case it for now, but EDNY/AOUSC follow is required:
             return "https://ecf.nyed.uscourts.gov/cgi-bin/readyDockets.pl"
-        elif self.court_id == "ared":
+        if self.court_id == "ared":
             # In response to requests from their bar association, the Eastern
             # District of Arkansas has a bunch of RSS feeds that you can see
             # from their homepage. Their default one is limited to orders and
             # opinions, but this one has "All Docket Entries".
             return "https://ecf.ared.uscourts.gov/cgi-bin/rss_outside4.pl"
-        elif self.is_appellate:
+        if self.is_appellate:
             return f"https://ecf.{self.court_id}.uscourts.gov/n/beam/servlet/TransportRoom?servlet=RSSGenerator"
-        else:
-            return f"https://ecf.{self.court_id}.uscourts.gov/{self.PATH}"
+        return f"https://ecf.{self.court_id}.uscourts.gov/{self.PATH}"
 
     async def query(self):
         """Query the RSS feed for a given court ID
@@ -199,7 +200,7 @@ class PacerRssFeed(DocketReport):
         https://github.com/freelawproject/juriscraper/issues/195#issuecomment-385848344
         """
         assert self.session is not None
-        logger.info(f"Querying the RSS feed for {self.court_id}")
+        logger.info("Querying the RSS feed for %s", self.court_id)
         # The timeout here is a bit tricky. Too long, and national PACER
         # outages cause us grief. Too short and slow courts don't get done.
         # Previously, this value has been (60, 300), then 5. Hopefully the
@@ -212,7 +213,8 @@ class PacerRssFeed(DocketReport):
         self.response.raise_for_status()
         self._parse_text(self.response.text)
 
-    def _parse_text(self, text):
+    @override
+    def _parse_text(self, text: str) -> None:
         """Parse the feed and set self.feed
 
         :param text: The text of the RSS feed.
@@ -255,7 +257,7 @@ class PacerRssFeed(DocketReport):
         docket_number, docket_number_components = self._parse_docket_number(
             entry.title
         )
-        data = {
+        data: dict = {
             "court_id": self.court_id,
             "pacer_case_id": (
                 get_pacer_case_id_from_nonce_url(entry.link)
@@ -285,8 +287,7 @@ class PacerRssFeed(DocketReport):
         data.update(self._parse_get_trustee_type_office_chapter(entry.summary))
         # Include the docket_number components.
         data.update(docket_number_components)
-        data = clean_court_object(data)
-        return data
+        return clean_court_object(data)
 
     @property
     def parties(self):
@@ -351,7 +352,7 @@ class PacerRssFeed(DocketReport):
 
     def _parse_docket_number(
         self, title_text: str | None = None
-    ) -> tuple[str | None, dict[str, str | None]]:
+    ) -> tuple[str | None, DocketNumberComponents]:
         """Parse docket numbers from a list of potential ones. Also parse
         the docket number components.
 
@@ -388,15 +389,13 @@ class PacerRssFeed(DocketReport):
         except IndexError:
             return "Unknown Case Title"
         case_name = unescape(case_name)
-        case_name = clean_string(harmonize(case_name))
-        return case_name
+        return clean_string(harmonize(case_name))
 
 
 async def _main():
     # For help: python -m juriscraper.pacer.rss_feeds -h
     parser = argparse.ArgumentParser(
-        prog="python -m %s.%s"
-        % (__package__, os.path.splitext(os.path.basename(sys.argv[0]))[0])
+        prog="python -m %s.%s" % (__package__, pathlib.Path(sys.argv[0]).stem)
     )
     parser.add_argument(
         "-b",
@@ -439,7 +438,7 @@ sorry if that was your filename.""",
                 "Reading RSS feed from %s as %s"
                 % (args.court_or_file, feed.court_id)
             )
-            f = open(args.court_or_file)  # noqa: SIM115
+            f = pathlib.Path(args.court_or_file).open()  # noqa: SIM115
         feed._parse_text(f.read().decode("utf-8"))
 
     print(f"Got {len(feed.data)} items")

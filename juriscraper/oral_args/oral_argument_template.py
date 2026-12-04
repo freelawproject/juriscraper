@@ -7,7 +7,10 @@ History:
   YYYY-MM-DD: Created by XXX
 """
 
+from datetime import date
+
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.lib.string_utils import convert_date_string, titlecase
 from juriscraper.OralArgumentSite import OralArgumentSite
@@ -28,7 +31,8 @@ class Site(OralArgumentSite):
       Remove this comment before submission.
     """
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list[str]:
         """This is an example of a basic piece of meta data accessible with a
         simple XPath query.
 
@@ -40,7 +44,8 @@ class Site(OralArgumentSite):
         path = "//path/to/text/text()"
         return list(self.html.xpath(path))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list[str]:
         """This example demonstrates how to extract text from an element that
         may contain other elements.
 
@@ -60,7 +65,8 @@ class Site(OralArgumentSite):
             case_names.append(titlecase(s))
         return case_names
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list[date | None]:
         """This is an example of a date field. Note that the format string
         will likely need to be updated to  match the date formats
         on the site you are scraping. The datetime formats can be found
@@ -78,13 +84,15 @@ class Site(OralArgumentSite):
       Remove this comment and any unused methods before submission
     """
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list[str] | None:
         """
         This is typically of the form ##-####
         """
         return None
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list[str] | None:
         """
         For the name of the judge authoring the lead opinion
         """
