@@ -51,48 +51,6 @@
       "severity": "error"
     },
     {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unbound-name",
-      "concise_description": "`mac_or_mc` may be uninitialized",
-      "severity": "error"
-    },
-    {
-      "column": 28,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `str()` call; argument is already of type `str`",
-      "severity": "warn"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str` is not assignable to parameter `object` with type `Buffer` in function `str.__new__`",
-      "severity": "error"
-    },
-    {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 76,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
       "column": 16,
       "path": "juriscraper/opinions/united_states/administrative_agency/asbca.py",
       "name": "missing-attribute",

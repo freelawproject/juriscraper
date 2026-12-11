@@ -231,12 +231,9 @@ def fix_camel_case(s: str) -> str:
                     s_out += s[i]
             elif s[i - 1].islower() and s[i].isupper():
                 # A pattern like 'McLaughlin'
-                try:
-                    mac_or_mc = (s[i - 2] == "a" and s[i - 3] == "M") or s[
-                        i - 2
-                    ] == "M"
-                except KeyError:
-                    s_out += f" {s[i]}"
+                mac_or_mc = (s[i - 2] == "a" and s[i - 3] == "M") or s[
+                    i - 2
+                ] == "M"
                 if s[i - 1] == "c" and mac_or_mc:
                     s_out += s[i]
                 else:
@@ -403,54 +400,23 @@ def clean_string(s) -> str:
 
 
 def force_unicode(
-    s, encoding="utf-8", strings_only=False, errors="strict"
+    s: object,
+    encoding: str = "utf-8",
+    errors: str = "strict",
 ) -> str:
-    # Borrows heavily from django.utils.encoding.force_unicode.
-    # This should be applied to *input* not *output*!
-    # Handle the common case first, saves 30-40% in performance when s
-    # is an instance of unicode. This function gets called often in that
-    # setting.
+    """Convert any object to a string, decoding it if it is bytes.
+
+    :param s: The object to convert.
+    :param encoding: The encoding to decode bytes with.
+    :param errors: The error handling scheme to decode bytes with, as
+    defined by `bytes.decode`.
+    :return: The object as a string.
+    """
     if isinstance(s, str):
         return s
-    try:
-        if not isinstance(s, str):
-            if hasattr(s, "__unicode__"):
-                s = str(s)
-            else:
-                try:
-                    s = str(str(s), encoding, errors)
-                except UnicodeEncodeError:
-                    if not isinstance(s, Exception):
-                        raise
-                    # If we get to here, the caller has passed in an Exception
-                    # subclass populated with non-ASCII data without special
-                    # handling to display as a string. We need to handle this
-                    # without raising a further exception. We do an
-                    # approximation to what the Exception's standard str()
-                    # output should be.
-                    s = " ".join(
-                        [
-                            force_unicode(arg, encoding, strings_only, errors)
-                            for arg in s
-                        ]
-                    )
-        elif not isinstance(s, str):
-            # Note: We use .decode() here, instead of unicode(s, encoding,
-            # errors), so that if s is a SafeString, it ends up being a
-            # SafeUnicode at the end.
-            s = s.decode(encoding, errors)
-    except UnicodeDecodeError:
-        if not isinstance(s, Exception):
-            raise
-        # If we get to here, the caller has passed in an Exception
-        # subclass populated with non-ASCII bytestring data without a
-        # working unicode method. Try to handle this without raising a
-        # further exception by individually forcing the exception args
-        # to unicode.
-        s = " ".join(
-            [force_unicode(arg, encoding, strings_only, errors) for arg in s]
-        )
-    return s
+    if isinstance(s, bytes):
+        return s.decode(encoding, errors)
+    return str(s)
 
 
 def trunc(s: str, length: int, ellipsis: str | None = None) -> str:
@@ -826,7 +792,7 @@ def size_string_to_bytes(size: str) -> int:
     n_bytes = float(size_group)
     units = {"B": 1, "KB": 10**3, "MB": 10**6, "GB": 10**9, "TB": 10**12}
     size_unit = units.get(size_unit_group, 0)
-    return int(round(n_bytes * size_unit))
+    return round(n_bytes * size_unit)
 
 
 def clean_url(url: str) -> str:
