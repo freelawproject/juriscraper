@@ -35,7 +35,8 @@ Changes:
 - Loosen `state.docket.Docket.date_filed` to allow `None` to line up with observed data
 - Loosen generic type bounds for state docket entries and parties
 - Convert `Enum`s with `str` values to `StrEnum`s (`state.docket.DocketEntryType`, `state.docket.TransferDirection`, `state.docket.TransferReason`, `state.docket.PartyType`, `state.docket.DocketType`, and `state.florida.courts.CourtID`)
--
+- Update `geonamescache` from v2.0.0 to v3.0.0
+- Add annotations to various sites in `lib`
 
 Fixes:
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
