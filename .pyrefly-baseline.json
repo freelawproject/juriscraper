@@ -3299,13 +3299,6 @@
       "severity": "error"
     },
     {
-      "column": 19,
-      "path": "juriscraper/state/florida/cases.py",
-      "name": "bad-specialization",
-      "concise_description": "`FloridaDocketEntry` is not assignable to upper bound `DocketEntry[Document]` of type variable `_DocketDocketEntry`",
-      "severity": "error"
-    },
-    {
       "column": 5,
       "path": "juriscraper/state/texas/supreme_court.py",
       "name": "bad-override",
