@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 
 from lxml import html
+from lxml.etree import QName
 from lxml.html import HtmlElement
 
 
@@ -146,6 +147,8 @@ def parse_description_html(td: HtmlElement) -> str:
 
     for child in td:
         tag = getattr(child, "tag", "")
+        if isinstance(tag, QName):
+            tag = tag.localname
         if tag and tag.lower() == "br":
             break
         # If a documentlinks span appears before a <br>, stop there too.
@@ -232,26 +235,26 @@ def clean_lower_court_cases(raw_text: str) -> list[str]:
         return raw_text.split(",")
 
     # Case Range expansion: "97-1715/98-1111 to 1115" or "97-1715/1111 to 1115"
-    if re.search(r"\d+/\d+(-\d+)? to \d+", raw_text):
-        parts = raw_text.split("/")
-        cleaned = [parts[0]]
-        range_part = parts[1]
+    if (
+        range_match := re.search(
+            r"(\d+)-(\d+)\/(\d+)(?:-(\d+))? to (?:\d+-)?(\d+)", raw_text
+        )
+    ) is not None:
+        cleaned = [f"{range_match[1]}-{range_match[2]}"]
 
-        if " to " in range_part:
-            start, end = range_part.split(" to ")
-            if "-" in start:
-                sprefix, snum = re.match(r"(\d+)-(\d+)", start).groups()
-                cleaned.append(f"{sprefix}-{snum}")
-                end_num = int(re.match(r"(\d+-)?(\d+)", end).groups()[-1])
-                cleaned.extend(
-                    f"{sprefix}-{i}" for i in range(int(snum) + 1, end_num + 1)
-                )
-            else:
-                prefix = parts[0].split("-")[0]
-                s, e = map(int, range_part.split(" to "))
-                cleaned.extend(f"{prefix}-{i}" for i in range(s, e + 1))
+        if range_match[4]:
+            sprefix = range_match[3]
+            snum = range_match[4]
+            cleaned.append(f"{sprefix}-{snum}")
+            end_num = int(range_match[5])
+            cleaned.extend(
+                f"{sprefix}-{i}" for i in range(int(snum) + 1, end_num + 1)
+            )
         else:
-            cleaned.append(f"{parts[0].split('-')[0]}-{range_part.strip()}")
+            prefix = range_match[1]
+            s = int(range_match[3])
+            e = int(range_match[5])
+            cleaned.extend(f"{prefix}-{i}" for i in range(s, e + 1))
 
         return cleaned
 
