@@ -2,7 +2,7 @@ import os
 import sys
 import warnings
 
-from httpx import Response
+from httpx import Headers, Request, Response
 
 from .exceptions import SlownessException
 
@@ -54,8 +54,14 @@ def warn_generated_compare_file(path_to_compare_file: str) -> None:
 class MockResponse(Response):
     """Mock a Request Response"""
 
-    def __init__(self, status_code, content=None, headers=None, request=None):
-        self.status_code = status_code
-        self._content = content
-        self.headers = headers
-        self.request = request
+    def __init__(
+        self,
+        status_code: int,
+        content: bytes,
+        headers: Headers,
+        request: Request,
+    ):
+        self.status_code: int = status_code
+        self._content: bytes = content
+        self.headers: Headers = headers
+        self.request: Request = request

@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import os
 import re
+from typing import TypedDict
 
 from juriscraper.AbstractSite import logger
 from juriscraper.OpinionSite import OpinionSite
@@ -18,13 +19,20 @@ def get_justice_dot_gov_auth_cookies(html_text: str) -> dict[str, str]:
     :param html_text: the HTML response
     :return: a dict with to populate Site.cookies with
     """
-    salt = re.search(r'let public_salt = "(?P<salt>.+)";', html_text).group(
-        "salt"
-    )
-    candidates = re.search(
-        r'candidates = "(?P<candidate1>.+)/(?P<candidate2>.+)"\.split',
-        html_text,
-    )
+    if (
+        salt_match := re.search(
+            r'let public_salt = "(?P<salt>.+)";', html_text
+        )
+    ) is None:
+        raise TypeError("Could not find salt")
+    salt = salt_match.group("salt")
+    if (
+        candidates := re.search(
+            r'candidates = "(?P<candidate1>.+)/(?P<candidate2>.+)"\.split',
+            html_text,
+        )
+    ) is None:
+        raise TypeError("Could not find candidates")
     candidate1 = candidates.group("candidate1")
     candidate2 = candidates.group("candidate2")
     auth_1 = (
@@ -62,10 +70,16 @@ def set_api_token_header(site: OpinionSite) -> None:
     site.needs_special_headers = True
 
 
+class _AWSSigV4Creds(TypedDict):
+    SessionToken: str
+    SecretKey: str
+    AccessKeyId: str
+
+
 def generate_aws_sigv4_headers(
     payload: str,
-    table_name: str | None = None,
-    creds: dict | None = None,
+    table_name: str,
+    creds: _AWSSigV4Creds,
     signed_headers: str = "host;x-amz-date;x-amz-security-token;x-amz-target",
     target: str = "DynamoDB_20120810.Scan",
     service: str = "dynamodb",
@@ -86,7 +100,7 @@ def generate_aws_sigv4_headers(
     :return: signed headers to use to query db
     """
     # 1. Prepare SigV4 signing
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.UTC)
     amz_date = now.strftime("%Y%m%dT%H%M%SZ")
     date_stamp = now.strftime("%Y%m%d")
     payload_hash = hashlib.sha256(payload.encode()).hexdigest()
@@ -124,7 +138,7 @@ def generate_aws_sigv4_headers(
     )
 
     # Signing key derivation
-    def sign(key, msg):
+    def sign(key: bytes, msg: str) -> bytes:
         return hmac.new(key, msg.encode(), hashlib.sha256).digest()
 
     k_date = sign(("AWS4" + creds["SecretKey"]).encode(), date_stamp)

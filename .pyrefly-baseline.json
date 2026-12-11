@@ -30,174 +30,6 @@
       "severity": "error"
     },
     {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 11,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "deprecated",
-      "concise_description": "`datetime.datetime.utcnow` is deprecated",
-      "severity": "warn"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 39,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/date_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/lib/email_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `Message` has no attribute `decode`",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/exceptions.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 32,
-      "path": "juriscraper/lib/html_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `findall`",
-      "severity": "error"
-    },
-    {
-      "column": 60,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `encode`",
-      "severity": "error"
-    },
-    {
-      "column": 51,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str | None` is not assignable to parameter `url` with type `URL | str` in function `httpx._client.AsyncClient.get`",
-      "severity": "error"
-    },
-    {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unbound-name",
-      "concise_description": "`mac_or_mc` may be uninitialized",
-      "severity": "error"
-    },
-    {
-      "column": 28,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `str()` call; argument is already of type `str`",
-      "severity": "warn"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str` is not assignable to parameter `object` with type `Buffer` in function `str.__new__`",
-      "severity": "error"
-    },
-    {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 76,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
-      "column": 25,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `_content` with type `bytes`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `headers` with type `Headers`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `value` with type `Request` in function `httpx._models.Response.request`",
-      "severity": "error"
-    },
-    {
       "column": 16,
       "path": "juriscraper/opinions/united_states/administrative_agency/asbca.py",
       "name": "missing-attribute",
@@ -2319,6 +2151,13 @@
       "severity": "error"
     },
     {
+      "column": 44,
+      "path": "juriscraper/pacer/claims_activity.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `date | list[dict[str, str]] | str | None` is not assignable to parameter `text` with type `str` in function `juriscraper.lib.string_utils.harmonize`",
+      "severity": "error"
+    },
+    {
       "column": 43,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
@@ -3135,6 +2974,13 @@
       "path": "juriscraper/pacer/reports.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `raise_for_status`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/pacer/reports.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `request` with type `Response` in function `juriscraper.lib.html_utils.set_response_encoding`",
       "severity": "error"
     },
     {
