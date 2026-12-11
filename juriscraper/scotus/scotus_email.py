@@ -549,7 +549,7 @@ class SCOTUSEmail:
         return anchor.get("href")
 
 
-def _main():
+def _main() -> None:
     """Parse a local email file and pretty print extracted data.
 
     :return: None
