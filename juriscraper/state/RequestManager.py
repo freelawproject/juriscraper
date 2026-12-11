@@ -113,7 +113,7 @@ class ScheduledRequest(Request):
         )
         self.follow_redirects: bool | UseClientDefault = follow_redirects
         self.response: asyncio.Future[Response] = asyncio.Future()
-        self.attempt = 0
+        self.attempt: int = 0
 
     @classmethod
     def _from_httpx_request(

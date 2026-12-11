@@ -57,7 +57,7 @@ class ScraperRequestManager:
                 the request manager instance and the response object.
         """
         if session is not None:
-            self.session = session
+            self.session: httpx.AsyncClient = session
         else:
             self.session = httpx.AsyncClient(http2=True, follow_redirects=True)
             self.session.headers.update(
@@ -68,7 +68,7 @@ class ScraperRequestManager:
                 }
             )
 
-        self.all_response_fn = all_response_fn
+        self.all_response_fn: ResponseCallback | None = all_response_fn
 
     async def aclose(self) -> None:
         """Close the HTTP session."""
@@ -173,7 +173,7 @@ class BaseStateScraper(ABC):
 
         self._owns_request_manager = request_manager is None
         if request_manager is not None:
-            self.request_manager = request_manager
+            self.request_manager: ScraperRequestManager = request_manager
         else:
             self.request_manager = ScraperRequestManager()
 
