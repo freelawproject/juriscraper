@@ -86,7 +86,7 @@ class AutoLoggingException(Exception):
             extra = None
 
         # pass custom data that an outer try/except block can access
-        self.data = data
+        self.data: dict[str, Any] | None = data
 
         logger.log(logging_level, message, extra=extra)
         super().__init__(message)

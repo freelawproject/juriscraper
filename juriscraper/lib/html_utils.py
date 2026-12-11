@@ -21,7 +21,7 @@ try:
 except ImportError:
     import chardet
 
-ALLOWED_ATTRIBUTES = deepcopy(nh3.ALLOWED_ATTRIBUTES)
+ALLOWED_ATTRIBUTES: dict[str, set[str]] = deepcopy(nh3.ALLOWED_ATTRIBUTES)
 ALLOWED_ATTRIBUTES["a"].update({"id", "onclick"})
 ALLOWED_ATTRIBUTES["div"] = {"class", "id"}
 ALLOWED_ATTRIBUTES["font"] = {"face", "size"}
@@ -38,7 +38,7 @@ ALLOWED_ATTRIBUTES["span"] = {"class"}
 ALLOWED_ATTRIBUTES["table"].update({"border", "class"})
 ALLOWED_ATTRIBUTES["tr"].add("class")
 
-ALLOWED_TAGS = deepcopy(nh3.ALLOWED_TAGS)
+ALLOWED_TAGS: set[str] = deepcopy(nh3.ALLOWED_TAGS)
 ALLOWED_TAGS.add("font")
 ALLOWED_TAGS.add("form")
 ALLOWED_TAGS.add("input")

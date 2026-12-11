@@ -61,7 +61,7 @@ class MockResponse(Response):
         headers: Headers,
         request: Request,
     ):
-        self.status_code = status_code
-        self._content = content
-        self.headers = headers
-        self.request = request
+        self.status_code: int = status_code
+        self._content: bytes = content
+        self.headers: Headers = headers
+        self.request: Request = request
