@@ -32,27 +32,6 @@
     {
       "column": 12,
       "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
       "name": "implicit-any-type-argument",
       "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
       "severity": "error"
@@ -63,34 +42,6 @@
       "name": "deprecated",
       "concise_description": "`datetime.datetime.utcnow` is deprecated",
       "severity": "warn"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 39,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
     },
     {
       "column": 15,

@@ -18,13 +18,20 @@ def get_justice_dot_gov_auth_cookies(html_text: str) -> dict[str, str]:
     :param html_text: the HTML response
     :return: a dict with to populate Site.cookies with
     """
-    salt = re.search(r'let public_salt = "(?P<salt>.+)";', html_text).group(
-        "salt"
-    )
-    candidates = re.search(
-        r'candidates = "(?P<candidate1>.+)/(?P<candidate2>.+)"\.split',
-        html_text,
-    )
+    if (
+        salt_match := re.search(
+            r'let public_salt = "(?P<salt>.+)";', html_text
+        )
+    ) is None:
+        raise TypeError("Could not find salt")
+    salt = salt_match.group("salt")
+    if (
+        candidates := re.search(
+            r'candidates = "(?P<candidate1>.+)/(?P<candidate2>.+)"\.split',
+            html_text,
+        )
+    ) is None:
+        raise TypeError("Could not find candidates")
     candidate1 = candidates.group("candidate1")
     candidate2 = candidates.group("candidate2")
     auth_1 = (
@@ -64,8 +71,8 @@ def set_api_token_header(site: OpinionSite) -> None:
 
 def generate_aws_sigv4_headers(
     payload: str,
-    table_name: str | None = None,
-    creds: dict | None = None,
+    table_name: str,
+    creds: dict,
     signed_headers: str = "host;x-amz-date;x-amz-security-token;x-amz-target",
     target: str = "DynamoDB_20120810.Scan",
     service: str = "dynamodb",
