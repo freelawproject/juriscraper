@@ -71,6 +71,25 @@ class RequestManagerCoreTest(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.manager._requests)
         self.assertFalse(self.manager._send_lock.locked())
 
+    async def test_request_forwards_auth_and_files(self):
+        seen: list[httpx.Request] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen.append(request)
+            return httpx.Response(200, text="ok")
+
+        manager = _make_manager(handler)
+        try:
+            _ = await manager.post(
+                "https://example.com/",
+                auth=("user", "pass"),
+                files={"upload": ("a.txt", b"contents")},
+            )
+        finally:
+            await manager.aclose()
+        self.assertTrue(seen[0].headers["Authorization"].startswith("Basic "))
+        self.assertIn(b"contents", seen[0].read())
+
     async def test_get_post_put_delete_round_trip(self):
         seen: list[str] = []
 

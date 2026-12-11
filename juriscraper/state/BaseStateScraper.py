@@ -6,11 +6,12 @@ BaseStateScraper is designed for discovering and listing dockets.
 """
 
 from abc import ABC, abstractmethod
-from collections.abc import AsyncGenerator, Callable
+from collections.abc import AsyncGenerator, Callable, Sequence
 from datetime import date
 from types import TracebackType
 from typing import (
     Any,
+    ClassVar,
     Self,
     TypedDict,
     TypeVar,
@@ -57,7 +58,7 @@ class ScraperRequestManager:
                 the request manager instance and the response object.
         """
         if session is not None:
-            self.session = session
+            self.session: httpx.AsyncClient = session
         else:
             self.session = httpx.AsyncClient(http2=True, follow_redirects=True)
             self.session.headers.update(
@@ -68,7 +69,7 @@ class ScraperRequestManager:
                 }
             )
 
-        self.all_response_fn = all_response_fn
+        self.all_response_fn: ResponseCallback | None = all_response_fn
 
     async def aclose(self) -> None:
         """Close the HTTP session."""
@@ -154,7 +155,7 @@ class BaseStateScraper(ABC):
 
     # Override in subclasses to add custom headers to all requests
     ADDITIONAL_HEADERS: dict[str, str] | None = None
-    COURT_IDS: list[str] = []
+    COURT_IDS: ClassVar[Sequence[str]] = ()
 
     def __init__(
         self,
@@ -173,7 +174,7 @@ class BaseStateScraper(ABC):
 
         self._owns_request_manager = request_manager is None
         if request_manager is not None:
-            self.request_manager = request_manager
+            self.request_manager: ScraperRequestManager = request_manager
         else:
             self.request_manager = ScraperRequestManager()
 

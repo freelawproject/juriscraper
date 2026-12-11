@@ -32,6 +32,10 @@ Changes:
 - Adopt tagged dictionary approach for `SCOTUSEmailData`.
 - Structure the types of `OralArgumentSite`.
 - Add a GitHub issue template for reporting failing scrapers #2482
+- Loosen `state.docket.Docket.date_filed` to allow `None` to line up with observed data
+- Loosen generic type bounds for state docket entries and parties
+- Convert `Enum`s with `str` values to `StrEnum`s (`state.docket.DocketEntryType`, `state.docket.TransferDirection`, `state.docket.TransferReason`, `state.docket.PartyType`, `state.docket.DocketType`, and `state.florida.courts.CourtID`)
+-
 
 Fixes:
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99

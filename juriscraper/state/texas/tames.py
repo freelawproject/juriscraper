@@ -12,9 +12,9 @@ Website: https://search.txcourts.gov/CaseSearch.aspx
 
 import asyncio
 import re
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator, Generator, Sequence
 from datetime import date, datetime
-from typing import Any, Final, cast
+from typing import Any, ClassVar, cast
 from urllib.parse import urljoin
 
 from lxml import html
@@ -147,7 +147,7 @@ class TAMESScraper(BaseStateScraper):
         "sec-fetch-dest": "document",
     }
 
-    COURT_IDS: Final[list[str]] = [c.value for c in CourtID]
+    COURT_IDS: ClassVar[Sequence[str]] = [c.value for c in CourtID]
 
     MAX_RESULTS_PER_SEARCH: int = 1000
 
@@ -172,7 +172,7 @@ class TAMESScraper(BaseStateScraper):
         self._form_bar_number: str = ""
         self._result_bar_number: str = ""
 
-    def scrape(self):
+    def scrape(self) -> None:
         pass
 
     @override
@@ -546,7 +546,7 @@ class TAMESScraper(BaseStateScraper):
 
     async def _fetch_next_page(
         self, tree: HtmlElement, form_data: dict[str, str]
-    ):
+    ) -> HtmlElement:
         """Fetch the next page of results."""
 
         next_button = cast(
