@@ -12,9 +12,9 @@ Website: https://search.txcourts.gov/CaseSearch.aspx
 
 import asyncio
 import re
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator, Generator, Sequence
 from datetime import date, datetime
-from typing import Any, Final, cast
+from typing import Any, ClassVar, cast
 from urllib.parse import urljoin
 
 from lxml import html
@@ -147,7 +147,7 @@ class TAMESScraper(BaseStateScraper):
         "sec-fetch-dest": "document",
     }
 
-    COURT_IDS: Final[list[str]] = [c.value for c in CourtID]
+    COURT_IDS: ClassVar[Sequence[str]] = [c.value for c in CourtID]
 
     MAX_RESULTS_PER_SEARCH: int = 1000
 

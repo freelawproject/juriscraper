@@ -6,11 +6,12 @@ BaseStateScraper is designed for discovering and listing dockets.
 """
 
 from abc import ABC, abstractmethod
-from collections.abc import AsyncGenerator, Callable
+from collections.abc import AsyncGenerator, Callable, Sequence
 from datetime import date
 from types import TracebackType
 from typing import (
     Any,
+    ClassVar,
     Self,
     TypedDict,
     TypeVar,
@@ -154,7 +155,7 @@ class BaseStateScraper(ABC):
 
     # Override in subclasses to add custom headers to all requests
     ADDITIONAL_HEADERS: dict[str, str] | None = None
-    COURT_IDS: list[str] = []
+    COURT_IDS: ClassVar[Sequence[str]] = ()
 
     def __init__(
         self,

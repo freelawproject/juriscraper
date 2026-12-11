@@ -3269,55 +3269,6 @@
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `groups`",
       "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/state/RequestManager.py",
-      "name": "bad-override",
-      "concise_description": "Class member `RequestManager.request` overrides parent class `AsyncClient` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/state/RequestManager.py",
-      "name": "bad-override",
-      "concise_description": "Class member `RequestManager.send` overrides parent class `AsyncClient` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 43,
-      "path": "juriscraper/state/florida/cases.py",
-      "name": "unknown-variable-type",
-      "concise_description": "The type of `e` is unknown; it is inferred as an implicit `Any`",
-      "severity": "error"
-    },
-    {
-      "column": 43,
-      "path": "juriscraper/state/florida/cases.py",
-      "name": "unknown-variable-type",
-      "concise_description": "The type of `e` is unknown; it is inferred as an implicit `Any`",
-      "severity": "error"
-    },
-    {
-      "column": 5,
-      "path": "juriscraper/state/texas/supreme_court.py",
-      "name": "bad-override",
-      "concise_description": "Class member `TexasSupremeCourtDocket.case_events` overrides parent class `TexasCommonData` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 5,
-      "path": "juriscraper/state/texas/supreme_court.py",
-      "name": "bad-override",
-      "concise_description": "Class member `TexasSupremeCourtDocket.appellate_briefs` overrides parent class `TexasCommonData` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 5,
-      "path": "juriscraper/state/texas/tames.py",
-      "name": "bad-override",
-      "concise_description": "Class member `TAMESScraper.COURT_IDS` overrides parent class `BaseStateScraper` in an inconsistent manner",
-      "severity": "error"
     }
   ]
 }
