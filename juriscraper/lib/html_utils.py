@@ -1,15 +1,19 @@
 #!/usr/bin/env python
 import re
 from copy import deepcopy
+from logging import getLogger
 from typing import cast
 from urllib.parse import urlsplit, urlunsplit
 
 import nh3
 from httpx import Response
 from lxml import etree, html
+from lxml.etree import Element
 from lxml.html import HtmlElement, fromstring, tostring
 
 from juriscraper.lib.string_utils import clean_string
+
+logger = getLogger()
 
 try:
     # Use charset-normalizer for performance to detect the character encoding.
@@ -41,16 +45,16 @@ ALLOWED_TAGS.add("input")
 ALLOWED_TAGS.add("script")
 
 
-def get_xml_parsed_text(text):
+def get_xml_parsed_text(text: str) -> Element:
     return etree.fromstring(text)
 
 
-def get_html_parsed_text(text):
+def get_html_parsed_text(text: str) -> HtmlElement:
     return html.fromstring(text)
 
 
-def get_html_from_element(element):
-    return tostring(element)
+def get_html_from_element(element: HtmlElement) -> str:
+    return tostring(element, encoding="unicode")
 
 
 def get_html5_parsed_text(text: str) -> HtmlElement:
@@ -174,7 +178,7 @@ def get_visible_text(html_content: str) -> str:
     return " ".join(text)
 
 
-def set_response_encoding(request):
+def set_response_encoding(request: Response) -> None:
     """Set the encoding if it isn't set already.
 
     Use charset-normalizer for added performance.
@@ -195,9 +199,14 @@ def set_response_encoding(request):
             # once requests is upgraded
             if isinstance(request.content, str):
                 as_bytes = request.content.encode()
-                request.encoding = chardet.detect(as_bytes)["encoding"]
+                encoding = chardet.detect(as_bytes)["encoding"]
             else:
-                request.encoding = chardet.detect(request.content)["encoding"]
+                encoding = chardet.detect(request.content)["encoding"]
+
+            if encoding is not None:
+                request.encoding = encoding
+            else:
+                logger.warning("Unable to determine response encoding.")
 
 
 def clean_html(text: str) -> str:

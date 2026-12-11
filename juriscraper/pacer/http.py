@@ -161,7 +161,7 @@ class PacerSession(httpx.AsyncClient):
         # Historical name. This now controls eager ACMS session initialization;
         # bearer tokens are fetched later during case requests.
         self.get_acms_tokens = get_acms_tokens
-        self.acms_user_data = {}
+        self.acms_user_data: dict[str, Any] = {}
         self.acms_tokens = {}
         # Per-court ACMS auth cookies
         self.acms_cookies: dict[str, Cookies] = {}

@@ -282,7 +282,7 @@ BW = (
 BAD_WORDS = re.compile(r"^(%s)(,|\.)?$" % BW, re.I)
 
 
-def harmonize(text) -> str:
+def harmonize(text: str) -> str:
     """Fixes case names so they are cleaner.
 
     Using a bunch of regex's, this function cleans up common data problems in
@@ -306,9 +306,9 @@ def harmonize(text) -> str:
     text = re.sub(r"\sv\.?\s", " v. ", text)
 
     # Remove the BAD_WORDS.
-    text = text.split()
+    split_text = text.split()
     cleaned_text = []
-    for word in text:
+    for word in split_text:
         word = re.sub(BAD_WORDS, "", word)
         cleaned_text.append(word)
     text = " ".join(cleaned_text)
@@ -341,7 +341,7 @@ def harmonize(text) -> str:
     return clean_string(result)
 
 
-def clean_string(s) -> str:
+def clean_string(s: str) -> str:
     """Clean up strings.
 
     Accomplishes the following:
@@ -384,9 +384,9 @@ def clean_string(s) -> str:
     bad_endings = re.compile(r"%s$" % bad_punctuation)
     bad_beginnings = re.compile(r"^%s" % bad_punctuation)
 
-    s = s.split(" v. ")
+    sp = s.split(" v. ")
     cleaned_string = []
-    for frag in s:
+    for frag in sp:
         frag = re.sub(bad_endings, "", frag)
         frag = re.sub(bad_beginnings, "", frag)
         cleaned_string.append(frag)

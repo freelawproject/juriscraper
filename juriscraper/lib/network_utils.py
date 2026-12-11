@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 import httpx
+from httpx import Response
 
 from juriscraper.lib.exceptions import PacerLoginException, ParsingException
 from juriscraper.lib.log_tools import make_default_logger
@@ -108,7 +109,7 @@ class AcmsApiClient:
         :return: The user data, or an empty dict when the page does not
             report both the account id and the contact type.
         """
-        user = view_model.get("showDocUser")
+        user: dict[str, Any] | None = view_model.get("showDocUser")
         if not isinstance(user, dict):
             return {}
         cso_id = user.get("csoId")
@@ -467,7 +468,7 @@ class AcmsApiClient:
         document_url: str,
         max_attempts: int = 90,
         poll_interval: float = 1.0,
-    ):
+    ) -> Response:
         """
         Requests generation and download of a merged PDF from the remote API.
 
