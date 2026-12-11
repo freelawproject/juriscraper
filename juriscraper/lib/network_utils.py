@@ -82,7 +82,9 @@ class AcmsApiClient:
     def __init__(self, session: "PacerSession", court_id: str):
         self.session: PacerSession = session
         self.court_id: str = court_id
-        self.base_url: str = self.BASE_URL_TEMPLATE.format(court_id=self.court_id)
+        self.base_url: str = self.BASE_URL_TEMPLATE.format(
+            court_id=self.court_id
+        )
         self.index_content_url: str = self.INDEX_CONTENT_URL_TEMPLATE.format(
             court_id=self.court_id
         )
