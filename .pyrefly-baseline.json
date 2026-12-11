@@ -30,20 +30,6 @@
       "severity": "error"
     },
     {
-      "column": 11,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "deprecated",
-      "concise_description": "`datetime.datetime.utcnow` is deprecated",
-      "severity": "warn"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/date_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
       "column": 16,
       "path": "juriscraper/opinions/united_states/administrative_agency/asbca.py",
       "name": "missing-attribute",
