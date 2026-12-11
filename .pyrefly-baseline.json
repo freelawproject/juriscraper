@@ -30,13 +30,6 @@
       "severity": "error"
     },
     {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
       "column": 11,
       "path": "juriscraper/lib/auth_utils.py",
       "name": "deprecated",
@@ -55,34 +48,6 @@
       "path": "juriscraper/lib/email_utils.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `Message` has no attribute `decode`",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/exceptions.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 32,
-      "path": "juriscraper/lib/html_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `findall`",
-      "severity": "error"
-    },
-    {
-      "column": 60,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `encode`",
-      "severity": "error"
-    },
-    {
-      "column": 51,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str | None` is not assignable to parameter `url` with type `URL | str` in function `httpx._client.AsyncClient.get`",
       "severity": "error"
     },
     {
@@ -126,27 +91,6 @@
       "name": "unnecessary-type-conversion",
       "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
       "severity": "warn"
-    },
-    {
-      "column": 25,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `_content` with type `bytes`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `headers` with type `Headers`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `value` with type `Request` in function `httpx._models.Response.request`",
-      "severity": "error"
     },
     {
       "column": 16,

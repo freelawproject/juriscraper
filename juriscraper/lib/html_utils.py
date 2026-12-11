@@ -317,9 +317,9 @@ def parse_table(table: HtmlElement) -> dict[str, list[HtmlElement]]:
         for th in cast(list[HtmlElement], table.xpath(".//thead//th"))
     ]
     if len(headers) == 0:
-        headers = list(
-            map(str, range(len(table.find(".//tr").findall(".//td"))))
-        )
+        if (tr := table.find(".//tr")) is None:
+            raise TypeError("Unable to find <tr> element.")
+        headers = [str(i) for i in range(len(tr.findall(".//td")))]
         rows = table.findall("./tr")
     else:
         rows = table.findall("./tbody/tr")

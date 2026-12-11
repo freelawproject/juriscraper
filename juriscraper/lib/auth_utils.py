@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import os
 import re
+from typing import TypedDict
 
 from juriscraper.AbstractSite import logger
 from juriscraper.OpinionSite import OpinionSite
@@ -69,10 +70,16 @@ def set_api_token_header(site: OpinionSite) -> None:
     site.needs_special_headers = True
 
 
+class _AWSSigV4Creds(TypedDict):
+    SessionToken: str
+    SecretKey: str
+    AccessKeyId: str
+
+
 def generate_aws_sigv4_headers(
     payload: str,
     table_name: str,
-    creds: dict,
+    creds: _AWSSigV4Creds,
     signed_headers: str = "host;x-amz-date;x-amz-security-token;x-amz-target",
     target: str = "DynamoDB_20120810.Scan",
     service: str = "dynamodb",

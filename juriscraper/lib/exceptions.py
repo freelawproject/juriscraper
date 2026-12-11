@@ -1,4 +1,5 @@
 import logging
+from typing import Any
 
 from juriscraper.lib.log_tools import make_default_logger
 
@@ -69,7 +70,7 @@ class AutoLoggingException(Exception):
         logger: logging.Logger | None = None,
         logging_level: int | None = None,
         fingerprint: list[str] | None = None,
-        data: dict | None = None,
+        data: dict[str, Any] | None = None,
     ):
         if not message:
             message = self.message
