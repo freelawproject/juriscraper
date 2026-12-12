@@ -237,10 +237,11 @@ def clean_lower_court_cases(raw_text: str) -> list[str]:
     # Case Range expansion: "97-1715/98-1111 to 1115" or "97-1715/1111 to 1115"
     if (
         range_match := re.search(
-            r"(\d+)-(\d+)\/(\d+)(?:-(\d+))? to (?:\d+-)?(\d+)", raw_text
+            r"([^/]*-)(\d+)\/(\d+)(?:-(\d+))? to (?:\d+-)?(\d+)", raw_text
         )
     ) is not None:
-        cleaned = [f"{range_match[1]}-{range_match[2]}"]
+        prefix = range_match[1]
+        cleaned = [f"{prefix}{range_match[2]}"]
 
         if range_match[4]:
             sprefix = range_match[3]
@@ -251,10 +252,9 @@ def clean_lower_court_cases(raw_text: str) -> list[str]:
                 f"{sprefix}-{i}" for i in range(int(snum) + 1, end_num + 1)
             )
         else:
-            prefix = range_match[1]
             s = int(range_match[3])
             e = int(range_match[5])
-            cleaned.extend(f"{prefix}-{i}" for i in range(s, e + 1))
+            cleaned.extend(f"{prefix}{i}" for i in range(s, e + 1))
 
         return cleaned
 
