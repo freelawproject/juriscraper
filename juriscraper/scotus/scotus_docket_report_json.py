@@ -264,7 +264,7 @@ class SCOTUSDocketReportJSON(SCOTUSDocketReportBase):
         return parties
 
 
-def _main():
+def _main() -> None:
     if len(sys.argv) != 2:
         print("Usage: python -m juriscraper.scotus_docket_report <filepath>")
         print("Please provide a path to a JSON file to parse.")
