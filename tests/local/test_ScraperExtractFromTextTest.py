@@ -2268,6 +2268,217 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
+        "juriscraper.opinions.united_states.attorney_general.laag": [
+            # Verbatim Doctor excerpts of the signature block of real opinions,
+            # at least one per year since 2011. Most are OCR text.
+            # https://ag.louisiana.gov/Opinion/Download/11-0236
+            (
+                "We hope that this opinion has adequately addressed the legal issues you have raised.\nif our office can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJAMES D. “BUDDY” CALDWELL\nATTORNEY GENERAL\n\nBY: < fn fi 2)\nEmalie A. Boyce” >\nAssistant Attorney Général\n\nJDC: EAB",
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/11-0048
+            # The name is split over two lines.
+            (
+                "opportunity to be of service. If you have any questions or comments, please contact our\nOffice.\n\nSincerely yours,\n\n“BUDDY” CALDWELL\n\nJAMES D.\n\nBY:\n\nCharles W. Belsom, Jr.\nAssistant Attorney General\n\nJDC:CWB.: irs",
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/11-0243A
+            (
+                '       We trust this adequately responds to your request. However, if our office can be of\n       further assistance, please do not hesitate to contact us.\n\n                                                        Yours very trUly,\n\n                                                        JAMES D. "BUDDY" CALDWELL\n                                                        Attorney General\n\n                                                        By:   ~ ,4.. ~.JZ\'\n                                                              Benjamin A. Huxen II\n                                                              Assistant Attorney General\n       ..IDC/BAH II',
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/12-0124
+            # The signature covers the end of the name.
+            (
+                'We trust this adequately responds to your request. However. if our office can be\nof fu rther assistance. please do not hesitate to contact us.\n\n                                                 Yours very truly,\n\n                                                 JAMES D. "BU\n                                                 ATTORNEY EN\n\n\n                                         BY:\n\n\n\n..IDC/MJV/chb\n\n\n\n\n1 This office has previously opined that fair market value is best determined by public bid, after\nthe minimum bid is established by appraisal. The appraisal is a professional estimate that',
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/13-0100
+            (
+                "We hope that this opinion has adequately addressed the legal issues you have raised.\n\\f our office can be of any further assistance, please do not hesitate to contact us.\nWith best regards,\n\nJAMES D. “BUDDY? CALDWELL\nATTORNEY GENERAL\n\nov( Lites Wthadl!\n\nAléssica MP Thornhill\nAssistant Attorney General\n\nJDC: JMPT",
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/13-0135
+            # A letter of the name is missing.
+            (
+                'questions about the response contained herein, please feel free to contact our\noffice.\n                                      Yours very truly,.\n\n                                          JAMES  "BUDDY" CALDWELL\n                                          ATTD NE GENERAL\n\n\n                                   BY:\n                                                       . ALLAN\n                                                      tt rney General\n\nJDC/MJV/chb',
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/14-0178
+            (
+                "We hope that this opinion has adequately addressed the legal issues you have raised.\nIf our office can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJAMES D. “BUDDY” CALDWELL\nATTORNEY GENERAL\n\nBY:\n\nAL 1\nMmalie A. Boyce\n\nAssistant BV eneral J)",
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/15-0137
+            (
+                'We trust this adequately responds to your request. However, if our office can be of\nfurther assistance, please do not hesitate to contact us.\n\n\n                                          Yours very truly,\n\n                                          JAMES D. "BUDDY" CALDWELL\n                                          ATTORNEY GENERAL\n\n\n                                          By:    G2AA- i& I\'Y\\ r ~\n                                                 Richard L. McGilTlSeY\n                                                 Assistant Attorney General\nJDCI',
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/15-0147
+            (
+                'We hope this sufficiently answers your inquiry; however, if we may be of any further\nassistance, please do not hesitate to contact our office.\n\n\n                                             With best regards,\n\n                                             JAMES D. "BUDDY" CALDWELL\n                                             A    NEY GENERAL\n\n\n                                      BY:\n                                             Pa icia H. Wilton\n                                             As istant Attorney General\n\nJDC:PHW',
+                {
+                    "OpinionCluster": {
+                        "judges": 'JAMES D. "BUDDY" CALDWELL, Attorney General'
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/16-0047
+            (
+                "We hope that this opinion adequately addresses the legal issues you have raised. {f our\noffice can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\nay. aden OC wlonerte,\n\nMadeline S. Carbonette\nAssistant Attorney General\n\nJL: MSC",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/16-0188
+            # The name was not picked up.
+            (
+                "We hope this response sufficiently answers your inquiry. If we may be of further\nassistance, please do not hesitate to contact our office.\n\nSincerely yours,\n\nBy:\n\nZ i\nee er\nAssistant Attorney General\nJL/MSH/tp\n",
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/17-0087A
+            (
+                "have been declined. Considering the foregoing, La. Atty. Gen. Op. No. 17-0087 is\nhereby recalled.\n\nVery truly yours,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\nOHN C. MORRIS IV\nAssistant Attorney General\n\nJL:JCM\n",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/17-0034
+            # The closing was not picked up.
+            (
+                "RNEY GENERAL\n\nBy:\n\nPATRICIA H. WILTON\nAssistant Attorney General\nJL:PHW\n\n* We reviewed the form you attached to your request that you advise is being used by another school",
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/18-0062
+            (
+                "We hope that this opinion adequately addresses the legal issues you have raised. If our\noffice can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJEFF LANDRY\nATTORNEY GENERA\n\nay. advo & Carlorette\n\nMadeline S. Carbonette\nAssistant Attorney General\n\nJL: MSC",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/19-0060
+            (
+                "We hope that this opinion has adequately addressed the legal issues you have raised.\ntf our office can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\ntfrey M. Wale\nsistant Attorney General\n\nJL: JMW\n\n1 See also La. Atty. Gen. Op. No. 78-244, stating that, “[iJf, as discussed above, there are no rules or",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/20-0047
+            (
+                "We trust this adequately responds to your request. However, if our office can be of\nfurther assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\nC. Austin Holliday /\nAssistant Attorney General\n\nBY:\n\n® La. C.C. art. 10.",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/21-0032
+            (
+                "We hope that this opinion has adequately addressed the legal issues you have raised. If\nour office can be of any further assistance, please do not hesitate to contact us.\n\nYours very truly,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\nstin H. Lester\nssistant Attorney General\n\n' See, La. Atty. Gen. Ops. No. 05-0210, 02-0240, 96-485 and 84-830.\n\n2 La. Atty. Gen. Op. No. 95-143.",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/22-0041
+            (
+                "We trust this adequately responds to your request. However, if our office can be of further\nassistance, please do not hesitate to contact us.\n\nBest regards,\n\nJEFF LANDRY\nATTORNEY GENERAL\n\nBY: _¢ 2 aoe ep ce\n\nGraig P. Cassag si\nAssistant Attorne\n\nJL/CPC",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/23-0049
+            (
+                "We hope this sufficiently answers your inquiry; however, if we may be of further\nassistance please do not hesitate to contact our office.\n\n                                            Sincerely,\n\n                                            JEFF LAN DRY\n                                            ATTO,NEY 9ENERAL\n\n                                      By:\n                                            Christoph r J. Ler) o\n                                                                     £-\n                                            Assistant Attornycf General",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/23-0040A
+            (
+                "our office can be of further assistance, please do not hesitate to contact us.\n\n\nWith best regards, I am,\n\n                                     Very truly yours,\n\n                                     JEFF LAN DRY\n\n\n                               By:\n\n\n\nJ L/RM S/cw\n\ncc:     Hon. Philip Padgett, M.D., Coroner, West Baton Rouge Parish\n        Hon. Mark Holder, M.D., Coroner, Sabine Parish\n\x0c",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/23-0111
+            (
+                "We trust that this opinion of the Attorney General adequately responds to your inquiry.\nHowever, if our office can be of further assistance, please do not hesitate to contact us.\n\n                                                        With best regards,\n\n                                                        JEFF LANDRY\n                                                        ATTORNEY GENERAL\n\n\n                                                BY:\n\n\n\n\n                                                        OLIVIA G. BOUDIAUX\n                                                        ASSISTANT ATTbRNEY GENERAL\n\n\nJL:OGB",
+                {
+                    "OpinionCluster": {
+                        "judges": "JEFF LANDRY, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/24-0114
+            (
+                "violations. We trust this adequately responds to your request. However, if our office can\nbe of further assistance, please do not hesitate to contact us.\n\n\n                                                  With best regards,\n\n                                                  LIZ MURRILL\n                                                  ATTO NEY GNERAL\n\n                                           BY:                                \\\n                                                  TERRELT. kENT -_)\n                                                  ASSISTANT ATTORNEY GENERAL\nLM: TK",
+                {
+                    "OpinionCluster": {
+                        "judges": "LIZ MURRILL, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/24-0066
+            # The signature covers the end of the name.
+            (
+                "We hope that this opinion has adequately addressed the questions you have submitted.\nif our office can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nLIZ MUR\nATT, RAL\n\n?\n\nyay. Seep, Ph.D.\nAséistant Atieétney General\n\nBY",
+                {},
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/25-0122A
+            (
+                "We hope that this opinion adequately addresses the legal issues you have raised. If our\noffice can be of any further assistance, please do not hesitate to contact us.\n\nWith best regards,\n\nLIZ MURRILL\nATTORNEY GENERAL\n\nBY: Hann Pylias\nHarley Fredieu\nAssistant Attorney General\n\nLM: HF",
+                {
+                    "OpinionCluster": {
+                        "judges": "LIZ MURRILL, Attorney General"
+                    }
+                },
+            ),
+            # https://ag.louisiana.gov/Opinion/Download/26-0057
+            (
+                "the District's proposed loan program may be permissible under La. Const. art. VII, § 14(A)\nif it satisfies an applicable exception within La. Const. art. VII, §14(B).\n\nYours very truly,\n\nLIZ MURRILL\nATTORNEY GENERAL\n\nBY: ZTE\n\n\"Jason O. Decker\nAssistant Attorney General\n\nLM/JOD",
+                {
+                    "OpinionCluster": {
+                        "judges": "LIZ MURRILL, Attorney General"
+                    }
+                },
+            ),
+        ],
         "juriscraper.opinions.united_states.attorney_general.mdag": [
             (
                 "\nGen. 225 ]                                                    225\n\n                          TAXATION\nPROPERTY TAX – APPLICABILITY OF HOMESTEAD TAX CREDIT\n    TO SPECIAL BENEFIT DISTRICT TAXES\n\n                       December 19, 2014\n",
