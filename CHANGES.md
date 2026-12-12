@@ -24,6 +24,7 @@ Features:
 - Add a date-range backscraper to `dc`, covering August 1998 onwards.
   Documents with an upper case `.PDF` extension, which were skipped, are now
   collected.
+- Add `cbca` scraper for Civilian Board of Contract Appeals Contract Disputes Act decisions, with a backscraper back to 2007. #2395
 -
 
 Changes:
