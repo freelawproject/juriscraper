@@ -541,6 +541,19 @@ class StringUtilTest(unittest.TestCase):
             unicode_string = force_unicode(pair[0])
             self.assertEqual(titlecase(unicode_string, DEBUG=False), pair[1])
 
+    def test_force_unicode(self):
+        """Are strings, bytes and other objects all converted to strings?"""
+        self.assertEqual(force_unicode("déjà vu"), "déjà vu")
+        self.assertEqual(force_unicode("déjà vu".encode()), "déjà vu")
+        self.assertEqual(
+            force_unicode("déjà vu".encode("latin-1"), encoding="latin-1"),
+            "déjà vu",
+        )
+        self.assertEqual(force_unicode(b"caf\xff", errors="ignore"), "caf")
+        with self.assertRaises(UnicodeDecodeError):
+            force_unicode(b"caf\xff")
+        self.assertEqual(force_unicode(2024), "2024")
+
     def test_fixing_camel_case(self):
         """Can we correctly identify and fix camelCase?"""
         test_pairs = (

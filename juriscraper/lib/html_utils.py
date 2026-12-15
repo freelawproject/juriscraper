@@ -1,15 +1,19 @@
 #!/usr/bin/env python
 import re
 from copy import deepcopy
+from logging import getLogger
 from typing import cast
 from urllib.parse import urlsplit, urlunsplit
 
 import nh3
 from httpx import Response
 from lxml import etree, html
+from lxml.etree import Element
 from lxml.html import HtmlElement, fromstring, tostring
 
 from juriscraper.lib.string_utils import clean_string
+
+logger = getLogger()
 
 try:
     # Use charset-normalizer for performance to detect the character encoding.
@@ -17,7 +21,7 @@ try:
 except ImportError:
     import chardet
 
-ALLOWED_ATTRIBUTES = deepcopy(nh3.ALLOWED_ATTRIBUTES)
+ALLOWED_ATTRIBUTES: dict[str, set[str]] = deepcopy(nh3.ALLOWED_ATTRIBUTES)
 ALLOWED_ATTRIBUTES["a"].update({"id", "onclick"})
 ALLOWED_ATTRIBUTES["div"] = {"class", "id"}
 ALLOWED_ATTRIBUTES["font"] = {"face", "size"}
@@ -34,23 +38,23 @@ ALLOWED_ATTRIBUTES["span"] = {"class"}
 ALLOWED_ATTRIBUTES["table"].update({"border", "class"})
 ALLOWED_ATTRIBUTES["tr"].add("class")
 
-ALLOWED_TAGS = deepcopy(nh3.ALLOWED_TAGS)
+ALLOWED_TAGS: set[str] = deepcopy(nh3.ALLOWED_TAGS)
 ALLOWED_TAGS.add("font")
 ALLOWED_TAGS.add("form")
 ALLOWED_TAGS.add("input")
 ALLOWED_TAGS.add("script")
 
 
-def get_xml_parsed_text(text):
+def get_xml_parsed_text(text: str) -> Element:
     return etree.fromstring(text)
 
 
-def get_html_parsed_text(text):
+def get_html_parsed_text(text: str) -> HtmlElement:
     return html.fromstring(text)
 
 
-def get_html_from_element(element):
-    return tostring(element)
+def get_html_from_element(element: HtmlElement) -> str:
+    return tostring(element, encoding="unicode")
 
 
 def get_html5_parsed_text(text: str) -> HtmlElement:
@@ -174,7 +178,7 @@ def get_visible_text(html_content: str) -> str:
     return " ".join(text)
 
 
-def set_response_encoding(request):
+def set_response_encoding(request: Response) -> None:
     """Set the encoding if it isn't set already.
 
     Use charset-normalizer for added performance.
@@ -195,9 +199,14 @@ def set_response_encoding(request):
             # once requests is upgraded
             if isinstance(request.content, str):
                 as_bytes = request.content.encode()
-                request.encoding = chardet.detect(as_bytes)["encoding"]
+                encoding = chardet.detect(as_bytes)["encoding"]
             else:
-                request.encoding = chardet.detect(request.content)["encoding"]
+                encoding = chardet.detect(request.content)["encoding"]
+
+            if encoding is not None:
+                request.encoding = encoding
+            else:
+                logger.warning("Unable to determine response encoding.")
 
 
 def clean_html(text: str) -> str:
@@ -317,9 +326,9 @@ def parse_table(table: HtmlElement) -> dict[str, list[HtmlElement]]:
         for th in cast(list[HtmlElement], table.xpath(".//thead//th"))
     ]
     if len(headers) == 0:
-        headers = list(
-            map(str, range(len(table.find(".//tr").findall(".//td"))))
-        )
+        if (tr := table.find(".//tr")) is None:
+            raise TypeError("Unable to find <tr> element.")
+        headers = [str(i) for i in range(len(tr.findall(".//td")))]
         rows = table.findall("./tr")
     else:
         rows = table.findall("./tbody/tr")

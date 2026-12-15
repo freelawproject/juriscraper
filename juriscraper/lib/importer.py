@@ -4,7 +4,7 @@ import traceback
 from collections.abc import AsyncGenerator, Callable, Iterable
 from logging import getLogger
 from types import ModuleType
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from httpx import HTTPError
 
@@ -92,10 +92,12 @@ async def site_yielder(
     Use ``contextlib.aclosing`` when consuming this generator so early exits
     also close the current site.
     """
-    site_class = cast(type[AbstractSite], mod.Site)
+    site_class = mod.Site
 
     for i in iterable:
         async with site_class(save_response_fn=save_response_fn) as site:
+            if TYPE_CHECKING:
+                site: AbstractSite
             # Empty pages are expected during historical backscrapes, so don't
             # let no_results_warning log an error for this court.
             site.should_have_results = False
