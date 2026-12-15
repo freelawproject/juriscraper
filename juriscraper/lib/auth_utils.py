@@ -24,7 +24,7 @@ def get_justice_dot_gov_auth_cookies(html_text: str) -> dict[str, str]:
             r'let public_salt = "(?P<salt>.+)";', html_text
         )
     ) is None:
-        raise TypeError("Could not find salt")
+        raise ValueError("Could not find salt")
     salt = salt_match.group("salt")
     if (
         candidates := re.search(
@@ -32,7 +32,7 @@ def get_justice_dot_gov_auth_cookies(html_text: str) -> dict[str, str]:
             html_text,
         )
     ) is None:
-        raise TypeError("Could not find candidates")
+        raise ValueError("Could not find candidates")
     candidate1 = candidates.group("candidate1")
     candidate2 = candidates.group("candidate2")
     auth_1 = (

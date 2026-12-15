@@ -412,6 +412,8 @@ def force_unicode(
     defined by `bytes.decode`.
     :return: The object as a string.
     """
+    if s is None:
+        raise TypeError("None is not unicode")
     if isinstance(s, str):
         return s
     if isinstance(s, bytes):
