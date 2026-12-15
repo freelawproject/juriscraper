@@ -214,6 +214,7 @@ def get_court_id_from_doc_id_prefix(prefix):
         "205": "wiwd",
         "206": "wyb",
         "207": "wyd",
+        "208": "atrc",
         "850": "jpml",
         "973": "cacb",
     }
@@ -234,6 +235,7 @@ def get_doc_id_prefix_from_court_id(court_id):
         "ared": "027",
         "arwb": "028",
         "arwd": "029",
+        "atrc": "208",
         "azb": "024",
         "azd": "025",
         "ca1": "001",

@@ -39,6 +39,9 @@ Changes:
 - Add annotations to various sites in `lib`
 
 Fixes:
+- Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
+  prefix, `208`. Without it, building its doc1 URLs and parsing its
+  attachment pages raised `KeyError`.
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
   times, and returned its cases each time, when a year of results fit in a
   single page. Date bounds of `backscrape_over_paginated_results`, also used

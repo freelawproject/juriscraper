@@ -6,7 +6,9 @@ from datetime import date, timedelta
 
 from juriscraper.lib.utils import clean_court_object
 from juriscraper.pacer.utils import (
+    get_court_id_from_doc_id_prefix,
     get_court_id_from_url,
+    get_doc_id_prefix_from_court_id,
     get_pacer_case_id_from_doc1_url,
     get_pacer_case_id_from_nonce_url,
     get_pacer_doc_id_from_doc1_url,
@@ -193,9 +195,33 @@ class PacerUtilTest(unittest.TestCase):
                 (None, "01702427473", True),
                 "https://ecf.almd.uscourts.gov/doc1/01712427473",
             ),
+            # The Alien Terrorist Removal Court, a new court with short IDs.
+            (
+                (None, "2081204", False),
+                "https://ecf.atrc.uscourts.gov/doc1/2081204",
+            ),
+            (
+                (None, "2080204", True),
+                "https://ecf.atrc.uscourts.gov/doc1/2081204",
+            ),
         )
         for q, a in qa_pairs:
             self.assertEqual(make_doc1_url(*q), a)
+
+    def test_doc_id_prefixes_round_trip(self):
+        """Does each court's doc ID prefix map back to that court?"""
+        for court_id, prefix in (
+            ("almb", "016"),
+            ("cofc", "015"),
+            ("atrc", "208"),
+        ):
+            with self.subTest(court_id=court_id):
+                self.assertEqual(
+                    get_doc_id_prefix_from_court_id(court_id), prefix
+                )
+                self.assertEqual(
+                    get_court_id_from_doc_id_prefix(prefix), court_id
+                )
 
     def test_clean_pacer_objects(self):
         """Can we properly clean various types of data?"""
