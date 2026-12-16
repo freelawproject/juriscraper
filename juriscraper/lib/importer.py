@@ -92,7 +92,9 @@ async def site_yielder(
     Use ``contextlib.aclosing`` when consuming this generator so early exits
     also close the current site.
     """
-    site_class = cast(type[AbstractSite], mod.Site)
+    site_class: type[AbstractSite] = (
+        mod.Site
+    )  #  TODO: take `type` rather than `ModuleType` (and use generics)
 
     for i in iterable:
         async with site_class(save_response_fn=save_response_fn) as site:
