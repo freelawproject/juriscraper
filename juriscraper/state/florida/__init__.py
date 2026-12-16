@@ -11,7 +11,6 @@ from .cases import (
 )
 from .courts import FloridaCourt, FloridaCourtLocation, FloridaCourtsParser
 from .docket_entries import (
-    FloridaCaseActor,
     FloridaDocketEntry,
     FloridaDocketEntryListParser,
 )
@@ -31,7 +30,6 @@ __all__ = [
     "FloridaArgument",
     "FloridaCase",
     "FloridaCaseArgumentsParser",
-    "FloridaCaseActor",
     "FloridaCaseInfoParser",
     "FloridaCaseListParser",
     "FloridaCourt",
