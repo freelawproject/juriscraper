@@ -5,6 +5,7 @@ from .docket_entries import (
     ACISDocketEntryListParser,
     CaseActor,
 )
+from .documents import ACISDocument, ACISDocumentAccessParser
 
 __all__ = [
     "PaginatedResultsPage",
@@ -15,4 +16,6 @@ __all__ = [
     "ACISDocketEntry",
     "ACISDocketEntryListParser",
     "CaseActor",
+    "ACISDocument",
+    "ACISDocumentAccessParser",
 ]
