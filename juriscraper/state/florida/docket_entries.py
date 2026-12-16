@@ -15,14 +15,12 @@ from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
     PaginatedResultsParser,
+    datetime_str_to_date_validator,
 )
 from juriscraper.state.docket import (
     DeserializableContext,
     DocketEntry,
     DocketEntryType,
-)
-from juriscraper.state.florida.common import (
-    datetime_str_to_date_validator,
 )
 from juriscraper.state.florida.documents import FloridaDocument
 
