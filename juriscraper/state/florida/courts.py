@@ -6,7 +6,7 @@ from pydantic import UUID4, BaseModel, Field
 from typing_extensions import override
 
 from juriscraper.abstract_parser import LegacyParser
-from juriscraper.state.florida.common import FloridaPaginatedResults
+from juriscraper.state.common.acis.common import PaginatedResultsPage
 
 
 class FloridaCourtID(StrEnum):
@@ -116,5 +116,5 @@ class FloridaCourtsParser(LegacyParser[list[FloridaCourt]]):
 
     @override
     def _parse(self, i: str) -> list[FloridaCourt]:
-        results = FloridaPaginatedResults[FloridaCourt].model_validate_json(i)
+        results = PaginatedResultsPage[FloridaCourt].model_validate_json(i)
         return results.results

@@ -12,14 +12,16 @@ from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.docket import (
     DeserializableContext,
     DocketEntry,
     DocketEntryType,
 )
 from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
     datetime_str_to_date_validator,
 )
 from juriscraper.state.florida.documents import FloridaDocument
@@ -236,9 +238,7 @@ class FloridaDocketEntry(DocketEntry[FloridaDocument]):
     attachments: list[FloridaDocument] = []
 
 
-class FloridaDocketEntryListParser(
-    FloridaPaginatedResultsParser[FloridaDocketEntry]
-):
+class FloridaDocketEntryListParser(PaginatedResultsParser[FloridaDocketEntry]):
     """
     Parser for Florida docket entry list API results.
 
@@ -248,9 +248,5 @@ class FloridaDocketEntryListParser(
     endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}/docketentries"
 
     @override
-    def parse_full(
-        self, i: str
-    ) -> FloridaPaginatedResults[FloridaDocketEntry]:
-        return FloridaPaginatedResults[FloridaDocketEntry].model_validate_json(
-            i
-        )
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaDocketEntry]:
+        return PaginatedResultsPage[FloridaDocketEntry].model_validate_json(i)
