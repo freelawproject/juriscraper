@@ -10,7 +10,7 @@ import urllib.request
 from collections.abc import Awaitable, Callable
 from datetime import datetime
 from http.client import HTTPResponse
-from typing import Literal, TypedDict, Self
+from typing import Literal, Self, TypedDict
 
 import certifi
 import httpx
