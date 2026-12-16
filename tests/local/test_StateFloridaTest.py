@@ -1,12 +1,12 @@
 import json
 
+from juriscraper.state.common.acis import ACISCourtsParser
 from juriscraper.state.florida.arguments import FloridaCaseArgumentsParser
 from juriscraper.state.florida.cases import (
     FloridaCase,
     FloridaCaseInfoParser,
     FloridaCaseListParser,
 )
-from juriscraper.state.florida.courts import FloridaCourtsParser
 from juriscraper.state.florida.docket_entries import (
     FloridaDocketEntryListParser,
 )
@@ -30,7 +30,7 @@ class FloridaParseTest(PacerParseTestCase):
 
     def test_courts(self):
         path_root = FLORIDA_ROOT / "courts"
-        self.parse_files(path_root, "*.compare.json", FloridaCourtsParser)
+        self.parse_files(path_root, "*.compare.json", ACISCourtsParser)
 
     def test_cases(self):
         path_root = FLORIDA_ROOT / "cases"
