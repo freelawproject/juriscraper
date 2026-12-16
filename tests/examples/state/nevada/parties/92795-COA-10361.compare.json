@@ -1,0 +1,68 @@
+{
+    "_embedded": {
+        "results": [
+            {
+                "involvementTypeID": "10361",
+                "legalRepresentations": [
+                    {
+                        "attorneyPartyHeader": {
+                            "partyActorInstance": {
+                                "displayName": "Karen L. Mishler",
+                                "sortName": "Mishler, Karen L."
+                            }
+                        },
+                        "legalOrganizationPartyHeader": {
+                            "partyActorInstance": {
+                                "displayName": "Clark County District Attorney",
+                                "sortName": "Clark County District Attorney"
+                            }
+                        },
+                        "primaryFlag": false
+                    },
+                    {
+                        "attorneyPartyHeader": {
+                            "partyActorInstance": {
+                                "displayName": "John T. Afshar",
+                                "sortName": "Afshar, John T."
+                            }
+                        },
+                        "legalOrganizationPartyHeader": {
+                            "partyActorInstance": {
+                                "displayName": "Clark County District Attorney",
+                                "sortName": "Clark County District Attorney"
+                            }
+                        },
+                        "primaryFlag": false
+                    },
+                    {
+                        "attorneyPartyHeader": {
+                            "partyActorInstance": {
+                                "displayName": "Aaron D. Ford",
+                                "sortName": "Ford, Aaron D."
+                            }
+                        },
+                        "primaryFlag": true
+                    }
+                ],
+                "orderBy": 80,
+                "partyHeader": {
+                    "partyActorInstance": {
+                        "displayName": "The State of Nevada",
+                        "sortName": "The State of Nevada"
+                    },
+                    "partyStatus": "Active",
+                    "partySubType": "Respondent",
+                    "partyType": "Party"
+                },
+                "partyNumber": 1,
+                "proSeFlag": false
+            }
+        ]
+    },
+    "page": {
+        "number": 0,
+        "size": 2,
+        "totalElements": 1,
+        "totalPages": 1
+    }
+}
