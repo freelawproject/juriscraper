@@ -15,6 +15,17 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+## 4.0.7 - 2026-12-16
+
+Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
@@ -24,7 +35,6 @@ Features:
 - Add a date-range backscraper to `dc`, covering August 1998 onwards.
   Documents with an upper case `.PDF` extension, which were skipped, are now
   collected.
--
 
 Changes:
 - `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
@@ -53,7 +63,6 @@ Fixes:
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned. Their backscrapers reach back to September 2003 and February
   2016.
--
 
 ## 4.0.6 - 2026-11-26
 
