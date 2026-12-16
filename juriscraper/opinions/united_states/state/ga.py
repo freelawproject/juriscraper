@@ -14,7 +14,7 @@ from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
-    url_template = "https://www.gasupreme.us/opinions/{}-opinions/"
+    url_template = "https://www.gasupreme.gov/{}-opinions/"
     first_opinion_year = 2017
 
     def __init__(self, *args, **kwargs):
