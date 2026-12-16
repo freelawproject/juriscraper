@@ -23,6 +23,22 @@ Changes:
 Fixes:
 -
 
+## 4.0.8 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
+- `fladistctapp_4` skipped opinions with a blank `case_style` (such as
+  dependency and parental-rights cases). It now keeps them using a
+  placeholder name and reads the case name from the PDF in
+  `extract_from_text`, which also returns the short name and logs an error
+  when the caption can't be read. The names of all `fladistctapp_4` opinions
+  now come from the PDF.
+
 ## 4.0.7 - 2026-12-16
 
 Features:
@@ -49,10 +65,6 @@ Changes:
 - Add annotations to various sites in `lib`
 
 Fixes:
-- `fladistctapp_4` skipped opinions with a blank `case_style` (such as
-  dependency and parental-rights cases). It now keeps them using a
-  placeholder name and reads the case name from the PDF in
-  `extract_from_text`.
 - Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
   prefix, `208`. Without it, building its doc1 URLs and parsing its
   attachment pages raised `KeyError`.
