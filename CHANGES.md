@@ -39,6 +39,10 @@ Changes:
 - Add annotations to various sites in `lib`
 
 Fixes:
+- `fladistctapp_4` skipped opinions with a blank `case_style` (such as
+  dependency and parental-rights cases). It now keeps them using a
+  placeholder name and reads the case name from the PDF in
+  `extract_from_text`.
 - Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
   prefix, `208`. Without it, building its doc1 URLs and parsing its
   attachment pages raised `KeyError`.
