@@ -24,6 +24,8 @@ Features:
 - Add a date-range backscraper to `dc`, covering August 1998 onwards.
   Documents with an upper case `.PDF` extension, which were skipped, are now
   collected.
+- Add the Louisiana Attorney General opinions scraper (`laag`) and a
+  date-range backscraper, covering December 2011 onwards. #2355
 -
 
 Changes:
