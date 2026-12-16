@@ -7,6 +7,7 @@ from .docket_entries import (
     CaseActor,
 )
 from .documents import ACISDocument, ACISDocumentAccessParser
+from .hearings import ACISHearing, ACISHearingsParser
 from .parties import ACISParty, ACISPartyListParser, ACISPartyRepresentative
 
 __all__ = [
@@ -26,4 +27,6 @@ __all__ = [
     "ACISCourt",
     "ACISCourtLocation",
     "ACISCourtsParser",
+    "ACISHearing",
+    "ACISHearingsParser",
 ]
