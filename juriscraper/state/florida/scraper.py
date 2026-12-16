@@ -37,7 +37,13 @@ from pydantic_core import PydanticCustomError
 
 from juriscraper.lib.exceptions import InsanityException
 from juriscraper.lib.log_tools import make_default_logger
-from juriscraper.state.common.acis import ACISCourt, ACISCourtsParser
+from juriscraper.state.common.acis import (
+    ACISCourt,
+    ACISCourtsParser,
+    CaseCategory,
+    CasePartySubType,
+    DocketEntrySubType,
+)
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
     PaginatedResultsParser,
@@ -56,11 +62,6 @@ from juriscraper.state.florida.docket_entries import (
     FloridaDocketEntryListParser,
 )
 from juriscraper.state.florida.documents import FloridaDocumentAccessParser
-from juriscraper.state.florida.metadata import (
-    CaseCategory,
-    CasePartySubType,
-    DocketEntrySubType,
-)
 from juriscraper.state.florida.parties import FloridaPartyListParser
 from juriscraper.state.RequestManager import (
     ExponentialBackoff,
