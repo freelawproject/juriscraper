@@ -8,6 +8,14 @@ from .docket_entries import (
 )
 from .documents import ACISDocument, ACISDocumentAccessParser
 from .hearings import ACISHearing, ACISHearingsParser
+from .metadata import (
+    CaseCategory,
+    CasePartySubType,
+    DocketEntrySubType,
+    DocketEntryType,
+    InvolvementType,
+    ParticipantType,
+)
 from .parties import ACISParty, ACISPartyListParser, ACISPartyRepresentative
 
 __all__ = [
@@ -29,4 +37,10 @@ __all__ = [
     "ACISCourtsParser",
     "ACISHearing",
     "ACISHearingsParser",
+    "ParticipantType",
+    "InvolvementType",
+    "CasePartySubType",
+    "CaseCategory",
+    "DocketEntryType",
+    "DocketEntrySubType",
 ]
