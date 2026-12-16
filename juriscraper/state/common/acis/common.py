@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from datetime import date, datetime
 from typing import ClassVar, Generic, TypeVar, final, override
 
 from pydantic import AliasPath, BaseModel, Field
@@ -6,6 +7,17 @@ from pydantic import AliasPath, BaseModel, Field
 from juriscraper.abstract_parser import LegacyParser
 
 ResultType = TypeVar("ResultType")
+
+
+def datetime_str_to_date_validator(i: str) -> date:
+    """
+    Pydantic validator to extract the date component of a datetime string,
+    discarding the time because Pydantic refuses to do that.
+
+    :param i: The datetime string.
+    :return: The date component.
+    """
+    return datetime.fromisoformat(i).date()
 
 
 class BasePaginatedResultsPage(BaseModel):

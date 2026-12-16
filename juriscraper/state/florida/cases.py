@@ -1,12 +1,9 @@
 import itertools
-from datetime import date, datetime
 from typing import Annotated, ClassVar
 
 from pydantic import (
-    UUID4,
     AfterValidator,
     AliasPath,
-    BaseModel,
     BeforeValidator,
     Field,
 )
@@ -16,14 +13,13 @@ from typing_extensions import override
 
 from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
-from juriscraper.lib.string_utils import CaseNameTweaker, harmonize
+from juriscraper.state.common.acis import ACISCase, CaseListParser
+from juriscraper.state.common.acis.cases import OriginatingCase
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
-    PaginatedResultsParser,
 )
 from juriscraper.state.docket import (
     DeserializableContext,
-    Docket,
     DocketTransfer,
     DocketType,
     TransferDirection,
@@ -31,7 +27,6 @@ from juriscraper.state.docket import (
 )
 from juriscraper.state.florida.arguments import FloridaArgument
 from juriscraper.state.florida.common import (
-    datetime_str_to_date_validator,
     florida_docket_number_validator,
 )
 from juriscraper.state.florida.courts import (
@@ -43,7 +38,6 @@ from juriscraper.state.florida.parties import FloridaParty
 
 logger = make_default_logger()
 
-cnt = CaseNameTweaker()
 
 # Values retrieved 2026-03-05
 FLORIDA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
@@ -207,27 +201,22 @@ def florida_originating_court_id_validator(
             return FloridaCourtID.UNASSIGNED
 
 
-class FloridaOriginatingCase(BaseModel):
+class FloridaOriginatingCase(OriginatingCase):
     """
     A lower court case from which a Florida appellate case originated.
 
-    :ivar court_name: The name of the originating court.
     :ivar court_id: Juriscraper court identifier. Will be aggregated in most
         cases due to the impracticality of creating an enum entry for every
         circuit and county court.
     :ivar case_number: The case number in the originating court.
     """
 
-    court_name: str = Field(validation_alias="originatingCourtName")
     court_id: Annotated[
         FloridaCourtID,
         BeforeValidator(
             florida_originating_court_id_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias="originatingCourtName")
-    case_number: str = Field(
-        validation_alias="originatingCaseNumber", default=""
-    )
 
 
 def florida_external_id_to_js_id_validator(
@@ -258,7 +247,15 @@ def florida_external_id_to_js_id_validator(
     return FLORIDA_COURT_EXTERNAL_ID_MAP[i].value
 
 
-class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
+class FloridaCase(
+    ACISCase[
+        FloridaOriginatingCase,
+        DocketTransfer,
+        FloridaDocketEntry,
+        FloridaParty,
+        FloridaArgument,
+    ]
+):
     """
     Extension of the Docket data structure with Florida-specific fields.
 
@@ -295,36 +292,9 @@ class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
     :ivar arguments: Oral arguments associated with this case.
     """
 
-    case_uuid: UUID4 = Field(
-        validation_alias=AliasPath("caseHeader", "caseInstanceUUID")
-    )
     docket_number: Annotated[
         str, AfterValidator(florida_docket_number_validator)
     ] = Field(validation_alias=AliasPath("caseHeader", "caseNumber"))
-    # Florida API omits empty values from results, so we have to include a default here
-    case_name: Annotated[str, AfterValidator(harmonize)] = Field(
-        validation_alias=AliasPath("caseHeader", "caseTitle"), default=""
-    )
-    case_name_full: Annotated[str, AfterValidator(harmonize)] = Field(
-        validation_alias=AliasPath("caseHeader", "caseCaption"),
-        default_factory=lambda d: d["case_name"],
-    )
-    case_name_short: Annotated[
-        str, AfterValidator(lambda s: cnt.make_case_name_short(s))
-    ] = Field(
-        validation_alias=AliasPath("caseHeader", "caseTitle"), default=""
-    )
-    closed_flag: bool = Field(
-        validation_alias=AliasPath("caseHeader", "closedFlag")
-    )
-    class_group_type: str = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassGroupType"),
-        default="",
-    )
-    class_group_type_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassGroupTypeID"),
-        default=0,
-    )
     docket_type: Annotated[
         DocketType,
         BeforeValidator(
@@ -340,41 +310,12 @@ class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
         validation_alias=AliasPath("caseHeader", "caseClassification"),
         default=("", "", ""),
     )
-    classification_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassificationID")
-    )
     court_id: Annotated[
         str,
         BeforeValidator(
             florida_external_id_to_js_id_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias=AliasPath("caseHeader", "courtID"))
-    court_abbreviation: str = Field(
-        validation_alias=AliasPath("caseHeader", "courtAbbreviation"),
-        default="",
-    )
-    location: str = Field(
-        validation_alias=AliasPath("caseHeader", "location"), default=""
-    )
-    location_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "locationID"), default=0
-    )
-    date_filed: Annotated[
-        date,
-        BeforeValidator(
-            datetime_str_to_date_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("caseHeader", "filedDate"))
-    datetime_filed: datetime = Field(
-        validation_alias=AliasPath("caseHeader", "filedDate")
-    )
-    case_group_flag: bool | None = Field(
-        validation_alias=AliasPath("caseHeader", "caseGroupFlag"),
-        default=None,
-    )
-    panel_flag: bool | None = Field(
-        validation_alias=AliasPath("caseHeader", "panelFlag"), default=None
-    )
     originating_cases: list[FloridaOriginatingCase] = Field(
         validation_alias=AliasPath("caseHeader", "originatingCourtCases"),
         default_factory=list,
@@ -385,14 +326,8 @@ class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
     arguments: list[FloridaArgument] = []
 
 
-class FloridaCaseListParser(PaginatedResultsParser[FloridaCase]):
-    """
-    Parser for Florida case list API results.
-
-    :cvar endpoint: The API endpoint for fetching cases from a given court.
-    """
-
-    endpoint: ClassVar[str] = "/courts/cms/cases/"
+class FloridaCaseListParser(CaseListParser[FloridaCase]):
+    """Parser for Florida case list API results."""
 
     @override
     def parse_full(self, i: str) -> PaginatedResultsPage[FloridaCase]:
