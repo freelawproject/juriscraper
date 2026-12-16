@@ -259,37 +259,12 @@ class FloridaCase(
     """
     Extension of the Docket data structure with Florida-specific fields.
 
-    :ivar case_uuid: The UUID of this case for use in API requests.
     :ivar docket_number: The case number assigned by the court.
-    :ivar case_name: The case title, cleaned and harmonized.
-    :ivar case_name_full: The case title derived from "caseCaption".
-    :ivar closed_flag: Whether this case is closed.
-    :ivar class_group_type: The case class group type name.
-    :ivar class_group_type_id: Florida internal integer ID of the case class
-        group type.
     :ivar docket_type: The DocketType derived from the case classification.
     :ivar docket_type_raw: The docket type string as it appears in the
         "caseHeader.caseClassification" field, split into three parts (category,
         type, subtype) on the first two occurrences of " - ".
-    :ivar classification_id: Florida internal integer ID of the case
-        classification.
     :ivar court_id: Juriscraper court ID.
-    :ivar court_abbreviation: The Florida abbreviation for the court (e.g.
-        "1DCA").
-    :ivar location: The location name within the court.
-    :ivar location_id: Florida internal integer ID of the location.
-    :ivar date_filed: The date this case was filed.
-    :ivar datetime_filed: The date and time this case was filed according to
-        the API.
-    :ivar case_group_flag: Whether this case is part of a case group. ``None``
-        if the API did not return a value.
-    :ivar panel_flag: Whether a panel has been assigned to this case. ``None``
-        if the API did not return a value.
-    :ivar originating_cases: Lower court cases from which this case originated.
-    :ivar transfers: Transfers of this case between courts.
-    :ivar entries: Docket entries filed in this case.
-    :ivar parties: Parties in this case.
-    :ivar arguments: Oral arguments associated with this case.
     """
 
     docket_number: Annotated[
@@ -316,14 +291,6 @@ class FloridaCase(
             florida_external_id_to_js_id_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias=AliasPath("caseHeader", "courtID"))
-    originating_cases: list[FloridaOriginatingCase] = Field(
-        validation_alias=AliasPath("caseHeader", "originatingCourtCases"),
-        default_factory=list,
-    )
-    transfers: list[DocketTransfer] = []
-    entries: list[FloridaDocketEntry] = []
-    parties: list[FloridaParty] = []
-    arguments: list[FloridaArgument] = []
 
 
 class FloridaCaseListParser(CaseListParser[FloridaCase]):
