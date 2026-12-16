@@ -6,6 +6,7 @@ import re
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
 from juriscraper.lib.string_utils import harmonize, titlecase
 from juriscraper.opinions.united_states.state import fladistctapp_1
 from juriscraper.OpinionSite import ExtractedMetaData
@@ -53,9 +54,31 @@ class Site(fladistctapp_1.Site):
         :param scraped_text: text of the opinion PDF
         :return: case name fields for CourtListener, or an empty dict
         """
+        name = self._get_case_name(scraped_text)
+        if not name:
+            # An opinion scraped with `placeholder_name` keeps that name
+            logger.error(
+                "fladistctapp_4: extract_from_text failed",
+                extra={"opinion_text": scraped_text[:1024].strip()},
+            )
+            return {}
+
+        # Also replace the short name, which was built from the placeholder
+        names = {
+            "case_name": name,
+            "case_name_short": self.cnt.make_case_name_short(name),
+        }
+        return {"OpinionCluster": names, "Docket": dict(names)}
+
+    def _get_case_name(self, scraped_text: str) -> str:
+        """Build the case name from the caption on the first page.
+
+        :param scraped_text: text of the opinion PDF
+        :return: the case name, or an empty string if it can't be read
+        """
         match = self.caption_regex.search(scraped_text[:2000])
         if not match:
-            return {}
+            return ""
 
         caption = match.group("caption").strip()
         sides = re.split(r"(?im)^\s*v(?:s)?\.?\s*$", caption, maxsplit=1)
@@ -63,18 +86,15 @@ class Site(fladistctapp_1.Site):
             left = self._clean_party_side(sides[0])
             right = self._clean_party_side(sides[1])
             if not left or not right:
-                return {}
+                return ""
             raw_name = f"{left} v. {right}"
         else:
             raw_name = self._clean_party_side(sides[0])
             if not raw_name:
-                return {}
+                return ""
 
         name = harmonize(titlecase(raw_name.upper())).strip(" ,;")
-        if not name or len(name) > 500:
-            return {}
+        if len(name) > 500:
+            return ""
 
-        return {
-            "OpinionCluster": {"case_name": name},
-            "Docket": {"case_name": name},
-        }
+        return name

@@ -2343,9 +2343,11 @@ class ScraperExtractFromText(unittest.TestCase):
                 {
                     "OpinionCluster": {
                         "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
                     },
                     "Docket": {
                         "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
                     },
                 },
             ),
@@ -2354,9 +2356,11 @@ class ScraperExtractFromText(unittest.TestCase):
                 {
                     "OpinionCluster": {
                         "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
                     },
                     "Docket": {
                         "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
                     },
                 },
             ),
@@ -2365,9 +2369,11 @@ class ScraperExtractFromText(unittest.TestCase):
                 {
                     "OpinionCluster": {
                         "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
                     },
                     "Docket": {
                         "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
                     },
                 },
             ),
@@ -2376,9 +2382,11 @@ class ScraperExtractFromText(unittest.TestCase):
                 {
                     "OpinionCluster": {
                         "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
                     },
                     "Docket": {
                         "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
                     },
                 },
             ),
