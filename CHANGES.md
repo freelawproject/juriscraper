@@ -21,9 +21,19 @@ Changes:
 -
 
 Fixes:
+-
+
+## 4.0.9 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
 - `ga` returned a 404 after the court moved its site from `gasupreme.us` to
   `gasupreme.gov`. #2499
--
 
 ## 4.0.8 - 2026-12-16
 
