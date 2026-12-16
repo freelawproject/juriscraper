@@ -37,6 +37,7 @@ from pydantic_core import PydanticCustomError
 
 from juriscraper.lib.exceptions import InsanityException
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.state.common.acis import ACISCourt, ACISCourtsParser
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
     PaginatedResultsParser,
@@ -49,9 +50,7 @@ from juriscraper.state.florida.cases import (
 )
 from juriscraper.state.florida.courts import (
     FLORIDA_COURT_EXTERNAL_ID_MAP,
-    FloridaCourt,
     FloridaCourtID,
-    FloridaCourtsParser,
 )
 from juriscraper.state.florida.docket_entries import (
     FloridaDocketEntryListParser,
@@ -105,7 +104,7 @@ class CourtMetadata:
         docket_entry_subtypes: Parsed body of ``/courts/{court}/cms/docketentrysubtypes``.
     """
 
-    court: FloridaCourt
+    court: ACISCourt
     case_party_subtypes: list[CasePartySubType]
     case_categories: list[CaseCategory]
     docket_entry_subtypes: list[DocketEntrySubType]
@@ -207,7 +206,7 @@ class FloridaScraper:
         # The courts endpoint is paginated like everything else, but the
         # current size of the result set (well under 50) lets us request a
         # single page.
-        courts_parser = FloridaCourtsParser(court_id="fl")
+        courts_parser = ACISCourtsParser(court_id="fl")
         raw = (
             await self.manager.get(
                 courts_parser.endpoint,
