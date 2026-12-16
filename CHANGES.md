@@ -40,6 +40,8 @@ Fixes:
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned. Their backscrapers reach back to September 2003 and February
   2016.
+- `ga` returned a 404 after the court moved its site from `gasupreme.us` to
+  `gasupreme.gov`. #2499
 -
 
 ## 4.0.6 - 2026-11-26
