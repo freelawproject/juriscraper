@@ -9,7 +9,6 @@ from .cases import (
     FloridaCaseListParser,
     FloridaOriginatingCase,
 )
-from .common import FloridaPaginatedResults, FloridaPaginatedResultsMeta
 from .courts import FloridaCourt, FloridaCourtLocation, FloridaCourtsParser
 from .docket_entries import (
     FloridaCaseActor,
@@ -43,8 +42,6 @@ __all__ = [
     "FloridaDocument",
     "FloridaDocumentAccessParser",
     "FloridaOriginatingCase",
-    "FloridaPaginatedResults",
-    "FloridaPaginatedResultsMeta",
     "FloridaParty",
     "FloridaPartyListParser",
     "FloridaPartyRepresentative",

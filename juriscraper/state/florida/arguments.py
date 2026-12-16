@@ -4,9 +4,9 @@ from typing import ClassVar
 from pydantic import AliasPath, BaseModel, Field
 from typing_extensions import override
 
-from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
 )
 
 
@@ -30,9 +30,7 @@ class FloridaArgument(BaseModel):
     panel_flag: bool = Field(validation_alias=AliasPath("event", "panelFlag"))
 
 
-class FloridaCaseArgumentsParser(
-    FloridaPaginatedResultsParser[FloridaArgument]
-):
+class FloridaCaseArgumentsParser(PaginatedResultsParser[FloridaArgument]):
     """
     Parser for Florida case "Oral Arguments" list.
 
@@ -42,5 +40,5 @@ class FloridaCaseArgumentsParser(
     endpoint: ClassVar[str] = "courts/{court}/cms/cases/{case}/hearings"
 
     @override
-    def parse_full(self, i: str) -> FloridaPaginatedResults[FloridaArgument]:
-        return FloridaPaginatedResults[FloridaArgument].model_validate_json(i)
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaArgument]:
+        return PaginatedResultsPage[FloridaArgument].model_validate_json(i)

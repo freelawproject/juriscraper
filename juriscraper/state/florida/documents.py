@@ -3,10 +3,12 @@ from typing import Annotated, ClassVar
 from pydantic import UUID4, AfterValidator, AliasPath, Field
 from typing_extensions import override
 
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.docket import Document
 from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
     florida_docket_number_validator,
 )
 
@@ -73,9 +75,7 @@ class FloridaDocument(Document):
     url: str = ""
 
 
-class FloridaDocumentAccessParser(
-    FloridaPaginatedResultsParser[FloridaDocument]
-):
+class FloridaDocumentAccessParser(PaginatedResultsParser[FloridaDocument]):
     """
     Parser for Florida document list API results.
 
@@ -85,5 +85,5 @@ class FloridaDocumentAccessParser(
     endpoint: ClassVar[str] = "/courts/cms/docketentrydocumentsaccess"
 
     @override
-    def parse_full(self, i: str) -> FloridaPaginatedResults[FloridaDocument]:
-        return FloridaPaginatedResults[FloridaDocument].model_validate_json(i)
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaDocument]:
+        return PaginatedResultsPage[FloridaDocument].model_validate_json(i)

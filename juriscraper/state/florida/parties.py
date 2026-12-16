@@ -6,15 +6,15 @@ from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.docket import (
     DeserializableContext,
     Party,
     PartyType,
     Representative,
-)
-from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
 )
 
 logger = make_default_logger()
@@ -192,7 +192,7 @@ class FloridaParty(Party[FloridaPartyRepresentative]):
     involvement_type_id: int = Field(validation_alias="involvementTypeID")
 
 
-class FloridaPartyListParser(FloridaPaginatedResultsParser[FloridaParty]):
+class FloridaPartyListParser(PaginatedResultsParser[FloridaParty]):
     """
     Parser for Florida party list API results.
 
@@ -202,5 +202,5 @@ class FloridaPartyListParser(FloridaPaginatedResultsParser[FloridaParty]):
     endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}/parties"
 
     @override
-    def parse_full(self, i: str) -> FloridaPaginatedResults[FloridaParty]:
-        return FloridaPaginatedResults[FloridaParty].model_validate_json(i)
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaParty]:
+        return PaginatedResultsPage[FloridaParty].model_validate_json(i)

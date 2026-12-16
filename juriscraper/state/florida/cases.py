@@ -17,6 +17,10 @@ from typing_extensions import override
 from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import CaseNameTweaker, harmonize
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.docket import (
     DeserializableContext,
     Docket,
@@ -27,8 +31,6 @@ from juriscraper.state.docket import (
 )
 from juriscraper.state.florida.arguments import FloridaArgument
 from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
     datetime_str_to_date_validator,
     florida_docket_number_validator,
 )
@@ -383,7 +385,7 @@ class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
     arguments: list[FloridaArgument] = []
 
 
-class FloridaCaseListParser(FloridaPaginatedResultsParser[FloridaCase]):
+class FloridaCaseListParser(PaginatedResultsParser[FloridaCase]):
     """
     Parser for Florida case list API results.
 
@@ -393,8 +395,8 @@ class FloridaCaseListParser(FloridaPaginatedResultsParser[FloridaCase]):
     endpoint: ClassVar[str] = "/courts/cms/cases/"
 
     @override
-    def parse_full(self, i: str) -> FloridaPaginatedResults[FloridaCase]:
-        return FloridaPaginatedResults[FloridaCase].model_validate_json(i)
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaCase]:
+        return PaginatedResultsPage[FloridaCase].model_validate_json(i)
 
 
 class FloridaCaseInfoParser(LegacyParser[FloridaCase]):

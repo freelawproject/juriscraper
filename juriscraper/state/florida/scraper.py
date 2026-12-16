@@ -37,15 +37,15 @@ from pydantic_core import PydanticCustomError
 
 from juriscraper.lib.exceptions import InsanityException
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.florida import FloridaCaseListParser
 from juriscraper.state.florida.arguments import FloridaCaseArgumentsParser
 from juriscraper.state.florida.cases import (
     FloridaCase,
     FloridaCaseInfoParser,
-)
-from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
 )
 from juriscraper.state.florida.courts import (
     FLORIDA_COURT_EXTERNAL_ID_MAP,
@@ -272,11 +272,9 @@ class FloridaScraper:
     async def _enumerate_pages(
         self,
         endpoint: str,
-        parser: FloridaPaginatedResultsParser[ResultType],
+        parser: PaginatedResultsParser[ResultType],
         params: Mapping[str, PrimitiveData] | None = None,
-    ) -> AsyncGenerator[
-        FloridaPaginatedResults[ResultType] | PaginationFailed
-    ]:
+    ) -> AsyncGenerator[PaginatedResultsPage[ResultType] | PaginationFailed]:
         """Walk every page of a paginated endpoint and yield results.
 
         Args:
@@ -427,7 +425,7 @@ class FloridaScraper:
                         end,
                     )
                     continue
-                case FloridaPaginatedResults(page=page):
+                case PaginatedResultsPage(page=page):
                     if page.total_elements >= MAX_RESULTS:
                         if start < end:
                             # Split the range in half and re-queue.
@@ -455,13 +453,13 @@ class FloridaScraper:
             i = 0
             total = max(initial_response.page.total_elements, 1)
             response: (
-                FloridaPaginatedResults[FloridaCase] | PaginationFailed | None
+                PaginatedResultsPage[FloridaCase] | PaginationFailed | None
             ) = initial_response
             while response is not None:
                 match response:
                     case PaginationFailed():
                         yield response
-                    case FloridaPaginatedResults(results=results):
+                    case PaginatedResultsPage(results=results):
                         for entry in results:
                             yield entry
                             i += 1
@@ -480,7 +478,7 @@ class FloridaScraper:
     async def _flatten_enumerate_pages(
         self,
         endpoint: str,
-        parser: FloridaPaginatedResultsParser[ResultType],
+        parser: PaginatedResultsParser[ResultType],
         params: Mapping[str, PrimitiveData] | None = None,
     ) -> tuple[list[ResultType], list[PaginationFailed]]:
         """Helper for :meth:`_enumerate_pages` that flattens the results and partitions out :class:`PaginationFailed`
@@ -497,7 +495,7 @@ class FloridaScraper:
             match page:
                 case PaginationFailed():
                     errors.append(page)
-                case FloridaPaginatedResults():
+                case PaginatedResultsPage():
                     results.extend(page.results)
         return results, errors
 
