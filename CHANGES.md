@@ -39,6 +39,10 @@ Changes:
 - Add annotations to various sites in `lib`
 
 Fixes:
+- `pa` (and `pasuperct`, `pacommwct`) marked a `Per Curiam Order` as a second
+  `MAJORITY` opinion when the same case also had a `Majority Opinion`, which
+  raised `InsanityException`. Extra postings in a case that already has a
+  lead opinion are now marked as `ADDENDUM`.
 - Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
   prefix, `208`. Without it, building its doc1 URLs and parsing its
   attachment pages raised `KeyError`.
