@@ -1,4 +1,4 @@
-from abc import ABC, abstractmethod
+from abc import ABC
 from datetime import date, datetime
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
@@ -7,9 +7,7 @@ from pydantic import (
     AliasPath,
     BeforeValidator,
     Field,
-    field_validator,
 )
-from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.state.common.acis.common import (
     PaginatedResultsParser,
@@ -19,10 +17,12 @@ from juriscraper.state.docket import DocketEntry, DocketEntryType, Document
 
 _CaseActor = TypeVar("_CaseActor")
 _Document = TypeVar("_Document", bound=Document)
+_ACISDocketEntryType = TypeVar("_ACISDocketEntryType", bound=DocketEntryType)
 
 
 class ACISDocketEntry(
-    DocketEntry[_Document], ABC, Generic[_Document, _CaseActor]
+    DocketEntry[_Document],
+    Generic[_Document, _CaseActor, _ACISDocketEntryType],
 ):
     """
     Extension of the DocketEntry data structure with ACIS-specific fields.
@@ -142,26 +142,15 @@ class ACISDocketEntry(
         validation_alias="submittedBy",
         default_factory=list,
     )
-    entry_type: DocketEntryType = Field(
+    entry_type: _ACISDocketEntryType = Field(
         validation_alias=AliasPath("docketEntryHeader", "docketEntryType"),
     )
     attachments: list[_Document] = []
 
-    @classmethod
-    @abstractmethod
-    def entry_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketEntryType: ...
 
-    @field_validator("entry_type", mode="before", json_schema_input_type=str)
-    @classmethod
-    def _entry_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketEntryType:
-        return cls.entry_type_validator(value, info)
-
-
-_ACISDocketEntry = TypeVar("_ACISDocketEntry", bound=ACISDocketEntry[Any, Any])
+_ACISDocketEntry = TypeVar(
+    "_ACISDocketEntry", bound=ACISDocketEntry[Any, Any, Any]
+)
 
 
 class ACISDocketEntryListParser(

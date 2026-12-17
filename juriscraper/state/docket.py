@@ -96,7 +96,7 @@ class DocketEntry(Deserializable, Generic[_DocketEntryDocument]):
 
     date_filed: date
     attachments: list[_DocketEntryDocument]
-    entry_type: DocketEntryType
+    entry_type: DocketEntryType = Field(frozen=True)
 
 
 class TransferDirection(StrEnum):
@@ -254,7 +254,7 @@ class Docket(
     :ivar docket_type: The type of this case.
     """
 
-    court_id: str
+    court_id: str = Field(frozen=True)
     docket_number: str
     case_name: str
     case_name_full: str
@@ -263,4 +263,4 @@ class Docket(
     transfers: list[_DocketDocketTransfer]
     entries: list[_DocketDocketEntry]
     parties: list[_DocketParty]
-    docket_type: DocketType
+    docket_type: DocketType = Field(frozen=True)

@@ -1,9 +1,10 @@
-from typing import ClassVar, override
+from typing import Annotated, ClassVar, override
 
 from pydantic import (
     AliasPath,
     Field,
 )
+from pydantic.functional_validators import BeforeValidator
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 
@@ -65,65 +66,148 @@ FLORIDA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
 }
 
 
-class FloridaOriginatingCase(OriginatingCase[FloridaCourtID]):
+def originating_court_id_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> FloridaCourtID:
+    """
+    Validates and converts a Florida originating court name to a standardized
+    Florida court ID.
+
+    :param value: Florida originating court name.
+    :param info: Pydantic validation info.
+
+    :return: The corresponding CourtID enum value.
+    """
+    if isinstance(info.context, DeserializableContext):
+        return FloridaCourtID(value)
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    court_name = value.lower().strip()
+    if court_name.startswith("circuit court"):
+        return FloridaCourtID.CIRCUIT
+    if court_name.startswith("county court"):
+        return FloridaCourtID.COUNTY
+    match court_name:
+        case "administrative agency":
+            return FloridaCourtID.ADMINISTRATIVE_AGENCY
+        case "state agency":
+            return FloridaCourtID.ADMINISTRATIVE_AGENCY
+        case "office of the judges of compensation claims":
+            return FloridaCourtID.COMPENSATION_CLAIMS
+        case "1st district court of appeal":
+            return FloridaCourtID.FIRST_COA
+        case "2nd district court of appeal":
+            return FloridaCourtID.SECOND_COA
+        case "3rd district court of appeal":
+            return FloridaCourtID.THIRD_COA
+        case "4th district court of appeal":
+            return FloridaCourtID.FOURTH_COA
+        case "5th district court of appeal":
+            return FloridaCourtID.FIFTH_COA
+        case "6th district court of appeal":
+            return FloridaCourtID.SIXTH_COA
+        case "supreme court of florida":
+            return FloridaCourtID.SUPREME_COURT
+        case "uscoa":
+            return FloridaCourtID.US_COA
+        case "division of administrative hearings":
+            return FloridaCourtID.DOAH
+        case "unknown court":
+            return FloridaCourtID.UNKNOWN
+        case _:
+            logger.warning("Unrecognized Florida court name: %s", court_name)
+            return FloridaCourtID.UNASSIGNED
+
+
+OriginatingFloridaCourtID = Annotated[
+    FloridaCourtID,
+    BeforeValidator(
+        originating_court_id_validator, json_schema_input_type=str
+    ),
+]
+
+
+class FloridaOriginatingCase(OriginatingCase[OriginatingFloridaCourtID]):
     """A lower court case from which a Florida appellate case originated."""
 
-    @override
-    @classmethod
-    def court_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> FloridaCourtID:
-        """
-        Validates and converts a Florida originating court name to a standardized
-        Florida court ID.
 
-        :param value: Florida originating court name.
-        :param info: Pydantic validation info.
+def external_id_to_js_id_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> str:
+    """
+    Maps Florida's external court ID to a value on the FloridaCourtID enum.
 
-        :return: The corresponding CourtID enum value.
-        """
-        if isinstance(info.context, DeserializableContext):
-            return FloridaCourtID(value)
+    :param value: Florida external court ID as a string.
+    :param info: Pydantic validation info.
 
+    :return: Value on the FloridaCourtID enum.
+    """
+    if isinstance(info.context, DeserializableContext):
         if not isinstance(value, str):
             raise ValueError(f"expected str, but got {type(value).__name__}.")
-        court_name = value.lower().strip()
-        if court_name.startswith("circuit court"):
-            return FloridaCourtID.CIRCUIT
-        if court_name.startswith("county court"):
-            return FloridaCourtID.COUNTY
-        match court_name:
-            case "administrative agency":
-                return FloridaCourtID.ADMINISTRATIVE_AGENCY
-            case "state agency":
-                return FloridaCourtID.ADMINISTRATIVE_AGENCY
-            case "office of the judges of compensation claims":
-                return FloridaCourtID.COMPENSATION_CLAIMS
-            case "1st district court of appeal":
-                return FloridaCourtID.FIRST_COA
-            case "2nd district court of appeal":
-                return FloridaCourtID.SECOND_COA
-            case "3rd district court of appeal":
-                return FloridaCourtID.THIRD_COA
-            case "4th district court of appeal":
-                return FloridaCourtID.FOURTH_COA
-            case "5th district court of appeal":
-                return FloridaCourtID.FIFTH_COA
-            case "6th district court of appeal":
-                return FloridaCourtID.SIXTH_COA
-            case "supreme court of florida":
-                return FloridaCourtID.SUPREME_COURT
-            case "uscoa":
-                return FloridaCourtID.US_COA
-            case "division of administrative hearings":
-                return FloridaCourtID.DOAH
-            case "unknown court":
-                return FloridaCourtID.UNKNOWN
-            case _:
-                logger.warning(
-                    "Unrecognized Florida court name: %s", court_name
-                )
-                return FloridaCourtID.UNASSIGNED
+        return value
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    i = value
+    if i not in FLORIDA_COURT_EXTERNAL_ID_MAP:
+        raise PydanticCustomError(
+            "florida_court_id",
+            "Unrecognized Florida court ID: {id}",
+            {"id": i},
+        )
+    return FLORIDA_COURT_EXTERNAL_ID_MAP[i].value
+
+
+def docket_type_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> DocketType:
+    """
+    Validates and converts a Florida case classification string to a
+    DocketType enum value.
+
+    The classification string is expected in the format
+    "Category - Type - SubType", where the type component is looked up in
+    FLORIDA_DOCKET_TYPE_MAP.
+
+    :param value: Florida case classification string.
+    :param info: Pydantic validation info.
+
+    :return: The corresponding DocketType enum value.
+    """
+    if isinstance(info.context, DeserializableContext):
+        return DocketType(value)
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected string, but got {type(value).__name__}.")
+    # None of the middle components in classification strings contained dashes
+    # when this scraper was created.
+    parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
+    if len(parts) < 3:
+        logger.error("Invalid Florida docket type format: %s", value)
+        return DocketType.UNASSIGNED
+
+    _case_category, case_type, _case_sub_type = parts[:3]
+
+    if case_type not in FLORIDA_DOCKET_TYPE_MAP:
+        logger.error("Unrecognized Florida docket type: %s", case_type)
+        return DocketType.UNASSIGNED
+
+    return FLORIDA_DOCKET_TYPE_MAP[case_type]
+
+
+ValidatedFloridaCourtID = Annotated[
+    FloridaCourtID,
+    BeforeValidator(
+        external_id_to_js_id_validator, json_schema_input_type=str
+    ),
+]
+
+ValidatedFloridaDocketType = Annotated[
+    DocketType,
+    BeforeValidator(docket_type_validator, json_schema_input_type=str),
+]
 
 
 class FloridaCase(
@@ -134,6 +218,8 @@ class FloridaCase(
         FloridaParty,
         FloridaArgument,
         FloridaDocketNumber,
+        ValidatedFloridaCourtID,
+        ValidatedFloridaDocketType,
     ]
 ):
     """Extension of the Docket data structure with Florida-specific fields."""
@@ -141,77 +227,6 @@ class FloridaCase(
     classification_id: int = Field(
         validation_alias=AliasPath("caseHeader", "caseClassificationID"),
     )
-
-    @override
-    @classmethod
-    def external_id_to_js_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> str:
-        """
-        Maps Florida's external court ID to a value on the FloridaCourtID enum.
-
-        :param value: Florida external court ID as a string.
-        :param info: Pydantic validation info.
-
-        :return: Value on the FloridaCourtID enum.
-        """
-        if isinstance(info.context, DeserializableContext):
-            if not isinstance(value, str):
-                raise ValueError(
-                    f"expected str, but got {type(value).__name__}."
-                )
-            return value
-
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        i = value
-        if i not in FLORIDA_COURT_EXTERNAL_ID_MAP:
-            raise PydanticCustomError(
-                "florida_court_id",
-                "Unrecognized Florida court ID: {id}",
-                {"id": i},
-            )
-        return FLORIDA_COURT_EXTERNAL_ID_MAP[i].value
-
-    @override
-    @classmethod
-    def docket_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketType:
-        """
-        Validates and converts a Florida case classification string to a
-        DocketType enum value.
-
-        The classification string is expected in the format
-        "Category - Type - SubType", where the type component is looked up in
-        FLORIDA_DOCKET_TYPE_MAP.
-
-        :param value: Florida case classification string.
-        :param info: Pydantic validation info.
-
-        :return: The corresponding DocketType enum value.
-        """
-        if isinstance(info.context, DeserializableContext):
-            return DocketType(value)
-
-        if not isinstance(value, str):
-            raise ValueError(
-                f"expected string, but got {type(value).__name__}."
-            )
-        # None of the middle components in classification strings contained dashes
-        # when this scraper was created.
-        parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
-        if len(parts) < 3:
-            logger.error("Invalid Florida docket type format: %s", value)
-            return DocketType.UNASSIGNED
-
-        _case_category, case_type, _case_sub_type = parts[:3]
-
-        if case_type not in FLORIDA_DOCKET_TYPE_MAP:
-            logger.error("Unrecognized Florida docket type: %s", case_type)
-            return DocketType.UNASSIGNED
-
-        return FLORIDA_DOCKET_TYPE_MAP[case_type]
 
 
 class FloridaCaseListParser(CaseListParser[FloridaCase]):

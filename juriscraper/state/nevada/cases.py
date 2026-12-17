@@ -1,5 +1,6 @@
-from typing import ClassVar
+from typing import Annotated, ClassVar
 
+from pydantic import BeforeValidator
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
@@ -54,70 +55,162 @@ NEVADA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
 }
 
 
-class NevadaOriginatingCase(OriginatingCase[NevadaCourtID]):
+def originating_court_id_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> NevadaCourtID:
+    """
+    Validates and converts a Nevada originating court name to a standardized
+    Nevada court ID.
+
+    :param value: Nevada originating court name.
+    :param info: Pydantic validation info.
+
+    :return: The corresponding CourtID enum value.
+    """
+    if isinstance(info.context, DeserializableContext):
+        return NevadaCourtID(value)
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    court_name = value.lower().strip()
+
+    if "judicial district court" in court_name:
+        ordinal = ordinal_to_int(court_name.split()[0])
+
+        match ordinal:
+            case 1:
+                return NevadaCourtID.DISTRICT_1
+            case 2:
+                return NevadaCourtID.DISTRICT_2
+            case 3:
+                return NevadaCourtID.DISTRICT_3
+            case 4:
+                return NevadaCourtID.DISTRICT_4
+            case 5:
+                return NevadaCourtID.DISTRICT_5
+            case 6:
+                return NevadaCourtID.DISTRICT_6
+            case 7:
+                return NevadaCourtID.DISTRICT_7
+            case 8:
+                return NevadaCourtID.DISTRICT_8
+            case 9:
+                return NevadaCourtID.DISTRICT_9
+            case 10:
+                return NevadaCourtID.DISTRICT_10
+            case 11:
+                return NevadaCourtID.DISTRICT_11
+            case _:
+                raise ValueError(
+                    f"Unrecognized Nevada district court (district {ordinal}"
+                )
+
+    if "municipal" in court_name or "justice" in court_name:
+        return NevadaCourtID.JUSTICE_COURT
+
+    if "supreme" in court_name:
+        return NevadaCourtID.SUPREME_COURT
+
+    raise ValueError(f"Unrecognized Nevada originating court: {court_name!r}")
+
+
+OriginatingNevadaCourtID = Annotated[
+    NevadaCourtID,
+    BeforeValidator(
+        originating_court_id_validator, json_schema_input_type=str
+    ),
+]
+
+
+class NevadaOriginatingCase(OriginatingCase[OriginatingNevadaCourtID]):
     """A lower court case from which a Nevada appellate case originated."""
 
-    @override
-    @classmethod
-    def court_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> NevadaCourtID:
-        """
-        Validates and converts a Nevada originating court name to a standardized
-        Nevada court ID.
 
-        :param value: Nevada originating court name.
-        :param info: Pydantic validation info.
+def external_id_to_js_id_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> str:
+    """
+    Maps Nevada's external court ID to a value on the NevadaCourtID enum.
 
-        :return: The corresponding CourtID enum value.
-        """
-        if isinstance(info.context, DeserializableContext):
-            return NevadaCourtID(value)
+    :param value: Nevada external court ID as a string.
+    :param info: Pydantic validation info.
 
+    :return: Value on the NevadaCourtID enum.
+    """
+    if isinstance(info.context, DeserializableContext):
         if not isinstance(value, str):
             raise ValueError(f"expected str, but got {type(value).__name__}.")
-        court_name = value.lower().strip()
+        return NevadaCourtID(value)
 
-        if "judicial district court" in court_name:
-            ordinal = ordinal_to_int(court_name.split()[0])
-
-            match ordinal:
-                case 1:
-                    return NevadaCourtID.DISTRICT_1
-                case 2:
-                    return NevadaCourtID.DISTRICT_2
-                case 3:
-                    return NevadaCourtID.DISTRICT_3
-                case 4:
-                    return NevadaCourtID.DISTRICT_4
-                case 5:
-                    return NevadaCourtID.DISTRICT_5
-                case 6:
-                    return NevadaCourtID.DISTRICT_6
-                case 7:
-                    return NevadaCourtID.DISTRICT_7
-                case 8:
-                    return NevadaCourtID.DISTRICT_8
-                case 9:
-                    return NevadaCourtID.DISTRICT_9
-                case 10:
-                    return NevadaCourtID.DISTRICT_10
-                case 11:
-                    return NevadaCourtID.DISTRICT_11
-                case _:
-                    raise ValueError(
-                        f"Unrecognized Nevada district court (district {ordinal}"
-                    )
-
-        if "municipal" in court_name or "justice" in court_name:
-            return NevadaCourtID.JUSTICE_COURT
-
-        if "supreme" in court_name:
-            return NevadaCourtID.SUPREME_COURT
-
-        raise ValueError(
-            f"Unrecognized Nevada originating court: {court_name!r}"
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    i = value
+    if i not in NEVADA_COURT_EXTERNAL_ID_MAP:
+        raise PydanticCustomError(
+            "nevada_court_id",
+            "Unrecognized Nevada court ID: {id}",
+            {"id": i},
         )
+    return NEVADA_COURT_EXTERNAL_ID_MAP[i]
+
+
+def docket_type_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> DocketType:
+    """
+    Validates and converts a Nevada case classification string to a
+    DocketType enum value.
+
+    The classification string is expected in the format
+    "Category - Type - SubType", where the type component is looked up in
+    NEVADA_DOCKET_TYPE_MAP. If the type component is "other"
+    the docket type will be decided based on the category string.
+
+    :param value: Nevada case classification string.
+    :param info: Pydantic validation info.
+
+    :return: The corresponding DocketType enum value.
+    """
+    if isinstance(info.context, DeserializableContext):
+        return DocketType(value)
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected string, but got {type(value).__name__}.")
+    # None of the middle components in classification strings contained dashes
+    # when this scraper was created.
+    parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
+    if len(parts) < 3:
+        logger.error("Invalid Nevada docket type format: %s", value)
+        return DocketType.UNASSIGNED
+
+    case_category, case_type, _case_sub_type = parts[:3]
+
+    if case_type == "other":
+        if case_category == "criminal appeal":
+            return DocketType.CRIMINAL
+        if case_category == "administrative":
+            return DocketType.ADMINISTRATIVE
+        if case_category == "bar matter":
+            return DocketType.BAR
+
+    if case_type not in NEVADA_DOCKET_TYPE_MAP:
+        logger.error("Unrecognized Nevada docket type: %s", case_type)
+        return DocketType.UNASSIGNED
+
+    return NEVADA_DOCKET_TYPE_MAP[case_type]
+
+
+ValidatedNevadaCourtID = Annotated[
+    NevadaCourtID,
+    BeforeValidator(
+        external_id_to_js_id_validator, json_schema_input_type=str
+    ),
+]
+
+ValidatedNevadaDocketType = Annotated[
+    DocketType,
+    BeforeValidator(docket_type_validator, json_schema_input_type=str),
+]
 
 
 class NevadaCase(
@@ -129,89 +222,11 @@ class NevadaCase(
         # Nevada does not appear to use the hearings endpoint
         ACISHearing,
         NevadaDocketNumber,
+        ValidatedNevadaCourtID,
+        ValidatedNevadaDocketType,
     ]
 ):
     """Extension of the Docket data structure with Nevada-specific fields."""
-
-    @override
-    @classmethod
-    def external_id_to_js_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> str:
-        """
-        Maps Nevada's external court ID to a value on the NevadaCourtID enum.
-
-        :param value: Nevada external court ID as a string.
-        :param info: Pydantic validation info.
-
-        :return: Value on the NevadaCourtID enum.
-        """
-        if isinstance(info.context, DeserializableContext):
-            if not isinstance(value, str):
-                raise ValueError(
-                    f"expected str, but got {type(value).__name__}."
-                )
-            return NevadaCourtID(value)
-
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        i = value
-        if i not in NEVADA_COURT_EXTERNAL_ID_MAP:
-            raise PydanticCustomError(
-                "nevada_court_id",
-                "Unrecognized Nevada court ID: {id}",
-                {"id": i},
-            )
-        return NEVADA_COURT_EXTERNAL_ID_MAP[i]
-
-    @override
-    @classmethod
-    def docket_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketType:
-        """
-        Validates and converts a Nevada case classification string to a
-        DocketType enum value.
-
-        The classification string is expected in the format
-        "Category - Type - SubType", where the type component is looked up in
-        NEVADA_DOCKET_TYPE_MAP. If the type component is "other"
-        the docket type will be decided based on the category string.
-
-        :param value: Nevada case classification string.
-        :param info: Pydantic validation info.
-
-        :return: The corresponding DocketType enum value.
-        """
-        if isinstance(info.context, DeserializableContext):
-            return DocketType(value)
-
-        if not isinstance(value, str):
-            raise ValueError(
-                f"expected string, but got {type(value).__name__}."
-            )
-        # None of the middle components in classification strings contained dashes
-        # when this scraper was created.
-        parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
-        if len(parts) < 3:
-            logger.error("Invalid Nevada docket type format: %s", value)
-            return DocketType.UNASSIGNED
-
-        case_category, case_type, _case_sub_type = parts[:3]
-
-        if case_type == "other":
-            if case_category == "criminal appeal":
-                return DocketType.CRIMINAL
-            if case_category == "administrative":
-                return DocketType.ADMINISTRATIVE
-            if case_category == "bar matter":
-                return DocketType.BAR
-
-        if case_type not in NEVADA_DOCKET_TYPE_MAP:
-            logger.error("Unrecognized Nevada docket type: %s", case_type)
-            return DocketType.UNASSIGNED
-
-        return NEVADA_DOCKET_TYPE_MAP[case_type]
 
 
 class NevadaCaseListParser(CaseListParser[NevadaCase]):

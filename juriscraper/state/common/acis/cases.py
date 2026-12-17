@@ -1,5 +1,5 @@
 import itertools
-from abc import ABC, abstractmethod
+from abc import ABC
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
@@ -11,7 +11,6 @@ from pydantic import (
     BaseModel,
     BeforeValidator,
     Field,
-    field_validator,
 )
 from pydantic_core.core_schema import ValidationInfo
 
@@ -37,7 +36,7 @@ cnt = CaseNameTweaker()
 _CourtID = TypeVar("_CourtID", bound=StrEnum)
 
 
-class OriginatingCase(BaseModel, ABC, Generic[_CourtID]):
+class OriginatingCase(BaseModel, Generic[_CourtID]):
     """
     A lower court case from which an appellate case originated.
 
@@ -50,19 +49,6 @@ class OriginatingCase(BaseModel, ABC, Generic[_CourtID]):
         validation_alias="originatingCaseNumber", default=""
     )
     court_id: _CourtID = Field(validation_alias="originatingCourtName")
-
-    @classmethod
-    @abstractmethod
-    def court_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> _CourtID: ...
-
-    @field_validator("court_id", mode="before", json_schema_input_type=str)
-    @classmethod
-    def _court_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> _CourtID:
-        return cls.court_id_validator(value, info)
 
 
 def docket_type_raw_validator(
@@ -112,6 +98,8 @@ _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
 _ACISArgument = TypeVar("_ACISArgument")
 _ACISDocketNumber = TypeVar("_ACISDocketNumber")
+_ACISCourtID = TypeVar("_ACISCourtID", bound=StrEnum)
+_ACISDocketType = TypeVar("_ACISDocketType", bound=DocketType)
 
 
 class ACISCase(
@@ -124,6 +112,8 @@ class ACISCase(
         _ACISParty,
         _ACISArgument,
         _ACISDocketNumber,
+        _ACISCourtID,
+        _ACISDocketType,
     ],
 ):
     case_uuid: UUID4 = Field(
@@ -195,46 +185,24 @@ class ACISCase(
         validation_alias=AliasPath("caseHeader", "caseClassification"),
         default=("", "", ""),
     )
-    docket_type: DocketType = Field(
+    docket_type: _ACISDocketType = Field(
         validation_alias=AliasPath("caseHeader", "caseClassification")
     )
     docket_number: str = Field(
         validation_alias=AliasPath("caseHeader", "caseNumber")
     )
-    court_id: str = Field(validation_alias=AliasPath("caseHeader", "courtID"))
+    court_id: _ACISCourtID = Field(
+        validation_alias=AliasPath("caseHeader", "courtID")
+    )
     transfers: list[_ACISTransfer] = []
     entries: list[_ACISEntry] = []
     parties: list[_ACISParty] = []
     arguments: list[_ACISArgument] = []
 
-    @classmethod
-    @abstractmethod
-    def external_id_to_js_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> str: ...
 
-    @field_validator("court_id", mode="before", json_schema_input_type=str)
-    @classmethod
-    def _external_id_to_js_id_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> str:
-        return cls.external_id_to_js_id_validator(value, info)
-
-    @classmethod
-    @abstractmethod
-    def docket_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketType: ...
-
-    @field_validator("docket_type", mode="before", json_schema_input_type=str)
-    @classmethod
-    def _docket_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketType:
-        return cls.docket_type_validator(value, info)
-
-
-_ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any])
+_ACISCase = TypeVar(
+    "_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any, Any, Any]
+)
 
 
 class CaseListParser(
