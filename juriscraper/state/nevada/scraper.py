@@ -4,12 +4,8 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from juriscraper.state.common.acis import (
-    ACISHearing,
-    ACISHearingsParser,
-    ACISScraper,
-)
-from juriscraper.state.nevada import NevadaCaseListParser
+from juriscraper.state.common.acis import ACISScraper
+from juriscraper.state.nevada import NevadaCaseListParser, NevadaHearingsParser
 from juriscraper.state.nevada.cases import (
     NevadaCase,
     NevadaCaseInfoParser,
@@ -37,8 +33,8 @@ class NevadaScraper(ACISScraper[NevadaCourtID, NevadaCase]):
     PartyListParser: ClassVar[type[NevadaPartyListParser]] = (
         NevadaPartyListParser
     )
-    CaseArgumentsParser: ClassVar[type[ACISHearingsParser[ACISHearing]]] = (
-        ACISHearingsParser
+    CaseArgumentsParser: ClassVar[type[NevadaHearingsParser]] = (
+        NevadaHearingsParser
     )
     DocumentAccessParser: ClassVar[type[NevadaDocumentAccessParser]] = (
         NevadaDocumentAccessParser

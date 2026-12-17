@@ -693,10 +693,10 @@ class ACISScraper(Generic[_ACISCourtID, _ACISCase]):
 
     @classmethod
     async def get_cases(
-        cls, start: date, end: date
+        cls, start: date, end: date, rps: float
     ) -> tuple[dict[_ACISCourtID, CourtMetadata], list[_ACISCase]]:
         """Run the scraper on a given date range"""
-        scraper = cls(rps=2.5)
+        scraper = cls(rps=rps)
 
         cases: list[_ACISCase] = [
             case
@@ -726,10 +726,13 @@ def run_scraper_cli(scraper: type[_Scraper]) -> None:
         "--end", default=date.today().isoformat(), type=date.fromisoformat
     )
     parser.add_argument("--output")
+    parser.add_argument("--rps", type=float, default=DEFAULT_RPS)
 
     args = parser.parse_args(sys.argv[1:])
 
-    courts, cases = asyncio.run(scraper.get_cases(args.start, args.end))
+    courts, cases = asyncio.run(
+        scraper.get_cases(args.start, args.end, args.rps)
+    )
 
     if args.output:
         with pathlib.Path(args.output).open("wb") as f:
