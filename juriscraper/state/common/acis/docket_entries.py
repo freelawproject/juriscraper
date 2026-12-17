@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 from datetime import date, datetime
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
@@ -7,19 +7,23 @@ from pydantic import (
     AliasPath,
     BeforeValidator,
     Field,
+    field_validator,
 )
+from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.state.common.acis.common import (
     PaginatedResultsParser,
     datetime_str_to_date_validator,
 )
-from juriscraper.state.docket import DocketEntry, Document
+from juriscraper.state.docket import DocketEntry, DocketEntryType, Document
 
 _CaseActor = TypeVar("_CaseActor")
 _Document = TypeVar("_Document", bound=Document)
 
 
-class ACISDocketEntry(DocketEntry[_Document], Generic[_Document, _CaseActor]):
+class ACISDocketEntry(
+    DocketEntry[_Document], ABC, Generic[_Document, _CaseActor]
+):
     """
     Extension of the DocketEntry data structure with ACIS-specific fields.
 
@@ -51,6 +55,7 @@ class ACISDocketEntry(DocketEntry[_Document], Generic[_Document, _CaseActor]):
         status.
     :ivar composite_security: Unclear. Whether any security flags are active?
     :ivar submitted_by: The actors who submitted this entry.
+    :ivar entry_type: The DocketEntryType derived from the entry type string.
     :ivar attachments: Documents attached to this entry.
     """
 
@@ -137,7 +142,23 @@ class ACISDocketEntry(DocketEntry[_Document], Generic[_Document, _CaseActor]):
         validation_alias="submittedBy",
         default_factory=list,
     )
+    entry_type: DocketEntryType = Field(
+        validation_alias=AliasPath("docketEntryHeader", "docketEntryType"),
+    )
     attachments: list[_Document] = []
+
+    @classmethod
+    @abstractmethod
+    def entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketEntryType: ...
+
+    @field_validator("entry_type", mode="before", json_schema_input_type=str)
+    @classmethod
+    def _entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketEntryType:
+        return cls.entry_type_validator(value, info)
 
 
 _ACISDocketEntry = TypeVar("_ACISDocketEntry", bound=ACISDocketEntry[Any, Any])

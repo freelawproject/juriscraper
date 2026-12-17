@@ -1,6 +1,4 @@
-from typing import Annotated
-
-from pydantic import AliasPath, BaseModel, BeforeValidator, Field
+from pydantic import AliasPath, BaseModel, Field
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
@@ -84,45 +82,33 @@ NEVADA_DOCKET_ENTRY_TYPE_MAP: dict[str, DocketEntryType] = {
 }
 
 
-def nevada_entry_type_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> DocketEntryType:
-    """
-    Validates and converts a Nevada docket entry type string to a
-    DocketEntryType enum value.
-
-    :param value: The docket entry type string from the API response.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding DocketEntryType enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return DocketEntryType(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    s = value.lower()
-    if s not in NEVADA_DOCKET_ENTRY_TYPE_MAP:
-        logger.error("Unrecognized Nevada docket entry type: %s", s)
-        return DocketEntryType.UNASSIGNED
-    return NEVADA_DOCKET_ENTRY_TYPE_MAP[s]
-
-
 class NevadaDocketEntry(ACISDocketEntry[NevadaDocument, CaseActor]):
-    """
-    Extension of the DocketEntry data structure with Nevada-specific fields.
+    """Extension of the DocketEntry data structure with Nevada-specific fields."""
 
-    :ivar entry_type: The DocketEntryType derived from the entry type string.
-    """
+    @override
+    @classmethod
+    def entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketEntryType:
+        """
+        Validates and converts a Nevada docket entry type string to a
+        DocketEntryType enum value.
 
-    entry_type: Annotated[
-        DocketEntryType,
-        BeforeValidator(
-            nevada_entry_type_validator, json_schema_input_type=str
-        ),
-    ] = Field(
-        validation_alias=AliasPath("docketEntryHeader", "docketEntryType"),
-    )
+        :param value: The docket entry type string from the API response.
+        :param info: Pydantic validation info.
+
+        :return: The corresponding DocketEntryType enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return DocketEntryType(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        s = value.lower()
+        if s not in NEVADA_DOCKET_ENTRY_TYPE_MAP:
+            logger.error("Unrecognized Nevada docket entry type: %s", s)
+            return DocketEntryType.UNASSIGNED
+        return NEVADA_DOCKET_ENTRY_TYPE_MAP[s]
 
 
 class NevadaDocketEntryListParser(
