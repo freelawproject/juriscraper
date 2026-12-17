@@ -52,6 +52,8 @@ class Site(OpinionSiteLinear):
 
     @override
     def _process_html(self) -> None:
+        if self.html is None:
+            return
         for row in self.html.xpath(
             "//tr[.//td[@headers='view-field-number-table-column']]"
         ):
