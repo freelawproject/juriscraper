@@ -1,5 +1,5 @@
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import ClassVar
 
 from pydantic import UUID4, BaseModel, Field
@@ -9,7 +9,7 @@ from juriscraper.abstract_parser import LegacyParser
 from juriscraper.state.florida.common import FloridaPaginatedResults
 
 
-class FloridaCourtID(Enum):
+class FloridaCourtID(StrEnum):
     """
     Standardized IDs for Florida courts.
     """

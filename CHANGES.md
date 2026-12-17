@@ -15,6 +15,45 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+## 4.0.9 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
+- `ga` returned a 404 after the court moved its site from `gasupreme.us` to
+  `gasupreme.gov`. #2499
+
+## 4.0.8 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
+- `fladistctapp_4` skipped opinions with a blank `case_style` (such as
+  dependency and parental-rights cases). It now keeps them using a
+  placeholder name and reads the case name from the PDF in
+  `extract_from_text`, which also returns the short name and logs an error
+  when the caption can't be read. The names of all `fladistctapp_4` opinions
+  now come from the PDF.
+
+## 4.0.7 - 2026-12-16
+
+Features:
 - Add a date-range backscraper to the `calctapp*` districts. It reads the
   review-granted opinions listing, which goes back to 2001; opinions where
   review was not granted can't be backscraped.
@@ -24,14 +63,23 @@ Features:
 - Add a date-range backscraper to `dc`, covering August 1998 onwards.
   Documents with an upper case `.PDF` extension, which were skipped, are now
   collected.
--
 
 Changes:
 - `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
 - Adopt `StrEnum` for enumerations in `scotus`.
 - Adopt tagged dictionary approach for `SCOTUSEmailData`.
+- Structure the types of `OralArgumentSite`.
+- Add a GitHub issue template for reporting failing scrapers #2482
+- Loosen `state.docket.Docket.date_filed` to allow `None` to line up with observed data
+- Loosen generic type bounds for state docket entries and parties
+- Convert `Enum`s with `str` values to `StrEnum`s (`state.docket.DocketEntryType`, `state.docket.TransferDirection`, `state.docket.TransferReason`, `state.docket.PartyType`, `state.docket.DocketType`, and `state.florida.courts.CourtID`)
+- Update `geonamescache` from v2.0.0 to v3.0.0
+- Add annotations to various sites in `lib`
 
 Fixes:
+- Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
+  prefix, `208`. Without it, building its doc1 URLs and parsing its
+  attachment pages raised `KeyError`.
 - `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
   times, and returned its cases each time, when a year of results fit in a
   single page. Date bounds of `backscrape_over_paginated_results`, also used

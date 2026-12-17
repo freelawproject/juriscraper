@@ -4,7 +4,7 @@ import os
 import sys
 import traceback
 
-LOG_FILENAME = os.environ.get(
+LOG_FILENAME: str = os.environ.get(
     "JURISCRAPER_LOG", "/var/log/juriscraper/debug.log"
 )
 
