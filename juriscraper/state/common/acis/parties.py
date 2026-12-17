@@ -7,6 +7,7 @@ from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis.common import PaginatedResultsParser
 from juriscraper.state.docket import (
     Party,
+    PartyType,
     Representative,
 )
 
@@ -42,10 +43,12 @@ class ACISPartyRepresentative(Representative):
 _ACISPartyRepresentative = TypeVar(
     "_ACISPartyRepresentative", bound=ACISPartyRepresentative
 )
+_ACISPartyType = TypeVar("_ACISPartyType", bound=PartyType)
 
 
 class ACISParty(
-    Party[_ACISPartyRepresentative], Generic[_ACISPartyRepresentative]
+    Party[_ACISPartyRepresentative],
+    Generic[_ACISPartyRepresentative, _ACISPartyType],
 ):
     """
     Extension of the Party data structure with ACIS-specific fields.
@@ -96,9 +99,12 @@ class ACISParty(
     )
     party_number: int = Field(validation_alias="partyNumber", default=0)
     involvement_type_id: int = Field(validation_alias="involvementTypeID")
+    party_type: _ACISPartyType = Field(
+        validation_alias=AliasPath("partyHeader", "partySubType")
+    )
 
 
-_ACISParty = TypeVar("_ACISParty", bound=ACISParty[Any])
+_ACISParty = TypeVar("_ACISParty", bound=ACISParty[Any, Any])
 
 
 class ACISPartyListParser(

@@ -97,7 +97,13 @@ class FloridaPartyRepresentative(ACISPartyRepresentative):
     )
 
 
-class FloridaParty(ACISParty[FloridaPartyRepresentative]):
+FloridaPartyType = Annotated[
+    PartyType,
+    BeforeValidator(florida_party_type_validator, json_schema_input_type=str),
+]
+
+
+class FloridaParty(ACISParty[FloridaPartyRepresentative, FloridaPartyType]):
     """Extension of the Party data structure with Florida-specific fields.
 
     :ivar party_uuid: The UUID of this party for use in API requests.
@@ -123,12 +129,6 @@ class FloridaParty(ACISParty[FloridaPartyRepresentative]):
         validation_alias=AliasPath("partyHeader", "partyStatusID")
     )
     non_public_flag: bool = Field(validation_alias="nonPublicFlag")
-    party_type: Annotated[
-        PartyType,
-        BeforeValidator(
-            florida_party_type_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("partyHeader", "partySubType"))
 
 
 class FloridaPartyListParser(ACISPartyListParser[FloridaParty]):
