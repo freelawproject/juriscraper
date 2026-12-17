@@ -21,7 +21,9 @@ Changes:
 -
 
 Fixes:
--
+- `texcrimapp` and all `txctapp` scrapers returned no opinions after
+  search.txcourts.gov redesigned its Document Search and Released
+  Orders/Opinions pages. #2397
 
 ## 4.0.9 - 2026-12-16
 
