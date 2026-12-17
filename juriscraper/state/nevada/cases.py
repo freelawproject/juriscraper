@@ -7,8 +7,15 @@ from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import ordinal_to_int
-from juriscraper.state.common.acis import ACISCase, ACISHearing, CaseListParser
-from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
+from juriscraper.state.common.acis import (
+    ACISCase,
+    ACISCaseListParser,
+    ACISHearing,
+)
+from juriscraper.state.common.acis.cases import (
+    ACISCaseInfoParser,
+    OriginatingCase,
+)
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
 )
@@ -193,7 +200,7 @@ class NevadaCase(
     }
 
 
-class NevadaCaseListParser(CaseListParser[NevadaCase]):
+class NevadaCaseListParser(ACISCaseListParser[NevadaCase]):
     """Parser for Nevada case list API results."""
 
     @override
@@ -201,7 +208,7 @@ class NevadaCaseListParser(CaseListParser[NevadaCase]):
         return PaginatedResultsPage[NevadaCase].model_validate_json(i)
 
 
-class NevadaCaseInfoParser(CaseInfoParser[NevadaCase]):
+class NevadaCaseInfoParser(ACISCaseInfoParser[NevadaCase]):
     """Parser for Nevada case info API results."""
 
     Model: ClassVar[type[NevadaCase]] = NevadaCase

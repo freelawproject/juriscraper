@@ -10,8 +10,11 @@ from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
-from juriscraper.state.common.acis import ACISCase, CaseListParser
-from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
+from juriscraper.state.common.acis import ACISCase, ACISCaseListParser
+from juriscraper.state.common.acis.cases import (
+    ACISCaseInfoParser,
+    OriginatingCase,
+)
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
 )
@@ -197,7 +200,7 @@ class FloridaCase(
     )
 
 
-class FloridaCaseListParser(CaseListParser[FloridaCase]):
+class FloridaCaseListParser(ACISCaseListParser[FloridaCase]):
     """Parser for Florida case list API results."""
 
     @override
@@ -205,7 +208,7 @@ class FloridaCaseListParser(CaseListParser[FloridaCase]):
         return PaginatedResultsPage[FloridaCase].model_validate_json(i)
 
 
-class FloridaCaseInfoParser(CaseInfoParser[FloridaCase]):
+class FloridaCaseInfoParser(ACISCaseInfoParser[FloridaCase]):
     """Parser for Florida case info API results."""
 
     Model: ClassVar[type[FloridaCase]] = FloridaCase
