@@ -54,6 +54,8 @@ class Site(OpinionSiteLinear):
 
     @override
     def _process_html(self) -> None:
+        if self.html is None:
+            return
         for paragraph in self.html.xpath("//main//p"):
             text = " ".join(paragraph.text_content().split())
             match = re.search(r"No[.\-]?\s*(\d{2})\s*[-–]\s*(\d+)", text, re.I)
