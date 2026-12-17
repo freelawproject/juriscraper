@@ -109,120 +109,70 @@ def nevada_docket_type_validator(
     return NEVADA_DOCKET_TYPE_MAP[case_type]
 
 
-def nevada_docket_type_raw_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> tuple[str, str, str]:
-    """
-    Splits a Nevada "caseClassification" string into a category, type, sub type
-    tuple. Missing components will be filled with empty strings.
+class NevadaOriginatingCase(OriginatingCase[NevadaCourtID]):
+    """A lower court case from which a Nevada appellate case originated."""
 
-    :param value: Nevada "caseClassification" string.
-    :param info: Pydantic validation info.
+    @override
+    @classmethod
+    def court_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> NevadaCourtID:
+        """
+        Validates and converts a Nevada originating court name to a standardized
+        Nevada court ID.
 
-    :return: The split tuple.
-    """
-    if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, list):
-            raise ValueError(f"expected list, but got {type(value).__name__}.")
-        entries: list[object] = [*value]
-        if not all(isinstance(e, str) for e in entries):
-            types = {type(e).__name__ for e in entries}
-            raise ValueError(
-                f"expected list[str], but got list[{' | '.join(types)}]."
-            )
-        if len(value) < 3:
-            logger.error("Invalid Nevada docket type format: %s", value)
+        :param value: Nevada originating court name.
+        :param info: Pydantic validation info.
 
-        parts = list(
-            itertools.islice(itertools.chain(value, itertools.repeat("")), 3)
+        :return: The corresponding CourtID enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return NevadaCourtID(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        court_name = value.lower().strip()
+
+        if "judicial district court" in court_name:
+            ordinal = ordinal_to_int(court_name.split()[0])
+
+            match ordinal:
+                case 1:
+                    return NevadaCourtID.DISTRICT_1
+                case 2:
+                    return NevadaCourtID.DISTRICT_2
+                case 3:
+                    return NevadaCourtID.DISTRICT_3
+                case 4:
+                    return NevadaCourtID.DISTRICT_4
+                case 5:
+                    return NevadaCourtID.DISTRICT_5
+                case 6:
+                    return NevadaCourtID.DISTRICT_6
+                case 7:
+                    return NevadaCourtID.DISTRICT_7
+                case 8:
+                    return NevadaCourtID.DISTRICT_8
+                case 9:
+                    return NevadaCourtID.DISTRICT_9
+                case 10:
+                    return NevadaCourtID.DISTRICT_10
+                case 11:
+                    return NevadaCourtID.DISTRICT_11
+                case _:
+                    raise ValueError(
+                        f"Unrecognized Nevada district court (district {ordinal}"
+                    )
+
+        if "municipal" in court_name or "justice" in court_name:
+            return NevadaCourtID.JUSTICE_COURT
+
+        if "supreme" in court_name:
+            return NevadaCourtID.SUPREME_COURT
+
+        raise ValueError(
+            f"Unrecognized Nevada originating court: {court_name!r}"
         )
-        return parts[0], parts[1], parts[2]
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    parts = value.split(" - ", maxsplit=2)
-    # No need to log error here because `nevada_docket_type_validator` already
-    # does.
-    while len(parts) < 3:
-        parts.append("")
-    return parts[0], parts[1], parts[2]
-
-
-def nevada_originating_court_id_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> NevadaCourtID:
-    """
-    Validates and converts a Nevada originating court name to a standardized
-    Nevada court ID.
-
-    :param value: Nevada originating court name.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding CourtID enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return NevadaCourtID(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    court_name = value.lower().strip()
-
-    if "judicial district court" in court_name:
-        ordinal = ordinal_to_int(court_name.split()[0])
-
-        match ordinal:
-            case 1:
-                return NevadaCourtID.DISTRICT_1
-            case 2:
-                return NevadaCourtID.DISTRICT_2
-            case 3:
-                return NevadaCourtID.DISTRICT_3
-            case 4:
-                return NevadaCourtID.DISTRICT_4
-            case 5:
-                return NevadaCourtID.DISTRICT_5
-            case 6:
-                return NevadaCourtID.DISTRICT_6
-            case 7:
-                return NevadaCourtID.DISTRICT_7
-            case 8:
-                return NevadaCourtID.DISTRICT_8
-            case 9:
-                return NevadaCourtID.DISTRICT_9
-            case 10:
-                return NevadaCourtID.DISTRICT_10
-            case 11:
-                return NevadaCourtID.DISTRICT_11
-            case _:
-                raise ValueError(
-                    f"Unrecognized Nevada district court (district {ordinal}"
-                )
-
-    if "municipal" in court_name or "justice" in court_name:
-        return NevadaCourtID.JUSTICE_COURT
-
-    if "supreme" in court_name:
-        return NevadaCourtID.SUPREME_COURT
-
-    raise ValueError(f"Unrecognized Nevada originating court: {court_name!r}")
-
-
-class NevadaOriginatingCase(OriginatingCase):
-    """
-    A lower court case from which a Nevada appellate case originated.
-
-    :ivar court_id: Juriscraper court identifier. Will be aggregated in most
-        cases due to the impracticality of creating an enum entry for every
-        circuit and county court.
-    :ivar case_number: The case number in the originating court.
-    """
-
-    court_id: Annotated[
-        NevadaCourtID,
-        BeforeValidator(
-            nevada_originating_court_id_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias="originatingCourtName")
 
 
 def nevada_external_id_to_js_id_validator(
@@ -268,9 +218,6 @@ class NevadaCase(
 
     :ivar docket_number: The case number assigned by the court.
     :ivar docket_type: The DocketType derived from the case classification.
-    :ivar docket_type_raw: The docket type string as it appears in the
-        "caseHeader.caseClassification" field, split into three parts (category,
-        type, subtype) on the first two occurrences of " - ".
     :ivar court_id: Juriscraper court ID.
     """
 
@@ -283,15 +230,6 @@ class NevadaCase(
             nevada_docket_type_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias=AliasPath("caseHeader", "caseClassification"))
-    docket_type_raw: Annotated[
-        tuple[str, str, str],
-        BeforeValidator(
-            nevada_docket_type_raw_validator, json_schema_input_type=str
-        ),
-    ] = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassification"),
-        default=("", "", ""),
-    )
     court_id: Annotated[
         str,
         BeforeValidator(

@@ -108,115 +108,65 @@ def florida_docket_type_validator(
     return FLORIDA_DOCKET_TYPE_MAP[case_type]
 
 
-def florida_docket_type_raw_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> tuple[str, str, str]:
-    """
-    Splits a Florida "caseClassification" string into a category, type, sub type
-    tuple. Missing components will be filled with empty strings.
+class FloridaOriginatingCase(OriginatingCase[FloridaCourtID]):
+    """A lower court case from which a Florida appellate case originated."""
 
-    :param value: Florida "caseClassification" string.
-    :param info: Pydantic validation info.
+    @override
+    @classmethod
+    def court_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> FloridaCourtID:
+        """
+        Validates and converts a Florida originating court name to a standardized
+        Florida court ID.
 
-    :return: The split tuple.
-    """
-    if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, list):
-            raise ValueError(f"expected list, but got {type(value).__name__}.")
-        entries: list[object] = [*value]
-        if not all(isinstance(e, str) for e in entries):
-            types = {type(e).__name__ for e in entries}
-            raise ValueError(
-                f"expected list[str], but got list[{' | '.join(types)}]."
-            )
-        if len(value) < 3:
-            logger.error("Invalid Florida docket type format: %s", value)
+        :param value: Florida originating court name.
+        :param info: Pydantic validation info.
 
-        parts = list(
-            itertools.islice(itertools.chain(value, itertools.repeat("")), 3)
-        )
-        return parts[0], parts[1], parts[2]
+        :return: The corresponding CourtID enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return FloridaCourtID(value)
 
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    parts = value.split(" - ", maxsplit=2)
-    # No need to log error here because `florida_docket_type_validator` already
-    # does.
-    while len(parts) < 3:
-        parts.append("")
-    return parts[0], parts[1], parts[2]
-
-
-def florida_originating_court_id_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> FloridaCourtID:
-    """
-    Validates and converts a Florida originating court name to a standardized
-    Florida court ID.
-
-    :param value: Florida originating court name.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding CourtID enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return FloridaCourtID(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    court_name = value.lower().strip()
-    if court_name.startswith("circuit court"):
-        return FloridaCourtID.CIRCUIT
-    if court_name.startswith("county court"):
-        return FloridaCourtID.COUNTY
-    match court_name:
-        case "administrative agency":
-            return FloridaCourtID.ADMINISTRATIVE_AGENCY
-        case "state agency":
-            return FloridaCourtID.ADMINISTRATIVE_AGENCY
-        case "office of the judges of compensation claims":
-            return FloridaCourtID.COMPENSATION_CLAIMS
-        case "1st district court of appeal":
-            return FloridaCourtID.FIRST_COA
-        case "2nd district court of appeal":
-            return FloridaCourtID.SECOND_COA
-        case "3rd district court of appeal":
-            return FloridaCourtID.THIRD_COA
-        case "4th district court of appeal":
-            return FloridaCourtID.FOURTH_COA
-        case "5th district court of appeal":
-            return FloridaCourtID.FIFTH_COA
-        case "6th district court of appeal":
-            return FloridaCourtID.SIXTH_COA
-        case "supreme court of florida":
-            return FloridaCourtID.SUPREME_COURT
-        case "uscoa":
-            return FloridaCourtID.US_COA
-        case "division of administrative hearings":
-            return FloridaCourtID.DOAH
-        case "unknown court":
-            return FloridaCourtID.UNKNOWN
-        case _:
-            logger.warning("Unrecognized Florida court name: %s", court_name)
-            return FloridaCourtID.UNASSIGNED
-
-
-class FloridaOriginatingCase(OriginatingCase):
-    """
-    A lower court case from which a Florida appellate case originated.
-
-    :ivar court_id: Juriscraper court identifier. Will be aggregated in most
-        cases due to the impracticality of creating an enum entry for every
-        circuit and county court.
-    :ivar case_number: The case number in the originating court.
-    """
-
-    court_id: Annotated[
-        FloridaCourtID,
-        BeforeValidator(
-            florida_originating_court_id_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias="originatingCourtName")
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        court_name = value.lower().strip()
+        if court_name.startswith("circuit court"):
+            return FloridaCourtID.CIRCUIT
+        if court_name.startswith("county court"):
+            return FloridaCourtID.COUNTY
+        match court_name:
+            case "administrative agency":
+                return FloridaCourtID.ADMINISTRATIVE_AGENCY
+            case "state agency":
+                return FloridaCourtID.ADMINISTRATIVE_AGENCY
+            case "office of the judges of compensation claims":
+                return FloridaCourtID.COMPENSATION_CLAIMS
+            case "1st district court of appeal":
+                return FloridaCourtID.FIRST_COA
+            case "2nd district court of appeal":
+                return FloridaCourtID.SECOND_COA
+            case "3rd district court of appeal":
+                return FloridaCourtID.THIRD_COA
+            case "4th district court of appeal":
+                return FloridaCourtID.FOURTH_COA
+            case "5th district court of appeal":
+                return FloridaCourtID.FIFTH_COA
+            case "6th district court of appeal":
+                return FloridaCourtID.SIXTH_COA
+            case "supreme court of florida":
+                return FloridaCourtID.SUPREME_COURT
+            case "uscoa":
+                return FloridaCourtID.US_COA
+            case "division of administrative hearings":
+                return FloridaCourtID.DOAH
+            case "unknown court":
+                return FloridaCourtID.UNKNOWN
+            case _:
+                logger.warning(
+                    "Unrecognized Florida court name: %s", court_name
+                )
+                return FloridaCourtID.UNASSIGNED
 
 
 def florida_external_id_to_js_id_validator(
@@ -261,9 +211,6 @@ class FloridaCase(
 
     :ivar docket_number: The case number assigned by the court.
     :ivar docket_type: The DocketType derived from the case classification.
-    :ivar docket_type_raw: The docket type string as it appears in the
-        "caseHeader.caseClassification" field, split into three parts (category,
-        type, subtype) on the first two occurrences of " - ".
     :ivar court_id: Juriscraper court ID.
     """
 
@@ -276,15 +223,6 @@ class FloridaCase(
             florida_docket_type_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias=AliasPath("caseHeader", "caseClassification"))
-    docket_type_raw: Annotated[
-        tuple[str, str, str],
-        BeforeValidator(
-            florida_docket_type_raw_validator, json_schema_input_type=str
-        ),
-    ] = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassification"),
-        default=("", "", ""),
-    )
     court_id: Annotated[
         str,
         BeforeValidator(
