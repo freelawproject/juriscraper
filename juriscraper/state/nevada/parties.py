@@ -20,7 +20,32 @@ from juriscraper.state.docket import (
 
 logger = make_default_logger()
 
-NEVADA_PARTY_TYPE_MAP: dict[str, PartyType] = {}
+NEVADA_PARTY_TYPE_MAP: dict[str, PartyType] = {
+    "amicus curiae": PartyType.AMICUS,
+    "appellant": PartyType.APPELLANT,
+    "appellant/cross-respondent": PartyType.APPELLANT,
+    "associated attorney": PartyType.UNKNOWN,
+    "attorney": PartyType.UNKNOWN,
+    "chair": PartyType.COURT,
+    "committee member": PartyType.COURT,
+    "court recorder": PartyType.COURT,
+    "court reporter": PartyType.COURT,
+    "cross-respondent": PartyType.RESPONDENT,
+    "district court clerk": PartyType.COURT,
+    "district judge": PartyType.COURT,
+    "migrated attorney": PartyType.UNKNOWN,
+    "notice only": PartyType.UNKNOWN,
+    "other": PartyType.UNKNOWN,
+    "petitioner": PartyType.PETITIONER,
+    "real party in interest": PartyType.RPI,
+    "reference party": PartyType.UNKNOWN,
+    "respondent": PartyType.RESPONDENT,
+    "respondent/cross-appellant": PartyType.RESPONDENT,
+    "settlement judge": PartyType.COURT,
+    "state bar staff": PartyType.BAR,
+    "transcriber": PartyType.COURT,
+    "united states supreme court": PartyType.UNKNOWN,
+}
 
 
 def nevada_party_type_validator(
