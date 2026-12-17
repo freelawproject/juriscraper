@@ -291,6 +291,10 @@ class FloridaCase(
             florida_external_id_to_js_id_validator, json_schema_input_type=str
         ),
     ] = Field(validation_alias=AliasPath("caseHeader", "courtID"))
+    classification_id: int = Field(
+        validation_alias=AliasPath("caseHeader", "caseClassificationID"),
+        frozen=True,
+    )
 
 
 class FloridaCaseListParser(CaseListParser[FloridaCase]):

@@ -210,6 +210,8 @@ class DocketType(StrEnum):
     """Dockets which are petitions to the court"""
     BAR = "bar"
     """Bar proceedings including investigations and discipline"""
+    CERTIFIED_QUESTION = "question"
+    """Certified question of law"""
     UNASSIGNED = "unassigned"
     """Unassigned entry type. Indicates parser needs to be updated."""
 
