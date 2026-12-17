@@ -1,5 +1,7 @@
 import re
+from typing import Annotated
 
+from pydantic import AfterValidator
 from pydantic_core import PydanticCustomError
 
 FLORIDA_DN_RE = re.compile(r"(?:[1-6]D|SC)\d{4}-\d{4,5}")
@@ -23,3 +25,8 @@ def florida_docket_number_validator(dn: str) -> str:
         )
 
     return dn
+
+
+FloridaDocketNumber = Annotated[
+    str, AfterValidator(florida_docket_number_validator)
+]

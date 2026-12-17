@@ -1,4 +1,4 @@
-from typing import ClassVar
+from typing import ClassVar, override
 
 from pydantic import (
     AliasPath,
@@ -6,7 +6,6 @@ from pydantic import (
 )
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
-from typing_extensions import override
 
 from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
@@ -23,9 +22,7 @@ from juriscraper.state.docket import (
     TransferReason,
 )
 from juriscraper.state.florida.arguments import FloridaArgument
-from juriscraper.state.florida.common import (
-    florida_docket_number_validator,
-)
+from juriscraper.state.florida.common import FloridaDocketNumber
 from juriscraper.state.florida.courts import (
     FLORIDA_COURT_EXTERNAL_ID_MAP,
     FloridaCourtID,
@@ -136,6 +133,7 @@ class FloridaCase(
         FloridaDocketEntry,
         FloridaParty,
         FloridaArgument,
+        FloridaDocketNumber,
     ]
 ):
     """Extension of the Docket data structure with Florida-specific fields."""
@@ -214,11 +212,6 @@ class FloridaCase(
             return DocketType.UNASSIGNED
 
         return FLORIDA_DOCKET_TYPE_MAP[case_type]
-
-    @override
-    @classmethod
-    def docket_number_validator(cls, value: str) -> str:
-        return florida_docket_number_validator(value)
 
 
 class FloridaCaseListParser(CaseListParser[FloridaCase]):
