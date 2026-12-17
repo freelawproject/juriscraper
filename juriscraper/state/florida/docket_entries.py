@@ -1,8 +1,11 @@
+from typing import Annotated
+
 from pydantic import (
     AliasPath,
     BaseModel,
     Field,
 )
+from pydantic.functional_validators import BeforeValidator
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
@@ -78,33 +81,42 @@ class CaseActor(BaseModel):
     )
 
 
-class FloridaDocketEntry(ACISDocketEntry[FloridaDocument, CaseActor]):
+def entry_type_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> DocketEntryType:
+    """
+    Validates and converts a Florida docket entry type string to a
+    DocketEntryType enum value.
+
+    :param value: The docket entry type string from the API response.
+    :param info: Pydantic validation info.
+
+    :return: The corresponding DocketEntryType enum value.
+    """
+    if isinstance(info.context, DeserializableContext):
+        return DocketEntryType(value)
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    s = value.lower()
+    if s not in FLORIDA_DOCKET_ENTRY_TYPE_MAP:
+        logger.error("Unrecognized Florida docket entry type: %s", s)
+        return DocketEntryType.UNASSIGNED
+    return FLORIDA_DOCKET_ENTRY_TYPE_MAP[s]
+
+
+ValidatedFloridaDocketEntryType = Annotated[
+    DocketEntryType,
+    BeforeValidator(entry_type_validator, json_schema_input_type=str),
+]
+
+
+class FloridaDocketEntry(
+    ACISDocketEntry[
+        FloridaDocument, CaseActor, ValidatedFloridaDocketEntryType
+    ]
+):
     """Extension of the DocketEntry data structure with Florida-specific fields."""
-
-    @override
-    @classmethod
-    def entry_type_validator(
-        cls, value: object, info: ValidationInfo[object | None]
-    ) -> DocketEntryType:
-        """
-        Validates and converts a Florida docket entry type string to a
-        DocketEntryType enum value.
-
-        :param value: The docket entry type string from the API response.
-        :param info: Pydantic validation info.
-
-        :return: The corresponding DocketEntryType enum value.
-        """
-        if isinstance(info.context, DeserializableContext):
-            return DocketEntryType(value)
-
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        s = value.lower()
-        if s not in FLORIDA_DOCKET_ENTRY_TYPE_MAP:
-            logger.error("Unrecognized Florida docket entry type: %s", s)
-            return DocketEntryType.UNASSIGNED
-        return FLORIDA_DOCKET_ENTRY_TYPE_MAP[s]
 
 
 class FloridaDocketEntryListParser(
