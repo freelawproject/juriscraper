@@ -2,7 +2,7 @@ import re
 
 from pydantic_core import PydanticCustomError
 
-NEVADA_DN_RE = re.compile(r"")
+NEVADA_DN_RE = re.compile(r"\d{1,5}(?:-COA)?")
 
 
 def nevada_docket_number_validator(dn: str) -> str:

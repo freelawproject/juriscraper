@@ -13,6 +13,7 @@ from typing_extensions import override
 
 from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.lib.string_utils import ordinal_to_int
 from juriscraper.state.common.acis import ACISCase, CaseListParser
 from juriscraper.state.common.acis.cases import OriginatingCase
 from juriscraper.state.common.acis.common import (
@@ -137,8 +138,45 @@ def nevada_originating_court_id_validator(
     if not isinstance(value, str):
         raise ValueError(f"expected str, but got {type(value).__name__}.")
     court_name = value.lower().strip()
-    
-    raise NotImplementedError
+
+    if "judicial district court" in court_name:
+        ordinal = ordinal_to_int(court_name.split()[0])
+
+        match ordinal:
+            case 1:
+                return NevadaCourtID.DISTRICT_1
+            case 2:
+                return NevadaCourtID.DISTRICT_2
+            case 3:
+                return NevadaCourtID.DISTRICT_3
+            case 4:
+                return NevadaCourtID.DISTRICT_4
+            case 5:
+                return NevadaCourtID.DISTRICT_5
+            case 6:
+                return NevadaCourtID.DISTRICT_6
+            case 7:
+                return NevadaCourtID.DISTRICT_7
+            case 8:
+                return NevadaCourtID.DISTRICT_8
+            case 9:
+                return NevadaCourtID.DISTRICT_9
+            case 10:
+                return NevadaCourtID.DISTRICT_10
+            case 11:
+                return NevadaCourtID.DISTRICT_11
+            case _:
+                raise ValueError(
+                    f"Unrecognized Nevada district court (district {ordinal}"
+                )
+
+    if "municipal" in court_name or "justice" in court_name:
+        return NevadaCourtID.JUSTICE_COURT
+
+    if "supreme" in court_name:
+        return NevadaCourtID.SUPREME_COURT
+
+    raise ValueError(f"Unrecognized Nevada originating court: {court_name!r}")
 
 
 class NevadaOriginatingCase(OriginatingCase):
@@ -161,7 +199,7 @@ class NevadaOriginatingCase(OriginatingCase):
 
 def nevada_external_id_to_js_id_validator(
     value: object, info: ValidationInfo[object | None]
-) -> str:
+) -> NevadaCourtID:
     """
     Maps Nevada's external court ID to a value on the NevadaCourtID enum.
 
@@ -173,7 +211,7 @@ def nevada_external_id_to_js_id_validator(
     if isinstance(info.context, DeserializableContext):
         if not isinstance(value, str):
             raise ValueError(f"expected str, but got {type(value).__name__}.")
-        return value
+        return NevadaCourtID(value)
 
     if not isinstance(value, str):
         raise ValueError(f"expected str, but got {type(value).__name__}.")
@@ -184,7 +222,7 @@ def nevada_external_id_to_js_id_validator(
             "Unrecognized Nevada court ID: {id}",
             {"id": i},
         )
-    return NEVADA_COURT_EXTERNAL_ID_MAP[i].value
+    return NEVADA_COURT_EXTERNAL_ID_MAP[i]
 
 
 class NevadaCase(
