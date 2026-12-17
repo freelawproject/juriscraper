@@ -26,6 +26,7 @@ class NevadaScraper(ACISScraper[NevadaCourtID, NevadaCase]):
     """Async scraper for the Nevada court API."""
 
     API_BASE: ClassVar[str] = "https://acis-api.nvcourts.gov"
+    STATE: ClassVar[str] = "Nevada"
     CourtID: ClassVar[type[NevadaCourtID]] = NevadaCourtID
     CaseModel: ClassVar[type[NevadaCase]] = NevadaCase
     CaseListParser: ClassVar[type[NevadaCaseListParser]] = NevadaCaseListParser

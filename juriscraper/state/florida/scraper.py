@@ -23,6 +23,7 @@ class FloridaScraper(ACISScraper[FloridaCourtID, FloridaCase]):
     """Async scraper for the Florida court API."""
 
     API_BASE: ClassVar[str] = "https://acis-api.flcourts.gov"
+    STATE: ClassVar[str] = "Florida"
     CourtID: ClassVar[type[FloridaCourtID]] = FloridaCourtID
     CaseModel: ClassVar[type[FloridaCase]] = FloridaCase
     CaseListParser: ClassVar[type[FloridaCaseListParser]] = (
