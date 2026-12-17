@@ -1,5 +1,7 @@
-from abc import ABC
+import itertools
+from abc import ABC, abstractmethod
 from datetime import date, datetime
+from enum import StrEnum
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 from pydantic import (
@@ -9,7 +11,9 @@ from pydantic import (
     BaseModel,
     BeforeValidator,
     Field,
+    field_validator,
 )
+from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import CaseNameTweaker, harmonize
@@ -17,14 +21,22 @@ from juriscraper.state.common.acis.common import (
     PaginatedResultsParser,
     datetime_str_to_date_validator,
 )
-from juriscraper.state.docket import Docket, DocketEntry, DocketTransfer, Party
+from juriscraper.state.docket import (
+    DeserializableContext,
+    Docket,
+    DocketEntry,
+    DocketTransfer,
+    Party,
+)
 
 logger = make_default_logger()
 
 cnt = CaseNameTweaker()
 
+_CourtID = TypeVar("_CourtID", bound=StrEnum)
 
-class OriginatingCase(BaseModel):
+
+class OriginatingCase(BaseModel, ABC, Generic[_CourtID]):
     """
     A lower court case from which an appellate case originated.
 
@@ -36,6 +48,59 @@ class OriginatingCase(BaseModel):
     case_number: str = Field(
         validation_alias="originatingCaseNumber", default=""
     )
+    court_id: _CourtID = Field(validation_alias="originatingCourtName")
+
+    @classmethod
+    @abstractmethod
+    def court_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> _CourtID: ...
+
+    @field_validator("court_id", mode="before", json_schema_input_type=str)
+    @classmethod
+    def _court_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> _CourtID:
+        return cls.court_id_validator(value, info)
+
+
+def docket_type_raw_validator(
+    value: object, info: ValidationInfo[object | None]
+) -> tuple[str, str, str]:
+    """
+    Splits a Nevada "caseClassification" string into a category, type, sub type
+    tuple. Missing components will be filled with empty strings.
+
+    :param value: Nevada "caseClassification" string.
+    :param info: Pydantic validation info.
+
+    :return: The split tuple.
+    """
+    if isinstance(info.context, DeserializableContext):
+        if not isinstance(value, list):
+            raise ValueError(f"expected list, but got {type(value).__name__}.")
+        entries: list[object] = [*value]
+        if not all(isinstance(e, str) for e in entries):
+            types = {type(e).__name__ for e in entries}
+            raise ValueError(
+                f"expected list[str], but got list[{' | '.join(types)}]."
+            )
+        if len(value) < 3:
+            logger.error("Invalid Nevada docket type format: %s", value)
+
+        parts = list(
+            itertools.islice(itertools.chain(value, itertools.repeat("")), 3)
+        )
+        return parts[0], parts[1], parts[2]
+
+    if not isinstance(value, str):
+        raise ValueError(f"expected str, but got {type(value).__name__}.")
+    parts = value.split(" - ", maxsplit=2)
+    # No need to log error here because `nevada_docket_type_validator` already
+    # does.
+    while len(parts) < 3:
+        parts.append("")
+    return parts[0], parts[1], parts[2]
 
 
 _ACISOriginatingCase = TypeVar("_ACISOriginatingCase", bound=OriginatingCase)
@@ -116,6 +181,13 @@ class ACISCase(
     originating_cases: list[_ACISOriginatingCase] = Field(
         validation_alias=AliasPath("caseHeader", "originatingCourtCases"),
         default_factory=list,
+    )
+    docket_type_raw: Annotated[
+        tuple[str, str, str],
+        BeforeValidator(docket_type_raw_validator, json_schema_input_type=str),
+    ] = Field(
+        validation_alias=AliasPath("caseHeader", "caseClassification"),
+        default=("", "", ""),
     )
     transfers: list[_ACISTransfer] = []
     entries: list[_ACISEntry] = []
