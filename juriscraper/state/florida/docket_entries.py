@@ -38,7 +38,7 @@ class CaseActor(BaseModel):
 
 
 class FloridaDocketEntry(ACISDocketEntry[FloridaDocument, CaseActor]):
-    """Extension of the DocketEntry data structure with Florida-specific fields."""
+    """Extension of the DocketEntry data structure with Florida-specific fields and validation."""
 
     # Retrieved 2026-03-06
     DOCKET_ENTRY_TYPE_MAP: ClassVar[Mapping[str, DocketEntryType]] = {

@@ -17,6 +17,7 @@ from pydantic import (
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 
+from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import CaseNameTweaker, harmonize
 from juriscraper.state.common.acis.common import (
@@ -30,6 +31,8 @@ from juriscraper.state.docket import (
     DocketTransfer,
     DocketType,
     Party,
+    TransferDirection,
+    TransferReason,
 )
 
 logger = make_default_logger()
@@ -45,6 +48,7 @@ class OriginatingCase(BaseModel, Generic[_CourtID]):
 
     :ivar court_name: The name of the originating court.
     :ivar case_number: The case number in the originating court.
+    :ivar court_id: Validated member of a CourtID StrEnum. Validation defined by subclasses.
     """
 
     court_name: str = Field(validation_alias="originatingCourtName")
@@ -58,7 +62,7 @@ def docket_type_raw_validator(
     value: object, info: ValidationInfo[object | None]
 ) -> tuple[str, str, str]:
     """
-    Splits a Nevada "caseClassification" string into a category, type, sub type
+    Splits a ACIS "caseClassification" string into a category, type, sub type
     tuple. Missing components will be filled with empty strings.
 
     :param value: Nevada "caseClassification" string.
@@ -117,6 +121,38 @@ class ACISCase(
         _ACISDocketType,
     ],
 ):
+    """
+    Extension of the Docket data structure with ACIS-specific fields.
+
+    :ivar case_uuid: The UUID of this case for use in API requests.
+    :ivar docket_number: The case number assigned by the court.
+    :ivar case_name: The case title, cleaned and harmonized.
+    :ivar case_name_full: The case title derived from "caseCaption".
+    :ivar case_name_short: The shortened case name derived from ``case_name_full``.
+    :ivar closed_flag: Whether this case is closed.
+    :ivar class_group_type: The case class group type name.
+    :ivar class_group_type_id: ACIS internal integer ID of the case class
+        group type.
+    :ivar docket_type: The DocketType derived from the case classification.
+    :ivar docket_type_raw: The docket type string as it appears in the
+        "caseHeader.caseClassification" field, split into three parts (category,
+        type, subtype) on the first two occurrences of " - ".
+    :ivar classification_id: ACIS internal integer ID of the case classification.
+    :ivar court_id: Juriscraper court ID.
+    :ivar court_abbreviation: The ACIS abbreviation for the court (e.g. "1DCA").
+    :ivar location: The location name within the court.
+    :ivar location_id: ACIS internal integer ID of the location.
+    :ivar date_filed: The date this case was filed.
+    :ivar datetime_filed: The date and time this case was filed according to the API.
+    :ivar case_group_flag: Whether this case is part of a case group. ``None`` if the API did not return a value.
+    :ivar panel_flag: Whether a panel has been assigned to this case. ``None`` if the API did not return a value.
+    :ivar originating_cases: Lower court cases from which this case originated.
+    :ivar transfers: Transfers of this case between courts.
+    :ivar entries: Docket entries filed in this case.
+    :ivar parties: Parties in this case.
+    :ivar arguments: Oral arguments associated with this case.
+    """
+
     CourtID: ClassVar[type[StrEnum]]
     EXTERNAL_ID_MAP: ClassVar[Mapping[str, StrEnum]]
 
@@ -209,7 +245,7 @@ class ACISCase(
         cls, value: object, info: ValidationInfo[object | None]
     ) -> StrEnum:
         """
-        Maps a states external court ID to a value on the CourtID enum.
+        Maps a state's external court ID to a value on the CourtID enum.
 
         :param value: External court ID as a string.
         :param info: Pydantic validation info.
@@ -246,3 +282,26 @@ class CaseListParser(
     """Parser for ACIS case list API results."""
 
     endpoint: ClassVar[str] = "/courts/cms/cases/"
+
+
+class CaseInfoParser(LegacyParser[_ACISCase], ABC, Generic[_ACISCase]):
+    """
+    Parser for ACIS case info API results.
+
+    :cvar endpoint: The API endpoint for fetching info about a specific case.
+    """
+
+    endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}"
+
+    @staticmethod
+    def populate_transfers(case: _ACISCase) -> None:
+        """Populates the ``transfers`` field of a case inplace."""
+        case.transfers = [
+            DocketTransfer(
+                direction=TransferDirection.INBOUND,
+                reason=TransferReason.APPEAL,
+                court_id=oc.court_id.value,
+                docket_number=oc.case_number,
+            )
+            for oc in case.originating_cases
+        ]

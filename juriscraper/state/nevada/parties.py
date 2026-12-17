@@ -15,12 +15,11 @@ from juriscraper.state.docket import PartyType
 
 
 class NevadaPartyRepresentative(ACISPartyRepresentative):
-    """Extension of the Representative data structure with Nevada-specific
-    fields."""
+    """Extension of the Representative data structure with Nevada-specific fields and validation."""
 
 
 class NevadaParty(ACISParty[NevadaPartyRepresentative]):
-    """Extension of the Party data structure with Nevada-specific fields."""
+    """Extension of the Party data structure with Nevada-specific fields and validation."""
 
     # Retrieved 2026-12-17
     PARTY_TYPE_MAP: ClassVar[Mapping[str, PartyType]] = {

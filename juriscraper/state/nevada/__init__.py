@@ -1,6 +1,4 @@
-"""
-Nevada parsers, scrapers, and data structures.
-"""
+"""Nevada parsers, scrapers, and data structures."""
 
 from .cases import (
     NevadaCase,

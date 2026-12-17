@@ -35,7 +35,7 @@ class CaseActor(BaseModel):
 
 
 class NevadaDocketEntry(ACISDocketEntry[NevadaDocument, CaseActor]):
-    """Extension of the DocketEntry data structure with Nevada-specific fields."""
+    """Extension of the DocketEntry data structure with Nevada-specific fields and validation."""
 
     # Retrieved 2026-12-17
     DOCKET_ENTRY_TYPE_MAP: ClassVar[Mapping[str, DocketEntryType]] = {
