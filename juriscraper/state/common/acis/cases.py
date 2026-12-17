@@ -82,8 +82,10 @@ class ACISCase(
         validation_alias=AliasPath("caseHeader", "caseClassGroupTypeID"),
         default=0,
     )
-    classification_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassificationID")
+    classification_id: int | None = Field(
+        validation_alias=AliasPath("caseHeader", "caseClassificationID"),
+        default=None,
+        frozen=True,
     )
     court_abbreviation: str = Field(
         validation_alias=AliasPath("caseHeader", "courtAbbreviation"),

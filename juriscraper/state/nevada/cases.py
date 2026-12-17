@@ -40,8 +40,28 @@ from juriscraper.state.nevada.parties import NevadaParty
 logger = make_default_logger()
 
 
-# Values retrieved 2026-03-05
-NEVADA_DOCKET_TYPE_MAP: dict[str, DocketType] = {}
+# Values retrieved 2026-12-17
+NEVADA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
+    "administrative agency": DocketType.ADMINISTRATIVE,
+    "family law": DocketType.FAMILY,
+    "general": DocketType.CIVIL,
+    "judicial discipline": DocketType.CIVIL,
+    "death penalty": DocketType.DEATH_APPEAL,
+    "fast track": DocketType.CRIMINAL,
+    "life": DocketType.CRIMINAL,
+    "other": DocketType.UNASSIGNED,
+    "civil": DocketType.CIVIL,
+    "criminal": DocketType.CRIMINAL,
+    "nrap 5": DocketType.CERTIFIED_QUESTION,
+    "adkt": DocketType.ADMINISTRATIVE,
+    "administrative other": DocketType.ADMINISTRATIVE,
+    "bar admission": DocketType.BAR,
+    "disability": DocketType.BAR,
+    "discipline": DocketType.BAR,
+    "reinstatement": DocketType.BAR,
+    "scr 111": DocketType.BAR,
+    "waive rule": DocketType.BAR,
+}
 
 
 def nevada_docket_type_validator(
@@ -53,7 +73,8 @@ def nevada_docket_type_validator(
 
     The classification string is expected in the format
     "Category - Type - SubType", where the type component is looked up in
-    NEVADA_DOCKET_TYPE_MAP.
+    NEVADA_DOCKET_TYPE_MAP. If the type component is "other"
+    the docket type will be decided based on the category string.
 
     :param value: Nevada case classification string.
     :param info: Pydantic validation info.
@@ -72,7 +93,15 @@ def nevada_docket_type_validator(
         logger.error("Invalid Nevada docket type format: %s", value)
         return DocketType.UNASSIGNED
 
-    _case_category, case_type, _case_sub_type = parts[:3]
+    case_category, case_type, _case_sub_type = parts[:3]
+
+    if case_type == "other":
+        if case_category == "criminal appeal":
+            return DocketType.CRIMINAL
+        if case_category == "administrative":
+            return DocketType.ADMINISTRATIVE
+        if case_category == "bar matter":
+            return DocketType.BAR
 
     if case_type not in NEVADA_DOCKET_TYPE_MAP:
         logger.error("Unrecognized Nevada docket type: %s", case_type)
