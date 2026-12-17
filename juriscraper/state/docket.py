@@ -166,8 +166,16 @@ class PartyType(StrEnum):
     """Appellee party type"""
     RESPONDENT = "respondent"
     """Respondent party type"""
+    COURT = "court"
+    "Party type for court staff"
+    RPI = "rpi"
+    """Real party in interest"""
+    BAR = "bar"
+    """The bar"""
+    AMICUS = "amicus"
+    """Party filing an amicus brief"""
     UNASSIGNED = "unassigned"
-    """Unassigned entry type. Indicates parser needs to be updated."""
+    """Unassigned party type. Indicates parser needs to be updated."""
 
 
 _PartyRepresentative = TypeVar("_PartyRepresentative", bound=Representative)

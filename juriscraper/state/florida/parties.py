@@ -1,7 +1,7 @@
-from typing import Annotated, ClassVar
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import UUID4, AfterValidator, AliasPath, BeforeValidator, Field
+from pydantic import UUID4, AliasPath, BeforeValidator, Field
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
@@ -85,17 +85,44 @@ def florida_party_type_validator(
 
 class FloridaPartyRepresentative(ACISPartyRepresentative):
     """Extension of the Representative data structure with Florida-specific
-    fields."""
+    fields.
+
+    :ivar party_uuid: The UUID of the represented party for use in API
+        requests.
+    """
+
+    party_uuid: UUID4 = Field(
+        validation_alias=AliasPath("attorneyPartyHeader", "casePartyUUID"),
+        default=UUID(int=0),
+    )
 
 
 class FloridaParty(ACISParty[FloridaPartyRepresentative]):
-    """
-    Extension of the Party data structure with Florida-specific fields.
+    """Extension of the Party data structure with Florida-specific fields.
 
+    :ivar party_uuid: The UUID of this party for use in API requests.
     :ivar party_type: Conversion of the party subtype field to the PartyType
         enum.
+    :ivar party_type_id: Florida internal integer ID of the party type.
+    :ivar party_subtype_id: Florida internal integer ID of the party subtype.
+    :ivar status_id: Florida internal integer ID of the party status.
+    :ivar non_public_flag: Unclear what this field represents. Should always be
+        false.
     """
 
+    party_uuid: UUID4 = Field(
+        validation_alias=AliasPath("partyHeader", "casePartyUUID")
+    )
+    party_type_id: int = Field(
+        validation_alias=AliasPath("partyHeader", "partyTypeID")
+    )
+    party_subtype_id: int = Field(
+        validation_alias=AliasPath("partyHeader", "partySubTypeID")
+    )
+    status_id: int = Field(
+        validation_alias=AliasPath("partyHeader", "partyStatusID")
+    )
+    non_public_flag: bool = Field(validation_alias="nonPublicFlag")
     party_type: Annotated[
         PartyType,
         BeforeValidator(
