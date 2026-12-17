@@ -14,7 +14,7 @@ from typing_extensions import override
 from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import ordinal_to_int
-from juriscraper.state.common.acis import ACISCase, CaseListParser
+from juriscraper.state.common.acis import ACISCase, ACISHearing, CaseListParser
 from juriscraper.state.common.acis.cases import OriginatingCase
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
@@ -26,7 +26,6 @@ from juriscraper.state.docket import (
     TransferDirection,
     TransferReason,
 )
-from juriscraper.state.nevada.arguments import NevadaArgument
 from juriscraper.state.nevada.common import (
     nevada_docket_number_validator,
 )
@@ -260,7 +259,8 @@ class NevadaCase(
         DocketTransfer,
         NevadaDocketEntry,
         NevadaParty,
-        NevadaArgument,
+        # Nevada does not appear to use the hearings endpoint
+        ACISHearing,
     ]
 ):
     """
