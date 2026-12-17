@@ -292,7 +292,7 @@ class ACISCaseListParser(
 ):
     """Parser for ACIS case list API results."""
 
-    endpoint: ClassVar[str] = "/courts/cms/cases/"
+    endpoint: ClassVar[str] = "/courts/cms/cases"
 
 
 class ACISCaseInfoParser(LegacyParser[_ACISCase], ABC, Generic[_ACISCase]):
