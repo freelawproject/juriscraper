@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import (
     AliasPath,
     BeforeValidator,
-    Field,
+    Field, BaseModel,
 )
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
@@ -15,7 +15,6 @@ from juriscraper.state.common.acis.common import (
 from juriscraper.state.common.acis.docket_entries import (
     ACISDocketEntry,
     ACISDocketEntryListParser,
-    CaseActor,
 )
 from juriscraper.state.docket import (
     DeserializableContext,
@@ -88,6 +87,20 @@ def florida_entry_type_validator(
         return DocketEntryType.UNASSIGNED
     return FLORIDA_DOCKET_ENTRY_TYPE_MAP[s]
 
+class CaseActor(BaseModel):
+    """
+    A party or actor associated with a docket entry submission.
+
+    :ivar display_name: The display name of the actor.
+    :ivar sort_name: The name used to sort this actor in lists.
+    """
+
+    display_name: str = Field(
+        validation_alias=AliasPath("partyActorInstance", "displayName")
+    )
+    sort_name: str = Field(
+        validation_alias=AliasPath("partyActorInstance", "sortName")
+    )
 
 class FloridaDocketEntry(ACISDocketEntry[FloridaDocument, CaseActor]):
     """
