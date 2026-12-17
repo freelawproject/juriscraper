@@ -77,20 +77,14 @@ class NevadaPartyRepresentative(ACISPartyRepresentative):
     fields."""
 
 
-class NevadaParty(ACISParty[NevadaPartyRepresentative]):
-    """
-    Extension of the Party data structure with Nevada-specific fields.
+NevadaPartyType = Annotated[
+    PartyType,
+    BeforeValidator(nevada_party_type_validator, json_schema_input_type=str),
+]
 
-    :ivar party_type: Conversion of the party subtype field to the PartyType
-        enum.
-    """
 
-    party_type: Annotated[
-        PartyType,
-        BeforeValidator(
-            nevada_party_type_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("partyHeader", "partySubType"))
+class NevadaParty(ACISParty[NevadaPartyRepresentative, NevadaPartyType]):
+    """Extension of the Party data structure with Nevada-specific fields."""
 
 
 class NevadaPartyListParser(ACISPartyListParser[NevadaParty]):

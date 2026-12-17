@@ -191,7 +191,7 @@ class Party(Deserializable, Generic[_PartyRepresentative]):
     """
 
     name: str
-    party_type: PartyType
+    party_type: PartyType = Field(frozen=True)
     representatives: list[_PartyRepresentative]
 
 
