@@ -1,9 +1,7 @@
-from typing import Annotated
-
 from pydantic import (
     AliasPath,
-    BeforeValidator,
-    Field, BaseModel,
+    BaseModel,
+    Field,
 )
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
@@ -64,29 +62,6 @@ FLORIDA_DOCKET_ENTRY_TYPE_MAP: dict[str, DocketEntryType] = {
 }
 
 
-def florida_entry_type_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> DocketEntryType:
-    """
-    Validates and converts a Florida docket entry type string to a
-    DocketEntryType enum value.
-
-    :param value: The docket entry type string from the API response.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding DocketEntryType enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return DocketEntryType(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    s = value.lower()
-    if s not in FLORIDA_DOCKET_ENTRY_TYPE_MAP:
-        logger.error("Unrecognized Florida docket entry type: %s", s)
-        return DocketEntryType.UNASSIGNED
-    return FLORIDA_DOCKET_ENTRY_TYPE_MAP[s]
-
 class CaseActor(BaseModel):
     """
     A party or actor associated with a docket entry submission.
@@ -102,21 +77,34 @@ class CaseActor(BaseModel):
         validation_alias=AliasPath("partyActorInstance", "sortName")
     )
 
+
 class FloridaDocketEntry(ACISDocketEntry[FloridaDocument, CaseActor]):
-    """
-    Extension of the DocketEntry data structure with Florida-specific fields.
+    """Extension of the DocketEntry data structure with Florida-specific fields."""
 
-    :ivar entry_type: The DocketEntryType derived from the entry type string.
-    """
+    @override
+    @classmethod
+    def entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketEntryType:
+        """
+        Validates and converts a Florida docket entry type string to a
+        DocketEntryType enum value.
 
-    entry_type: Annotated[
-        DocketEntryType,
-        BeforeValidator(
-            florida_entry_type_validator, json_schema_input_type=str
-        ),
-    ] = Field(
-        validation_alias=AliasPath("docketEntryHeader", "docketEntryType"),
-    )
+        :param value: The docket entry type string from the API response.
+        :param info: Pydantic validation info.
+
+        :return: The corresponding DocketEntryType enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return DocketEntryType(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        s = value.lower()
+        if s not in FLORIDA_DOCKET_ENTRY_TYPE_MAP:
+            logger.error("Unrecognized Florida docket entry type: %s", s)
+            return DocketEntryType.UNASSIGNED
+        return FLORIDA_DOCKET_ENTRY_TYPE_MAP[s]
 
 
 class FloridaDocketEntryListParser(
