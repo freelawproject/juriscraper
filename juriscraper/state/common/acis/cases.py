@@ -111,6 +111,7 @@ _ACISTransfer = TypeVar("_ACISTransfer", bound=DocketTransfer)
 _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
 _ACISArgument = TypeVar("_ACISArgument")
+_ACISDocketNumber = TypeVar("_ACISDocketNumber")
 
 
 class ACISCase(
@@ -122,6 +123,7 @@ class ACISCase(
         _ACISEntry,
         _ACISParty,
         _ACISArgument,
+        _ACISDocketNumber,
     ],
 ):
     case_uuid: UUID4 = Field(
@@ -231,21 +233,8 @@ class ACISCase(
     ) -> DocketType:
         return cls.docket_type_validator(value, info)
 
-    @classmethod
-    @abstractmethod
-    def docket_number_validator(
-        cls, value: str
-    ) -> str: ...
 
-    @field_validator("docket_number", mode="after")
-    @classmethod
-    def _docket_number_validator(
-        cls, value: str
-    ) -> str:
-        return cls.docket_number_validator(value)
-
-
-_ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any])
+_ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any])
 
 
 class CaseListParser(

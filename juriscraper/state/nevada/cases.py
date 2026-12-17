@@ -19,9 +19,7 @@ from juriscraper.state.docket import (
     TransferDirection,
     TransferReason,
 )
-from juriscraper.state.nevada.common import (
-    nevada_docket_number_validator,
-)
+from juriscraper.state.nevada.common import NevadaDocketNumber
 from juriscraper.state.nevada.courts import (
     NEVADA_COURT_EXTERNAL_ID_MAP,
     NevadaCourtID,
@@ -130,6 +128,7 @@ class NevadaCase(
         NevadaParty,
         # Nevada does not appear to use the hearings endpoint
         ACISHearing,
+        NevadaDocketNumber,
     ]
 ):
     """Extension of the Docket data structure with Nevada-specific fields."""
@@ -213,11 +212,6 @@ class NevadaCase(
             return DocketType.UNASSIGNED
 
         return NEVADA_DOCKET_TYPE_MAP[case_type]
-
-    @override
-    @classmethod
-    def docket_number_validator(cls, value: str) -> str:
-        return nevada_docket_number_validator(value)
 
 
 class NevadaCaseListParser(CaseListParser[NevadaCase]):

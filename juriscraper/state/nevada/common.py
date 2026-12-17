@@ -1,5 +1,7 @@
 import re
+from typing import Annotated
 
+from pydantic import AfterValidator
 from pydantic_core import PydanticCustomError
 
 NEVADA_DN_RE = re.compile(r"\d{1,5}(?:-COA)?")
@@ -23,3 +25,8 @@ def nevada_docket_number_validator(dn: str) -> str:
         )
 
     return dn
+
+
+NevadaDocketNumber = Annotated[
+    str, AfterValidator(nevada_docket_number_validator)
+]

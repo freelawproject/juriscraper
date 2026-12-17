@@ -1,5 +1,5 @@
 from abc import ABC
-from typing import ClassVar, Generic, TypeVar
+from typing import Any, ClassVar, Generic, TypeVar
 
 from pydantic import UUID4, AliasPath, Field
 
@@ -8,8 +8,10 @@ from juriscraper.state.common.acis.common import (
 )
 from juriscraper.state.docket import Document
 
+_ACISDocketNumber = TypeVar("_ACISDocketNumber")
 
-class ACISDocument(Document):
+
+class ACISDocument(Document, Generic[_ACISDocketNumber]):
     """
     Extension of the Document data structure with ACIS-specific fields.
 
@@ -28,6 +30,7 @@ class ACISDocument(Document):
     :ivar page_count: The number of pages in the document.
     :ivar file_size: The file size in bytes.
     :ivar url: The URL the document can be downloaded from.
+    :ivar case_number: The case number this document belongs to.
     """
 
     docket_entry_uuid: UUID4 = Field(validation_alias="docketEntryUUID")
@@ -65,10 +68,13 @@ class ACISDocument(Document):
         validation_alias=AliasPath("documentInfo", "fileSize"),
         default=None,
     )
+    case_number: _ACISDocketNumber = Field(
+        validation_alias=AliasPath("caseHeader", "caseNumber")
+    )
     url: str = ""
 
 
-_ACISDocument = TypeVar("_ACISDocument", bound=ACISDocument)
+_ACISDocument = TypeVar("_ACISDocument", bound=ACISDocument[Any])
 
 
 class ACISDocumentAccessParser(
