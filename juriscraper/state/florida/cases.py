@@ -16,7 +16,6 @@ from juriscraper.state.common.acis.common import (
 )
 from juriscraper.state.docket import (
     DeserializableContext,
-    DocketTransfer,
     DocketType,
 )
 from juriscraper.state.florida.arguments import FloridaArgument
