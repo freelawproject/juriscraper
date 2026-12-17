@@ -2,7 +2,12 @@ from abc import ABC
 from datetime import date, datetime
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
-from pydantic import UUID4, AliasPath, BaseModel, BeforeValidator, Field
+from pydantic import (
+    UUID4,
+    AliasPath,
+    BeforeValidator,
+    Field,
+)
 
 from juriscraper.state.common.acis.common import (
     PaginatedResultsParser,
@@ -10,24 +15,7 @@ from juriscraper.state.common.acis.common import (
 )
 from juriscraper.state.docket import DocketEntry, Document
 
-
-class CaseActor(BaseModel):
-    """
-    A party or actor associated with a docket entry submission.
-
-    :ivar display_name: The display name of the actor.
-    :ivar sort_name: The name used to sort this actor in lists.
-    """
-
-    display_name: str = Field(
-        validation_alias=AliasPath("partyActorInstance", "displayName")
-    )
-    sort_name: str = Field(
-        validation_alias=AliasPath("partyActorInstance", "sortName")
-    )
-
-
-_CaseActor = TypeVar("_CaseActor", bound=CaseActor)
+_CaseActor = TypeVar("_CaseActor")
 _Document = TypeVar("_Document", bound=Document)
 
 

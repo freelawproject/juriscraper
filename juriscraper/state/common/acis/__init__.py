@@ -4,7 +4,6 @@ from .courts import ACISCourt, ACISCourtLocation, ACISCourtsParser
 from .docket_entries import (
     ACISDocketEntry,
     ACISDocketEntryListParser,
-    CaseActor,
 )
 from .documents import ACISDocument, ACISDocumentAccessParser
 from .hearings import ACISHearing, ACISHearingsParser
@@ -26,7 +25,6 @@ __all__ = [
     "OriginatingCase",
     "ACISDocketEntry",
     "ACISDocketEntryListParser",
-    "CaseActor",
     "ACISDocument",
     "ACISDocumentAccessParser",
     "ACISPartyListParser",
