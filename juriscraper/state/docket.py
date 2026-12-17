@@ -4,6 +4,7 @@ may output additional data, but all should output at least the data defined
 here in this format.
 """
 
+from abc import ABC, abstractmethod
 from datetime import date
 from enum import StrEnum
 from typing import Any, Generic, TypeVar, final
@@ -230,14 +231,14 @@ class DocketType(StrEnum):
     """Unassigned entry type. Indicates parser needs to be updated."""
 
 
-_DocketDocketTransfer = TypeVar("_DocketDocketTransfer", bound=DocketTransfer)
 _DocketDocketEntry = TypeVar("_DocketDocketEntry", bound=DocketEntry[Any])
 _DocketParty = TypeVar("_DocketParty", bound=Party[Any])
 
 
 class Docket(
     Deserializable,
-    Generic[_DocketDocketTransfer, _DocketDocketEntry, _DocketParty],
+    ABC,
+    Generic[_DocketDocketEntry, _DocketParty],
 ):
     """
     Represents one docket in one court.
@@ -260,7 +261,10 @@ class Docket(
     case_name_full: str
     case_name_short: str
     date_filed: date | None = Field(frozen=True)
-    transfers: list[_DocketDocketTransfer]
     entries: list[_DocketDocketEntry]
     parties: list[_DocketParty]
     docket_type: DocketType = Field(frozen=True)
+
+    @property
+    @abstractmethod
+    def transfers(self) -> list[DocketTransfer]: ...

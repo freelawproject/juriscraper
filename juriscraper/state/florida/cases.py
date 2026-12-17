@@ -172,7 +172,6 @@ ValidatedFloridaDocketType = Annotated[
 class FloridaCase(
     ACISCase[
         FloridaOriginatingCase,
-        DocketTransfer,
         FloridaDocketEntry,
         FloridaParty,
         FloridaArgument,
@@ -209,10 +208,4 @@ class FloridaCaseListParser(CaseListParser[FloridaCase]):
 class FloridaCaseInfoParser(CaseInfoParser[FloridaCase]):
     """Parser for Florida case info API results."""
 
-    @override
-    def _parse(self, i: str) -> FloridaCase:
-        flc = FloridaCase.model_validate_json(i)
-        # I would prefer to use Pydantic's computed_field decorator for this,
-        # but type checkers complain if I do so alas.
-        self.populate_transfers(flc)
-        return flc
+    Model: ClassVar[type[FloridaCase]] = FloridaCase

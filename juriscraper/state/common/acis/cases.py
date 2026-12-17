@@ -3,7 +3,7 @@ from abc import ABC
 from collections.abc import Mapping
 from datetime import date, datetime
 from enum import StrEnum
-from typing import Annotated, Any, ClassVar, Generic, TypeVar
+from typing import Annotated, Any, ClassVar, Generic, TypeVar, cast, override
 
 from pydantic import (
     UUID4,
@@ -12,6 +12,8 @@ from pydantic import (
     BaseModel,
     BeforeValidator,
     Field,
+    TypeAdapter,
+    computed_field,
     field_validator,
 )
 from pydantic_core import PydanticCustomError
@@ -100,7 +102,6 @@ def docket_type_raw_validator(
 _ACISOriginatingCase = TypeVar(
     "_ACISOriginatingCase", bound=OriginatingCase[Any]
 )
-_ACISTransfer = TypeVar("_ACISTransfer", bound=DocketTransfer)
 _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
 _ACISArgument = TypeVar("_ACISArgument")
@@ -109,11 +110,10 @@ _ACISDocketType = TypeVar("_ACISDocketType", bound=DocketType)
 
 
 class ACISCase(
-    Docket[_ACISTransfer, _ACISEntry, _ACISParty],
+    Docket[_ACISEntry, _ACISParty],
     ABC,
     Generic[
         _ACISOriginatingCase,
-        _ACISTransfer,
         _ACISEntry,
         _ACISParty,
         _ACISArgument,
@@ -234,10 +234,23 @@ class ACISCase(
     court_id: StrEnum = Field(
         validation_alias=AliasPath("caseHeader", "courtID")
     )
-    transfers: list[_ACISTransfer] = []
     entries: list[_ACISEntry] = []
     parties: list[_ACISParty] = []
     arguments: list[_ACISArgument] = []
+
+    @override
+    @computed_field
+    @property
+    def transfers(self) -> list[DocketTransfer]:
+        return [
+            DocketTransfer(
+                direction=TransferDirection.INBOUND,
+                reason=TransferReason.APPEAL,
+                court_id=oc.court_id.value,
+                docket_number=oc.case_number,
+            )
+            for oc in self.originating_cases
+        ]
 
     @field_validator("court_id", mode="before")
     @classmethod
@@ -271,9 +284,7 @@ class ACISCase(
         return cls.EXTERNAL_ID_MAP[i]
 
 
-_ACISCase = TypeVar(
-    "_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any, Any]
-)
+_ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any])
 
 
 class CaseListParser(
@@ -291,17 +302,10 @@ class CaseInfoParser(LegacyParser[_ACISCase], ABC, Generic[_ACISCase]):
     :cvar endpoint: The API endpoint for fetching info about a specific case.
     """
 
+    Model: ClassVar[type[ACISCase[Any, Any, Any, Any, Any, Any]]]
     endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}"
 
-    @staticmethod
-    def populate_transfers(case: _ACISCase) -> None:
-        """Populates the ``transfers`` field of a case inplace."""
-        case.transfers = [
-            DocketTransfer(
-                direction=TransferDirection.INBOUND,
-                reason=TransferReason.APPEAL,
-                court_id=oc.court_id.value,
-                docket_number=oc.case_number,
-            )
-            for oc in case.originating_cases
-        ]
+    @override
+    def _parse(self, i: str) -> _ACISCase:
+        # Python doesn't want generics in ClassVars so there's no way to type cls.Model correctly
+        return cast(_ACISCase, self.Model.model_validate_json(i))

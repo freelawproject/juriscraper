@@ -177,7 +177,6 @@ ValidatedNevadaDocketType = Annotated[
 class NevadaCase(
     ACISCase[
         NevadaOriginatingCase,
-        DocketTransfer,
         NevadaDocketEntry,
         NevadaParty,
         # Nevada does not appear to use the hearings endpoint
@@ -206,10 +205,4 @@ class NevadaCaseListParser(CaseListParser[NevadaCase]):
 class NevadaCaseInfoParser(CaseInfoParser[NevadaCase]):
     """Parser for Nevada case info API results."""
 
-    @override
-    def _parse(self, i: str) -> NevadaCase:
-        flc = NevadaCase.model_validate_json(i)
-        # I would prefer to use Pydantic's computed_field decorator for this,
-        # but type checkers complain if I do so alas.
-        self.populate_transfers(flc)
-        return flc
+    Model: ClassVar[type[NevadaCase]] = NevadaCase
