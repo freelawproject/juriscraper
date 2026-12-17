@@ -20,7 +20,7 @@ logger = make_default_logger()
 class ACISPartyRepresentative(Representative):
     """
     Extension of the Representative data structure with ACIS-specific
-    fields.
+    fields and validation.
 
     :ivar name: The name of the representative.
     :ivar sort_name: The name used to sort this representative in lists.
@@ -53,7 +53,7 @@ class ACISParty(
     Generic[_ACISPartyRepresentative],
 ):
     """
-    Extension of the Party data structure with ACIS-specific fields.
+    Extension of the Party data structure with ACIS-specific fields and validation.
 
     :ivar party_type_raw: The party type field as it appears in the API
         response.
@@ -65,8 +65,9 @@ class ACISParty(
     :ivar order_by: Unclear what this field represents.
     :ivar representatives: This party's legal representation.
     :ivar party_number: Unclear what this field represents.
-    :ivar involvement_type_id: Florida internal integer ID of this party's type
+    :ivar involvement_type_id: ACIS internal integer ID of this party's type
         of involvement in the case.
+    :ivar party_type: Normalized type of this party.
     """
 
     PARTY_TYPE_MAP: ClassVar[Mapping[str, PartyType]]

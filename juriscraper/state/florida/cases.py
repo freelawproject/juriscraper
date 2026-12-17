@@ -8,10 +8,9 @@ from pydantic import (
 from pydantic.functional_validators import BeforeValidator
 from pydantic_core.core_schema import ValidationInfo
 
-from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis import ACISCase, CaseListParser
-from juriscraper.state.common.acis.cases import OriginatingCase
+from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
 )
@@ -19,8 +18,6 @@ from juriscraper.state.docket import (
     DeserializableContext,
     DocketTransfer,
     DocketType,
-    TransferDirection,
-    TransferReason,
 )
 from juriscraper.state.florida.arguments import FloridaArgument
 from juriscraper.state.florida.common import FloridaDocketNumber
@@ -183,7 +180,7 @@ class FloridaCase(
         ValidatedFloridaDocketType,
     ]
 ):
-    """Extension of the Docket data structure with Florida-specific fields."""
+    """Extension of the Docket data structure with Florida-specific fields and validation."""
 
     CourtID: ClassVar[type[FloridaCourtID]] = FloridaCourtID
     EXTERNAL_ID_MAP: ClassVar[Mapping[str, FloridaCourtID]] = {
@@ -209,27 +206,8 @@ class FloridaCaseListParser(CaseListParser[FloridaCase]):
         return PaginatedResultsPage[FloridaCase].model_validate_json(i)
 
 
-class FloridaCaseInfoParser(LegacyParser[FloridaCase]):
-    """
-    Parser for Florida case info API results.
-
-    :cvar endpoint: The API endpoint for fetching info about a specific case.
-    """
-
-    endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}"
-
-    @staticmethod
-    def populate_transfers(case: FloridaCase) -> None:
-        """Populates the ``transfers`` field of a case inplace."""
-        case.transfers = [
-            DocketTransfer(
-                direction=TransferDirection.INBOUND,
-                reason=TransferReason.APPEAL,
-                court_id=oc.court_id.value,
-                docket_number=oc.case_number,
-            )
-            for oc in case.originating_cases
-        ]
+class FloridaCaseInfoParser(CaseInfoParser[FloridaCase]):
+    """Parser for Florida case info API results."""
 
     @override
     def _parse(self, i: str) -> FloridaCase:

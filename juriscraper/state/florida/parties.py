@@ -17,8 +17,7 @@ from juriscraper.state.docket import PartyType
 
 
 class FloridaPartyRepresentative(ACISPartyRepresentative):
-    """Extension of the Representative data structure with Florida-specific
-    fields.
+    """Extension of the Representative data structure with Florida-specific fields and validation.
 
     :ivar party_uuid: The UUID of the represented party for use in API
         requests.
@@ -31,7 +30,7 @@ class FloridaPartyRepresentative(ACISPartyRepresentative):
 
 
 class FloridaParty(ACISParty[FloridaPartyRepresentative]):
-    """Extension of the Party data structure with Florida-specific fields.
+    """Extension of the Party data structure with Florida-specific fields and validation.
 
     :ivar party_uuid: The UUID of this party for use in API requests.
     :ivar party_type: Conversion of the party subtype field to the PartyType

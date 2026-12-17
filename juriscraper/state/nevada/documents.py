@@ -11,7 +11,7 @@ from juriscraper.state.nevada.common import (
 
 
 class NevadaDocument(ACISDocument[NevadaDocketNumber]):
-    """Extension of the Document data structure with Nevada-specific fields."""
+    """Extension of the Document data structure with Nevada-specific fields and validation."""
 
 
 class NevadaDocumentAccessParser(ACISDocumentAccessParser[NevadaDocument]):

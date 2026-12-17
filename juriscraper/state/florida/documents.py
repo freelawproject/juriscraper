@@ -11,7 +11,7 @@ from juriscraper.state.florida.common import (
 
 
 class FloridaDocument(ACISDocument[FloridaDocketNumber]):
-    """Extension of the Document data structure with Florida-specific fields."""
+    """Extension of the Document data structure with Florida-specific fields and validation."""
 
 
 class FloridaDocumentAccessParser(ACISDocumentAccessParser[FloridaDocument]):

@@ -2,9 +2,7 @@ from enum import StrEnum
 
 
 class FloridaCourtID(StrEnum):
-    """
-    Standardized IDs for Florida courts.
-    """
+    """Standardized IDs for Florida courts."""
 
     SUPREME_COURT = "flsc"
     """Florida Supreme Court"""

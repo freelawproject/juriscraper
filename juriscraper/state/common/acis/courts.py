@@ -16,7 +16,7 @@ class ACISCourtLocation(BaseModel):
         calendar events?
     :ivar case_location_flag: Purpose unclear.
     :ivar location_comment: A comment or note about this location.
-    :ivar location_id: Florida internal integer ID of this location.
+    :ivar location_id: ACIS internal integer ID of this location.
     :ivar location_name: The name of this location.
     """
 
@@ -59,7 +59,7 @@ class ACISCourtsParser(LegacyParser[list[ACISCourt]]):
     Useful for determining if a new court has been added without having to
     check the news.
 
-    :cvar endpoint: The API endpoint for fetching a list of Florida courts.
+    :cvar endpoint: The API endpoint for fetching a list of ACIS courts.
     """
 
     endpoint: ClassVar[str] = "/courts"

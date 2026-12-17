@@ -5,11 +5,10 @@ from pydantic import BeforeValidator
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
-from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import ordinal_to_int
 from juriscraper.state.common.acis import ACISCase, ACISHearing, CaseListParser
-from juriscraper.state.common.acis.cases import OriginatingCase
+from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
 )
@@ -17,8 +16,6 @@ from juriscraper.state.docket import (
     DeserializableContext,
     DocketTransfer,
     DocketType,
-    TransferDirection,
-    TransferReason,
 )
 from juriscraper.state.nevada.common import NevadaDocketNumber
 from juriscraper.state.nevada.courts import (
@@ -189,7 +186,7 @@ class NevadaCase(
         ValidatedNevadaDocketType,
     ]
 ):
-    """Extension of the Docket data structure with Nevada-specific fields."""
+    """Extension of the Docket data structure with Nevada-specific fields and validation."""
 
     CourtID: ClassVar[type[NevadaCourtID]] = NevadaCourtID
     EXTERNAL_ID_MAP: ClassVar[Mapping[str, NevadaCourtID]] = {
@@ -206,27 +203,8 @@ class NevadaCaseListParser(CaseListParser[NevadaCase]):
         return PaginatedResultsPage[NevadaCase].model_validate_json(i)
 
 
-class NevadaCaseInfoParser(LegacyParser[NevadaCase]):
-    """
-    Parser for Nevada case info API results.
-
-    :cvar endpoint: The API endpoint for fetching info about a specific case.
-    """
-
-    endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}"
-
-    @staticmethod
-    def populate_transfers(case: NevadaCase) -> None:
-        """Populates the ``transfers`` field of a case inplace."""
-        case.transfers = [
-            DocketTransfer(
-                direction=TransferDirection.INBOUND,
-                reason=TransferReason.APPEAL,
-                court_id=oc.court_id.value,
-                docket_number=oc.case_number,
-            )
-            for oc in case.originating_cases
-        ]
+class NevadaCaseInfoParser(CaseInfoParser[NevadaCase]):
+    """Parser for Nevada case info API results."""
 
     @override
     def _parse(self, i: str) -> NevadaCase:

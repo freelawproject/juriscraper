@@ -40,10 +40,10 @@ class ACISDocketEntry(
     :ivar docket_entry_uuid: The UUID of this docket entry for use in API requests.
     :ivar date_filed: The date this entry was filed.
     :ivar datetime_filed: The date and time this entry was filed according to
-        the Florida API.
+        the ACIS API.
     :ivar entry_type_raw: The entry type string as it appears in the API
         response.
-    :ivar entry_type_id: Florida internal integer ID of the entry type.
+    :ivar entry_type_id: ACIS internal integer ID of the entry type.
     :ivar entry_subtype: The name of the entry subtype.
     :ivar entry_subtype_id: Florida internal integer ID of the entry subtype.
     :ivar entry_name: The name of the docket entry.
@@ -61,8 +61,7 @@ class ACISDocketEntry(
     :ivar security_5: Security flag 5.
     :ivar outcome_status: The outcome status of this docket entry (e.g.
         "Granted"). Only present for entries involving judicial determinations.
-    :ivar outcome_status_id: Florida internal integer ID of the outcome
-        status.
+    :ivar outcome_status_id: ACIS internal integer ID of the outcome status.
     :ivar composite_security: Unclear. Whether any security flags are active?
     :ivar submitted_by: The actors who submitted this entry.
     :ivar entry_type: The DocketEntryType derived from the entry type string.

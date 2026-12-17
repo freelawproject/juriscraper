@@ -40,11 +40,10 @@ class BasePaginatedResultsPage(BaseModel):
 
 class PaginatedResultsPage(BaseModel, Generic[ResultType]):
     """
-    Helper model for parsing Florida paginated API results.
+    Helper model for parsing ACIS paginated API results.
 
     :ivar results: One page of entries matching the API query.
-    :ivar page: Information about the total number of results and the
-        pagination state.
+    :ivar page: Information about the total number of results and the pagination state.
     """
 
     results: list[ResultType] = Field(
