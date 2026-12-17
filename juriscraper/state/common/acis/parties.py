@@ -1,11 +1,14 @@
 from abc import ABC
+from collections.abc import Mapping
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
-from pydantic import AfterValidator, AliasPath, Field
+from pydantic import AfterValidator, AliasPath, Field, field_validator
+from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis.common import PaginatedResultsParser
 from juriscraper.state.docket import (
+    DeserializableContext,
     Party,
     PartyType,
     Representative,
@@ -43,12 +46,11 @@ class ACISPartyRepresentative(Representative):
 _ACISPartyRepresentative = TypeVar(
     "_ACISPartyRepresentative", bound=ACISPartyRepresentative
 )
-_ACISPartyType = TypeVar("_ACISPartyType", bound=PartyType)
 
 
 class ACISParty(
     Party[_ACISPartyRepresentative],
-    Generic[_ACISPartyRepresentative, _ACISPartyType],
+    Generic[_ACISPartyRepresentative],
 ):
     """
     Extension of the Party data structure with ACIS-specific fields.
@@ -66,6 +68,8 @@ class ACISParty(
     :ivar involvement_type_id: Florida internal integer ID of this party's type
         of involvement in the case.
     """
+
+    PARTY_TYPE_MAP: ClassVar[Mapping[str, PartyType]]
 
     party_type_raw: str = Field(
         validation_alias=AliasPath("partyHeader", "partyType")
@@ -99,12 +103,36 @@ class ACISParty(
     )
     party_number: int = Field(validation_alias="partyNumber", default=0)
     involvement_type_id: int = Field(validation_alias="involvementTypeID")
-    party_type: _ACISPartyType = Field(
+    party_type: PartyType = Field(
         validation_alias=AliasPath("partyHeader", "partySubType")
     )
 
+    @field_validator("party_type", mode="before", json_schema_input_type=str)
+    @classmethod
+    def entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> PartyType:
+        """Validates and converts a ACIS party type string to a PartyType
+        enum value.
 
-_ACISParty = TypeVar("_ACISParty", bound=ACISParty[Any, Any])
+        :param value: The party type string from the API response.
+        :param info: Pydantic validation info.
+
+        :return: The corresponding PartyType enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return PartyType(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        s = value.lower()
+        if s not in cls.PARTY_TYPE_MAP:
+            logger.error("Unrecognized Florida party type: %s", s)
+            return PartyType.UNASSIGNED
+        return cls.PARTY_TYPE_MAP[s]
+
+
+_ACISParty = TypeVar("_ACISParty", bound=ACISParty[Any])
 
 
 class ACISPartyListParser(

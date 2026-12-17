@@ -1,10 +1,8 @@
-from typing import Annotated
+from collections.abc import Mapping
+from typing import ClassVar
 
-from pydantic import AliasPath, BeforeValidator, Field
-from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
-from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis import ACISParty
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
@@ -13,63 +11,7 @@ from juriscraper.state.common.acis.parties import (
     ACISPartyListParser,
     ACISPartyRepresentative,
 )
-from juriscraper.state.docket import (
-    DeserializableContext,
-    PartyType,
-)
-
-logger = make_default_logger()
-
-# Retrieved 2026-12-17
-NEVADA_PARTY_TYPE_MAP: dict[str, PartyType] = {
-    "amicus curiae": PartyType.AMICUS,
-    "appellant": PartyType.APPELLANT,
-    "appellant/cross-respondent": PartyType.APPELLANT,
-    "associated attorney": PartyType.UNKNOWN,
-    "attorney": PartyType.UNKNOWN,
-    "chair": PartyType.COURT,
-    "committee member": PartyType.COURT,
-    "court recorder": PartyType.COURT,
-    "court reporter": PartyType.COURT,
-    "cross-respondent": PartyType.RESPONDENT,
-    "district court clerk": PartyType.COURT,
-    "district judge": PartyType.COURT,
-    "migrated attorney": PartyType.UNKNOWN,
-    "notice only": PartyType.UNKNOWN,
-    "other": PartyType.UNKNOWN,
-    "petitioner": PartyType.PETITIONER,
-    "real party in interest": PartyType.RPI,
-    "reference party": PartyType.UNKNOWN,
-    "respondent": PartyType.RESPONDENT,
-    "respondent/cross-appellant": PartyType.RESPONDENT,
-    "settlement judge": PartyType.COURT,
-    "state bar staff": PartyType.BAR,
-    "transcriber": PartyType.COURT,
-    "united states supreme court": PartyType.UNKNOWN,
-}
-
-
-def nevada_party_type_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> PartyType:
-    """Validates and converts a Nevada party type string to a PartyType
-    enum value.
-
-    :param value: The party type string from the API response.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding PartyType enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return PartyType(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    s = value.lower()
-    if s not in NEVADA_PARTY_TYPE_MAP:
-        logger.error("Unrecognized Nevada party type: %s", s)
-        return PartyType.UNASSIGNED
-    return NEVADA_PARTY_TYPE_MAP[s]
+from juriscraper.state.docket import PartyType
 
 
 class NevadaPartyRepresentative(ACISPartyRepresentative):
@@ -77,14 +19,36 @@ class NevadaPartyRepresentative(ACISPartyRepresentative):
     fields."""
 
 
-NevadaPartyType = Annotated[
-    PartyType,
-    BeforeValidator(nevada_party_type_validator, json_schema_input_type=str),
-]
-
-
-class NevadaParty(ACISParty[NevadaPartyRepresentative, NevadaPartyType]):
+class NevadaParty(ACISParty[NevadaPartyRepresentative]):
     """Extension of the Party data structure with Nevada-specific fields."""
+
+    # Retrieved 2026-12-17
+    PARTY_TYPE_MAP: ClassVar[Mapping[str, PartyType]] = {
+        "amicus curiae": PartyType.AMICUS,
+        "appellant": PartyType.APPELLANT,
+        "appellant/cross-respondent": PartyType.APPELLANT,
+        "associated attorney": PartyType.UNKNOWN,
+        "attorney": PartyType.UNKNOWN,
+        "chair": PartyType.COURT,
+        "committee member": PartyType.COURT,
+        "court recorder": PartyType.COURT,
+        "court reporter": PartyType.COURT,
+        "cross-respondent": PartyType.RESPONDENT,
+        "district court clerk": PartyType.COURT,
+        "district judge": PartyType.COURT,
+        "migrated attorney": PartyType.UNKNOWN,
+        "notice only": PartyType.UNKNOWN,
+        "other": PartyType.UNKNOWN,
+        "petitioner": PartyType.PETITIONER,
+        "real party in interest": PartyType.RPI,
+        "reference party": PartyType.UNKNOWN,
+        "respondent": PartyType.RESPONDENT,
+        "respondent/cross-appellant": PartyType.RESPONDENT,
+        "settlement judge": PartyType.COURT,
+        "state bar staff": PartyType.BAR,
+        "transcriber": PartyType.COURT,
+        "united states supreme court": PartyType.UNKNOWN,
+    }
 
 
 class NevadaPartyListParser(ACISPartyListParser[NevadaParty]):

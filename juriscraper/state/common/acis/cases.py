@@ -1,5 +1,6 @@
 import itertools
 from abc import ABC
+from collections.abc import Mapping
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
@@ -11,7 +12,9 @@ from pydantic import (
     BaseModel,
     BeforeValidator,
     Field,
+    field_validator,
 )
+from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.lib.log_tools import make_default_logger
@@ -98,7 +101,6 @@ _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
 _ACISArgument = TypeVar("_ACISArgument")
 _ACISDocketNumber = TypeVar("_ACISDocketNumber")
-_ACISCourtID = TypeVar("_ACISCourtID", bound=StrEnum)
 _ACISDocketType = TypeVar("_ACISDocketType", bound=DocketType)
 
 
@@ -112,10 +114,12 @@ class ACISCase(
         _ACISParty,
         _ACISArgument,
         _ACISDocketNumber,
-        _ACISCourtID,
         _ACISDocketType,
     ],
 ):
+    CourtID: ClassVar[type[StrEnum]]
+    EXTERNAL_ID_MAP: ClassVar[Mapping[str, StrEnum]]
+
     case_uuid: UUID4 = Field(
         validation_alias=AliasPath("caseHeader", "caseInstanceUUID")
     )
@@ -191,7 +195,7 @@ class ACISCase(
     docket_number: str = Field(
         validation_alias=AliasPath("caseHeader", "caseNumber")
     )
-    court_id: _ACISCourtID = Field(
+    court_id: StrEnum = Field(
         validation_alias=AliasPath("caseHeader", "courtID")
     )
     transfers: list[_ACISTransfer] = []
@@ -199,9 +203,40 @@ class ACISCase(
     parties: list[_ACISParty] = []
     arguments: list[_ACISArgument] = []
 
+    @field_validator("court_id", mode="before")
+    @classmethod
+    def external_id_to_js_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> StrEnum:
+        """
+        Maps a states external court ID to a value on the CourtID enum.
+
+        :param value: External court ID as a string.
+        :param info: Pydantic validation info.
+
+        :return: Value on the CourtID enum.
+        """
+        if isinstance(info.context, DeserializableContext):
+            if not isinstance(value, str):
+                raise ValueError(
+                    f"expected str, but got {type(value).__name__}."
+                )
+            return cls.CourtID(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        i = value
+        if i not in cls.EXTERNAL_ID_MAP:
+            raise PydanticCustomError(
+                "nevada_court_id",
+                "Unrecognized Nevada court ID: {id}",
+                {"id": i},
+            )
+        return cls.EXTERNAL_ID_MAP[i]
+
 
 _ACISCase = TypeVar(
-    "_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any, Any, Any]
+    "_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any, Any]
 )
 
 
