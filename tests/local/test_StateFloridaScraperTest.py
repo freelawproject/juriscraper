@@ -16,14 +16,11 @@ from typing import Any
 import httpx
 
 from juriscraper.lib.exceptions import InsanityException
+from juriscraper.state.common.acis import CourtMetadata
+from juriscraper.state.common.acis.scraper import MAX_RESULTS, PAGE_SIZE
 from juriscraper.state.florida.cases import FloridaCase
 from juriscraper.state.florida.courts import FloridaCourtID
-from juriscraper.state.florida.scraper import (
-    MAX_RESULTS,
-    PAGE_SIZE,
-    CourtMetadata,
-    FloridaScraper,
-)
+from juriscraper.state.florida.scraper import FloridaScraper
 
 # ---------------------------------------------------------------------------
 # Helpers
