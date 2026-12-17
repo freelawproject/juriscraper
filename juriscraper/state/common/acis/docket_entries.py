@@ -1,4 +1,5 @@
 from abc import ABC
+from collections.abc import Mapping
 from datetime import date, datetime
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
@@ -7,22 +8,31 @@ from pydantic import (
     AliasPath,
     BeforeValidator,
     Field,
+    field_validator,
 )
+from pydantic_core.core_schema import ValidationInfo
 
+from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis.common import (
     PaginatedResultsParser,
     datetime_str_to_date_validator,
 )
-from juriscraper.state.docket import DocketEntry, DocketEntryType, Document
+from juriscraper.state.docket import (
+    DeserializableContext,
+    DocketEntry,
+    DocketEntryType,
+    Document,
+)
+
+logger = make_default_logger()
 
 _CaseActor = TypeVar("_CaseActor")
 _Document = TypeVar("_Document", bound=Document)
-_ACISDocketEntryType = TypeVar("_ACISDocketEntryType", bound=DocketEntryType)
 
 
 class ACISDocketEntry(
     DocketEntry[_Document],
-    Generic[_Document, _CaseActor, _ACISDocketEntryType],
+    Generic[_Document, _CaseActor],
 ):
     """
     Extension of the DocketEntry data structure with ACIS-specific fields.
@@ -58,6 +68,8 @@ class ACISDocketEntry(
     :ivar entry_type: The DocketEntryType derived from the entry type string.
     :ivar attachments: Documents attached to this entry.
     """
+
+    DOCKET_ENTRY_TYPE_MAP: ClassVar[Mapping[str, DocketEntryType]]
 
     docket_entry_uuid: UUID4 = Field(
         validation_alias=AliasPath("docketEntryHeader", "docketEntryUUID")
@@ -142,15 +154,38 @@ class ACISDocketEntry(
         validation_alias="submittedBy",
         default_factory=list,
     )
-    entry_type: _ACISDocketEntryType = Field(
+    entry_type: DocketEntryType = Field(
         validation_alias=AliasPath("docketEntryHeader", "docketEntryType"),
     )
     attachments: list[_Document] = []
 
+    @field_validator("entry_type", mode="before", json_schema_input_type=str)
+    @classmethod
+    def entry_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketEntryType:
+        """
+        Validates and converts a ACIS docket entry type string to a
+        DocketEntryType enum value.
 
-_ACISDocketEntry = TypeVar(
-    "_ACISDocketEntry", bound=ACISDocketEntry[Any, Any, Any]
-)
+        :param value: The docket entry type string from the API response.
+        :param info: Pydantic validation info.
+
+        :return: The corresponding DocketEntryType enum value.
+        """
+        if isinstance(info.context, DeserializableContext):
+            return DocketEntryType(value)
+
+        if not isinstance(value, str):
+            raise ValueError(f"expected str, but got {type(value).__name__}.")
+        s = value.lower()
+        if s not in cls.DOCKET_ENTRY_TYPE_MAP:
+            logger.error("Unrecognized ACIS docket entry type: %s", s)
+            return DocketEntryType.UNASSIGNED
+        return cls.DOCKET_ENTRY_TYPE_MAP[s]
+
+
+_ACISDocketEntry = TypeVar("_ACISDocketEntry", bound=ACISDocketEntry[Any, Any])
 
 
 class ACISDocketEntryListParser(

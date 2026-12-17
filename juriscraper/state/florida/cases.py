@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from typing import Annotated, ClassVar, override
 
 from pydantic import (
@@ -5,7 +6,6 @@ from pydantic import (
     Field,
 )
 from pydantic.functional_validators import BeforeValidator
-from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 
 from juriscraper.abstract_parser import LegacyParser
@@ -24,10 +24,7 @@ from juriscraper.state.docket import (
 )
 from juriscraper.state.florida.arguments import FloridaArgument
 from juriscraper.state.florida.common import FloridaDocketNumber
-from juriscraper.state.florida.courts import (
-    FLORIDA_COURT_EXTERNAL_ID_MAP,
-    FloridaCourtID,
-)
+from juriscraper.state.florida.courts import FloridaCourtID
 from juriscraper.state.florida.docket_entries import FloridaDocketEntry
 from juriscraper.state.florida.parties import FloridaParty
 
@@ -132,34 +129,6 @@ class FloridaOriginatingCase(OriginatingCase[OriginatingFloridaCourtID]):
     """A lower court case from which a Florida appellate case originated."""
 
 
-def external_id_to_js_id_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> str:
-    """
-    Maps Florida's external court ID to a value on the FloridaCourtID enum.
-
-    :param value: Florida external court ID as a string.
-    :param info: Pydantic validation info.
-
-    :return: Value on the FloridaCourtID enum.
-    """
-    if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        return value
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    i = value
-    if i not in FLORIDA_COURT_EXTERNAL_ID_MAP:
-        raise PydanticCustomError(
-            "florida_court_id",
-            "Unrecognized Florida court ID: {id}",
-            {"id": i},
-        )
-    return FLORIDA_COURT_EXTERNAL_ID_MAP[i].value
-
-
 def docket_type_validator(
     value: object, info: ValidationInfo[object | None]
 ) -> DocketType:
@@ -197,13 +166,6 @@ def docket_type_validator(
     return FLORIDA_DOCKET_TYPE_MAP[case_type]
 
 
-ValidatedFloridaCourtID = Annotated[
-    FloridaCourtID,
-    BeforeValidator(
-        external_id_to_js_id_validator, json_schema_input_type=str
-    ),
-]
-
 ValidatedFloridaDocketType = Annotated[
     DocketType,
     BeforeValidator(docket_type_validator, json_schema_input_type=str),
@@ -218,11 +180,21 @@ class FloridaCase(
         FloridaParty,
         FloridaArgument,
         FloridaDocketNumber,
-        ValidatedFloridaCourtID,
         ValidatedFloridaDocketType,
     ]
 ):
     """Extension of the Docket data structure with Florida-specific fields."""
+
+    CourtID: ClassVar[type[FloridaCourtID]] = FloridaCourtID
+    EXTERNAL_ID_MAP: ClassVar[Mapping[str, FloridaCourtID]] = {
+        "1": FloridaCourtID.SUPREME_COURT,
+        "2": FloridaCourtID.FIRST_COA,
+        "3": FloridaCourtID.SECOND_COA,
+        "4": FloridaCourtID.THIRD_COA,
+        "5": FloridaCourtID.FOURTH_COA,
+        "6": FloridaCourtID.FIFTH_COA,
+        "7": FloridaCourtID.SIXTH_COA,
+    }
 
     classification_id: int = Field(
         validation_alias=AliasPath("caseHeader", "caseClassificationID"),

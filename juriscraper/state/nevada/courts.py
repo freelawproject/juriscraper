@@ -19,9 +19,3 @@ class NevadaCourtID(StrEnum):
     DISTRICT_11 = "nevdistct11"
     JUSTICE_COURT = "nevjc"
     MUNICIPAL = "nevcityct"
-
-
-NEVADA_COURT_EXTERNAL_ID_MAP: dict[str, NevadaCourtID] = {
-    "1": NevadaCourtID.SUPREME_COURT,
-    "2": NevadaCourtID.COA,
-}

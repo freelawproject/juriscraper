@@ -36,14 +36,3 @@ class FloridaCourtID(StrEnum):
     """Unknown Florida court"""
     UNASSIGNED = "unassigned"
     """Unassigned court. Indicates parser needs to be updated."""
-
-
-FLORIDA_COURT_EXTERNAL_ID_MAP: dict[str, FloridaCourtID] = {
-    "1": FloridaCourtID.SUPREME_COURT,
-    "2": FloridaCourtID.FIRST_COA,
-    "3": FloridaCourtID.SECOND_COA,
-    "4": FloridaCourtID.THIRD_COA,
-    "5": FloridaCourtID.FOURTH_COA,
-    "6": FloridaCourtID.FIFTH_COA,
-    "7": FloridaCourtID.SIXTH_COA,
-}

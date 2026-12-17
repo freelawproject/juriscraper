@@ -1,7 +1,7 @@
+from collections.abc import Mapping
 from typing import Annotated, ClassVar
 
 from pydantic import BeforeValidator
-from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
@@ -22,7 +22,6 @@ from juriscraper.state.docket import (
 )
 from juriscraper.state.nevada.common import NevadaDocketNumber
 from juriscraper.state.nevada.courts import (
-    NEVADA_COURT_EXTERNAL_ID_MAP,
     NevadaCourtID,
 )
 from juriscraper.state.nevada.docket_entries import NevadaDocketEntry
@@ -126,34 +125,6 @@ class NevadaOriginatingCase(OriginatingCase[OriginatingNevadaCourtID]):
     """A lower court case from which a Nevada appellate case originated."""
 
 
-def external_id_to_js_id_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> str:
-    """
-    Maps Nevada's external court ID to a value on the NevadaCourtID enum.
-
-    :param value: Nevada external court ID as a string.
-    :param info: Pydantic validation info.
-
-    :return: Value on the NevadaCourtID enum.
-    """
-    if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        return NevadaCourtID(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    i = value
-    if i not in NEVADA_COURT_EXTERNAL_ID_MAP:
-        raise PydanticCustomError(
-            "nevada_court_id",
-            "Unrecognized Nevada court ID: {id}",
-            {"id": i},
-        )
-    return NEVADA_COURT_EXTERNAL_ID_MAP[i]
-
-
 def docket_type_validator(
     value: object, info: ValidationInfo[object | None]
 ) -> DocketType:
@@ -200,13 +171,6 @@ def docket_type_validator(
     return NEVADA_DOCKET_TYPE_MAP[case_type]
 
 
-ValidatedNevadaCourtID = Annotated[
-    NevadaCourtID,
-    BeforeValidator(
-        external_id_to_js_id_validator, json_schema_input_type=str
-    ),
-]
-
 ValidatedNevadaDocketType = Annotated[
     DocketType,
     BeforeValidator(docket_type_validator, json_schema_input_type=str),
@@ -222,11 +186,16 @@ class NevadaCase(
         # Nevada does not appear to use the hearings endpoint
         ACISHearing,
         NevadaDocketNumber,
-        ValidatedNevadaCourtID,
         ValidatedNevadaDocketType,
     ]
 ):
     """Extension of the Docket data structure with Nevada-specific fields."""
+
+    CourtID: ClassVar[type[NevadaCourtID]] = NevadaCourtID
+    EXTERNAL_ID_MAP: ClassVar[Mapping[str, NevadaCourtID]] = {
+        "1": NevadaCourtID.SUPREME_COURT,
+        "2": NevadaCourtID.COA,
+    }
 
 
 class NevadaCaseListParser(CaseListParser[NevadaCase]):

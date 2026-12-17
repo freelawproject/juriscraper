@@ -96,7 +96,7 @@ class DocketEntry(Deserializable, Generic[_DocketEntryDocument]):
 
     date_filed: date
     attachments: list[_DocketEntryDocument]
-    entry_type: DocketEntryType = Field(frozen=True)
+    entry_type: DocketEntryType
 
 
 class TransferDirection(StrEnum):
@@ -191,7 +191,7 @@ class Party(Deserializable, Generic[_PartyRepresentative]):
     """
 
     name: str
-    party_type: PartyType = Field(frozen=True)
+    party_type: PartyType
     representatives: list[_PartyRepresentative]
 
 

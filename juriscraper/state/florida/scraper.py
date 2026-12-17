@@ -54,10 +54,7 @@ from juriscraper.state.florida.cases import (
     FloridaCase,
     FloridaCaseInfoParser,
 )
-from juriscraper.state.florida.courts import (
-    FLORIDA_COURT_EXTERNAL_ID_MAP,
-    FloridaCourtID,
-)
+from juriscraper.state.florida.courts import FloridaCourtID
 from juriscraper.state.florida.docket_entries import (
     FloridaDocketEntryListParser,
 )
@@ -228,14 +225,14 @@ class FloridaScraper:
 
         for court in court_results:
             e_id = str(court.external_identifier)
-            if e_id not in FLORIDA_COURT_EXTERNAL_ID_MAP:
+            if e_id not in FloridaCase.EXTERNAL_ID_MAP:
                 logger.error(
                     "Found unknown court %r with unknown external id %s",
                     court,
                     e_id,
                 )
                 continue
-            court_id = FLORIDA_COURT_EXTERNAL_ID_MAP[e_id]
+            court_id = FloridaCase.EXTERNAL_ID_MAP[e_id]
             logger.info("Fetching metadata for %s", court_id)
             case_categories = (
                 RootModel[list[CaseCategory]]
