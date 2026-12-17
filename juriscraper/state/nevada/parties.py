@@ -20,6 +20,7 @@ from juriscraper.state.docket import (
 
 logger = make_default_logger()
 
+# Retrieved 2026-12-17
 NEVADA_PARTY_TYPE_MAP: dict[str, PartyType] = {
     "amicus curiae": PartyType.AMICUS,
     "appellant": PartyType.APPELLANT,

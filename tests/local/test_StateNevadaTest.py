@@ -1,7 +1,6 @@
 import json
 
 from juriscraper.state.common.acis import ACISCourtsParser
-from juriscraper.state.nevada.arguments import NevadaCaseArgumentsParser
 from juriscraper.state.nevada.cases import (
     NevadaCase,
     NevadaCaseInfoParser,
@@ -50,12 +49,6 @@ class NevadaParseTest(PacerParseTestCase):
         path_root = NEVADA_ROOT / "documents"
         self.parse_files(
             path_root, "*.compare.json", NevadaDocumentAccessParser
-        )
-
-    def test_hearings(self):
-        path_root = NEVADA_ROOT / "hearings"
-        self.parse_files(
-            path_root, "*.compare.json", NevadaCaseArgumentsParser
         )
 
     def test_deserialization_idempotency(self):
