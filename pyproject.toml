@@ -66,4 +66,4 @@ dev = [
 
 
 [tool.setuptools.packages.find]
-exclude = ["tests*"]
+include = ["juriscraper*"]
