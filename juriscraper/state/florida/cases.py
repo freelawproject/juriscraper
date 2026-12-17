@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Annotated, ClassVar, override
+from typing import Annotated, ClassVar
 
 from pydantic import (
     AliasPath,
@@ -7,6 +7,7 @@ from pydantic import (
 )
 from pydantic.functional_validators import BeforeValidator
 from pydantic_core.core_schema import ValidationInfo
+from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.state.common.acis import ACISCase, CaseListParser
