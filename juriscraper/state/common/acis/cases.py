@@ -26,6 +26,7 @@ from juriscraper.state.docket import (
     Docket,
     DocketEntry,
     DocketTransfer,
+    DocketType,
     Party,
 )
 
@@ -103,7 +104,9 @@ def docket_type_raw_validator(
     return parts[0], parts[1], parts[2]
 
 
-_ACISOriginatingCase = TypeVar("_ACISOriginatingCase", bound=OriginatingCase)
+_ACISOriginatingCase = TypeVar(
+    "_ACISOriginatingCase", bound=OriginatingCase[Any]
+)
 _ACISTransfer = TypeVar("_ACISTransfer", bound=DocketTransfer)
 _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
@@ -112,6 +115,7 @@ _ACISArgument = TypeVar("_ACISArgument")
 
 class ACISCase(
     Docket[_ACISTransfer, _ACISEntry, _ACISParty],
+    ABC,
     Generic[
         _ACISOriginatingCase,
         _ACISTransfer,
@@ -189,10 +193,56 @@ class ACISCase(
         validation_alias=AliasPath("caseHeader", "caseClassification"),
         default=("", "", ""),
     )
+    docket_type: DocketType = Field(
+        validation_alias=AliasPath("caseHeader", "caseClassification")
+    )
+    docket_number: str = Field(
+        validation_alias=AliasPath("caseHeader", "caseNumber")
+    )
+    court_id: str = Field(validation_alias=AliasPath("caseHeader", "courtID"))
     transfers: list[_ACISTransfer] = []
     entries: list[_ACISEntry] = []
     parties: list[_ACISParty] = []
     arguments: list[_ACISArgument] = []
+
+    @classmethod
+    @abstractmethod
+    def external_id_to_js_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> str: ...
+
+    @field_validator("court_id", mode="before", json_schema_input_type=str)
+    @classmethod
+    def _external_id_to_js_id_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> str:
+        return cls.external_id_to_js_id_validator(value, info)
+
+    @classmethod
+    @abstractmethod
+    def docket_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketType: ...
+
+    @field_validator("docket_type", mode="before", json_schema_input_type=str)
+    @classmethod
+    def _docket_type_validator(
+        cls, value: object, info: ValidationInfo[object | None]
+    ) -> DocketType:
+        return cls.docket_type_validator(value, info)
+
+    @classmethod
+    @abstractmethod
+    def docket_number_validator(
+        cls, value: str
+    ) -> str: ...
+
+    @field_validator("docket_number", mode="after")
+    @classmethod
+    def _docket_number_validator(
+        cls, value: str
+    ) -> str:
+        return cls.docket_number_validator(value)
 
 
 _ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any])
