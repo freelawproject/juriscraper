@@ -26,6 +26,8 @@ class Site(OpinionSiteLinear):
 
     @override
     def _process_html(self) -> None:
+        if self.html is None:
+            return
         for row in self.html.xpath(".//a[@class='pdf-link']/ancestor::tr"):
             cells = row.xpath("./td")
             links = row.xpath(".//a[@class='pdf-link']/@href")
