@@ -18,7 +18,9 @@ Features:
 -
 
 Changes:
--
+- Remove the old `contributor_license_agreement.txt` form, which told
+  contributors to sign it and email a PDF. The CLA is signed online through
+  CLA Assistant, as `CONTRIBUTING.md` describes.
 
 Fixes:
 -
