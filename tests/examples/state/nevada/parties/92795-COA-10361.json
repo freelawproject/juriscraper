@@ -1,0 +1,31 @@
+[
+  {
+    "involvement_type_id": 10361,
+    "name": "The State of Nevada",
+    "order_by": 80,
+    "party_number": 1,
+    "party_subtype": "Respondent",
+    "party_type": "respondent",
+    "party_type_raw": "Party",
+    "pro_se_flag": false,
+    "representatives": [
+      {
+        "name": "Karen L. Mishler",
+        "primary_flag": false,
+        "sort_name": "Mishler, Karen L."
+      },
+      {
+        "name": "John T. Afshar",
+        "primary_flag": false,
+        "sort_name": "Afshar, John T."
+      },
+      {
+        "name": "Aaron D. Ford",
+        "primary_flag": true,
+        "sort_name": "Ford, Aaron D."
+      }
+    ],
+    "sort_name": "The State of Nevada",
+    "status": "Active"
+  }
+]

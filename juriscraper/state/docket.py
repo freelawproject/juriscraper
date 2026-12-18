@@ -4,6 +4,7 @@ may output additional data, but all should output at least the data defined
 here in this format.
 """
 
+from abc import ABC, abstractmethod
 from datetime import date
 from enum import StrEnum
 from typing import Any, Generic, TypeVar, final
@@ -70,6 +71,12 @@ class DocketEntryType(StrEnum):
     """Notice entry type"""
     ORDER = "order"
     """Order entry type"""
+    EXHIBIT = "exhibit"
+    """Order entry type"""
+    PROCEDURAL = "procedural"
+    """Procedural entry type"""
+    APPENDIX = "appendix"
+    """Appendix entry type (typically documents supporting another entry)"""
     PETITION = "petition"
     """Petition entry type"""
     UNASSIGNED = "unassigned"
@@ -160,8 +167,16 @@ class PartyType(StrEnum):
     """Appellee party type"""
     RESPONDENT = "respondent"
     """Respondent party type"""
+    COURT = "court"
+    "Party type for court staff"
+    RPI = "rpi"
+    """Real party in interest"""
+    BAR = "bar"
+    """The bar"""
+    AMICUS = "amicus"
+    """Party filing an amicus brief"""
     UNASSIGNED = "unassigned"
-    """Unassigned entry type. Indicates parser needs to be updated."""
+    """Unassigned party type. Indicates parser needs to be updated."""
 
 
 _PartyRepresentative = TypeVar("_PartyRepresentative", bound=Representative)
@@ -210,18 +225,20 @@ class DocketType(StrEnum):
     """Dockets which are petitions to the court"""
     BAR = "bar"
     """Bar proceedings including investigations and discipline"""
+    CERTIFIED_QUESTION = "question"
+    """Certified question of law"""
     UNASSIGNED = "unassigned"
     """Unassigned entry type. Indicates parser needs to be updated."""
 
 
-_DocketDocketTransfer = TypeVar("_DocketDocketTransfer", bound=DocketTransfer)
 _DocketDocketEntry = TypeVar("_DocketDocketEntry", bound=DocketEntry[Any])
 _DocketParty = TypeVar("_DocketParty", bound=Party[Any])
 
 
 class Docket(
     Deserializable,
-    Generic[_DocketDocketTransfer, _DocketDocketEntry, _DocketParty],
+    ABC,
+    Generic[_DocketDocketEntry, _DocketParty],
 ):
     """
     Represents one docket in one court.
@@ -238,13 +255,16 @@ class Docket(
     :ivar docket_type: The type of this case.
     """
 
-    court_id: str
+    court_id: str = Field(frozen=True)
     docket_number: str
     case_name: str
     case_name_full: str
     case_name_short: str
     date_filed: date | None = Field(frozen=True)
-    transfers: list[_DocketDocketTransfer]
     entries: list[_DocketDocketEntry]
     parties: list[_DocketParty]
-    docket_type: DocketType
+    docket_type: DocketType = Field(frozen=True)
+
+    @property
+    @abstractmethod
+    def transfers(self) -> list[DocketTransfer]: ...
