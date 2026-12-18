@@ -25,7 +25,8 @@ Changes:
 - Update the type of the `court` parameter of `BaseStateScraper.backfill()` from `list` to `Sequence`.
 
 Fixes:
--
+- Fix the `superctguam` scraper, which read every row of the Superior Court
+  of Guam's decisions page wrongly since the site's August 2026 redesign (#2509)
 
 ## 4.0.9 - 2026-12-16
 
