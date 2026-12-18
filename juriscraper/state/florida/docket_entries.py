@@ -85,7 +85,9 @@ class FloridaDocketEntryListParser(
 ):
     """Parser for Florida docket entry list API results."""
 
-    SORT: ClassVar[str] = "docketEntryHeader.filedDate,desc,docketEntryHeader.docketEntryUUID,asc"
+    SORT: ClassVar[str] = (
+        "docketEntryHeader.filedDate,desc,docketEntryHeader.docketEntryUUID,asc"
+    )
 
     @override
     def parse_full(self, i: str) -> PaginatedResultsPage[FloridaDocketEntry]:
