@@ -16,7 +16,7 @@ The following changes are not yet released, but are code complete:
 
 Features:
 - Parsers for Nevada state content
--
+- Nevada scraper
 
 Changes:
 -
