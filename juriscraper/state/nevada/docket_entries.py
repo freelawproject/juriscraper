@@ -86,6 +86,8 @@ class NevadaDocketEntryListParser(
 ):
     """Parser for Nevada docket entry list API results."""
 
+    SORT: ClassVar[str] = "docketEntryHeader.filedDate,desc"
+
     @override
     def parse_full(self, i: str) -> PaginatedResultsPage[NevadaDocketEntry]:
         return PaginatedResultsPage[NevadaDocketEntry].model_validate_json(i)
