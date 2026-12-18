@@ -552,9 +552,7 @@ class ACISScraper(Generic[_ACISCourtID, _ACISCase]):
         ) = await self._flatten_enumerate_pages(
             de_parser.endpoint.format(court=court_uuid, case=case_uuid),
             de_parser,
-            params={
-                "sort": "docketEntryHeader.filedDate,desc,docketEntryHeader.docketEntryUUID,asc"
-            },
+            params={"sort": de_parser.SORT},
         )
         (
             output_case.arguments,

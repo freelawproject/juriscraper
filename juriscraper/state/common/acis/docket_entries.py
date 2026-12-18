@@ -197,3 +197,4 @@ class ACISDocketEntryListParser(
     """
 
     endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}/docketentries"
+    SORT: ClassVar[str]
