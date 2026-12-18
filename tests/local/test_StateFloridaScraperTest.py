@@ -478,7 +478,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -548,7 +548,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -583,7 +583,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -742,7 +742,7 @@ class BackfillTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_listing_handler,
         )
 
@@ -785,7 +785,7 @@ class BackfillTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_listing_handler,
         )
         # Loud failures if we hit per-case endpoints.
