@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
@@ -21,7 +22,7 @@ class Site(OpinionSiteLinear):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
         self.url = f"{self.base_url}&year={date.today().year}"
-        self.status = "Published"
+        self.status = "Unpublished"
         self.make_backscrape_iterable(kwargs)
 
     @override
@@ -32,6 +33,11 @@ class Site(OpinionSiteLinear):
             cells = row.xpath("./td")
             links = row.xpath(".//a[@class='pdf-link']/@href")
             if len(cells) < 6 or not links:
+                logger.warning(
+                    "cnmisuperct: skipping row with %d cells and %d pdf links",
+                    len(cells),
+                    len(links),
+                )
                 continue
 
             self.cases.append(
