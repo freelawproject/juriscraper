@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from re import Pattern
 from typing import Annotated, ClassVar
 
-from pydantic import BeforeValidator
+from pydantic import AliasPath, BeforeValidator, Field
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
@@ -30,6 +30,7 @@ from juriscraper.state.nevada.courts import (
     NevadaCourtID,
 )
 from juriscraper.state.nevada.docket_entries import NevadaDocketEntry
+from juriscraper.state.nevada.issues import NevadaCaseIssue
 from juriscraper.state.nevada.parties import NevadaParty
 
 logger = make_default_logger()
@@ -273,6 +274,10 @@ class NevadaCase(
         "1": NevadaCourtID.SUPREME_COURT,
         "2": NevadaCourtID.COA,
     }
+    issues: list[NevadaCaseIssue] = Field(
+        validation_alias=AliasPath("caseHeader", "caseIssues"),
+        default_factory=list,
+    )
 
 
 class NevadaCaseListParser(ACISCaseListParser[NevadaCase]):
