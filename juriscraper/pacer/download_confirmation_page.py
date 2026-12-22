@@ -1,6 +1,6 @@
 import re
 from datetime import datetime
-from typing import TypedDict, Never
+from typing import Never, TypedDict
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import (
