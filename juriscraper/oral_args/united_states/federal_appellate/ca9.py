@@ -220,7 +220,7 @@ class Site(OralArgumentSiteLinear):
         # back to hearing date order. #2111
         self.cases.sort(
             key=lambda case: (
-                case["created_date"],
+                case.get("created_date", ""),
                 case["date"],
                 case["docket"],
             ),

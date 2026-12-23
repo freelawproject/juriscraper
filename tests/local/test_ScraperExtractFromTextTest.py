@@ -2425,6 +2425,60 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.state.fladistctapp_4": [
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nK.H., the Mother,\nAppellant,\n\nv.\n\nDEPARTMENT OF CHILDREN AND FAMILIES and\nGUARDIAN AD LITEM,\nAppellees.\n\nNo. 4D2025-1910\n\n[December 3, 2025]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nD.G., the mother,\nAppellant,\n\nv.\n\nDEPARTMENT OF CHILDREN AND FAMILIES and\nSTATEWIDE GUARDIAN AD LITEM OFFICE o/b/o J.G.,\nAppellees.\n\nNo. 4D2026-2073\n\n[November 18, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nVINCE VANNI, EMERENTIANA CIANA MAGLIO and\nCORAGGIO KENNETH MAGLIO,\nAppellants,\n\nv.\n\nGUARDIANSHIP OF CLAUDETTE C. VANNI,\nan alleged incapacitated person, and\nCLAUDETTE RENEE VANNI BOWMAN,\nAppellees.\n\nCase Nos. 4D2025-1916 and 4D2025-2030\n\n[December 9, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nIN THE INTEREST OF A.B., a child.\n\nNo. 4D2026-0123\n\n[January 10, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+        ],
     }
 
     def test_extract_from_text(self):

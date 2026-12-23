@@ -6,7 +6,9 @@ History:
  - 2017-10-09 - Updated by MLR.
 """
 
-from datetime import datetime
+from datetime import date, datetime
+
+from typing_extensions import override
 
 from juriscraper.OralArgumentSite import OralArgumentSite
 
@@ -20,7 +22,8 @@ class Site(OralArgumentSite):
         )
         self.back_scrape_iterable = list(range(2010, 2015))
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list[str]:
         path = "id('list')//tr//a/text()"
         return list(map(self._return_download_url, self.html.xpath(path)))
 
@@ -29,11 +32,13 @@ class Site(OralArgumentSite):
         file_type = "mp3"  # or 'wma' is also available for any case.
         return f"http://www.supremecourt.gov/media/audio/{file_type}files/{d}.{file_type}"
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list[str]:
         path = "id('list')//tr/td/span/text()"
         return [s.lstrip(". ") for s in self.html.xpath(path)]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list[date | None]:
         path = "id('list')//tr/td[2]//text()"
         return [
             datetime.strptime(s, "%m/%d/%y").date()
@@ -41,7 +46,8 @@ class Site(OralArgumentSite):
             if "Date" not in s
         ]
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list[str] | None:
         path = "id('list')//tr//a/text()"
         return list(self.html.xpath(path))
 

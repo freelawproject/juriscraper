@@ -1,4 +1,5 @@
 import re
+from collections.abc import Sequence
 from datetime import date, datetime
 from enum import StrEnum
 from functools import cached_property
@@ -8,7 +9,7 @@ from urllib.parse import parse_qs, urlparse
 
 from lxml import html
 from lxml.html import HtmlElement
-from typing_extensions import override
+from typing_extensions import ReadOnly, override
 
 from juriscraper.abstract_parser import AbstractParser
 from juriscraper.lib.html_utils import (
@@ -521,8 +522,8 @@ class TexasCommonData(TypedDict):
     case_type: str
     parties: list[TexasCaseParty]
     originating_court: TexasOriginatingCourt
-    case_events: list[TexasCaseEvent]
-    appellate_briefs: list[TexasAppellateBrief]
+    case_events: ReadOnly[Sequence[TexasCaseEvent]]
+    appellate_briefs: ReadOnly[Sequence[TexasAppellateBrief]]
 
 
 # Regex to recognize numbers with (optional) commas every 3 digits.

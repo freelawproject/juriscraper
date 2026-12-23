@@ -5,6 +5,7 @@ import httpx
 from httpx import AsyncClient, Response, TimeoutException
 from lxml import html
 
+from juriscraper.lib.html_utils import clean_html
 from juriscraper.lib.log_tools import make_default_logger
 
 MICROSERVICE_URLS = {
@@ -17,11 +18,11 @@ logger = make_default_logger()
 
 async def test_for_meta_redirections(
     r: Response,
-) -> tuple[bool, str | None]:
+) -> str | None:
     """Test for meta data redirections
 
     :param r: A response object
-    :return:  A boolean and value
+    :return:  The URL if there was a valid redirect or `None` otherwise
     """
     try:
         extension = await get_extension(r.content)
@@ -38,26 +39,28 @@ async def test_for_meta_redirections(
         extension = ""
 
     if extension != ".html":
-        return False, None
+        return None
 
-    html_tree = html.fromstring(r.text)
+    # Clean text so that parsing problems are avoided. #2199
+    response_text = clean_html(r.text)
+    html_tree = html.fromstring(response_text)
 
     path = (
         "//meta[translate(@http-equiv, 'REFSH', 'refsh') = 'refresh']/@content"
     )
     try:
-        attr = html_tree.xpath(path)[0]
+        attr: str = html_tree.xpath(path)[0]
         wait, text = attr.split(";")
         if text.lower().startswith("url="):
             url = text[4:]
             if not url.startswith("http"):
                 # Relative URL, adapt
                 url = urljoin(str(r.url), url)
-            return True, url
+            return url
     except IndexError:
-        return False, None
+        return None
 
-    return False, None
+    return None
 
 
 async def follow_redirections(r: Response, s: AsyncClient) -> Response:
@@ -65,8 +68,8 @@ async def follow_redirections(r: Response, s: AsyncClient) -> Response:
     Parse and recursively follow meta refresh redirections if they exist until
     there are no more.
     """
-    redirected, url = await test_for_meta_redirections(r)
-    if redirected:
+    url = await test_for_meta_redirections(r)
+    if url is not None:
         logger.info("Following a meta redirection to: %s", url.encode())
         r = await follow_redirections(await s.get(url), s)
     return r
