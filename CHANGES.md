@@ -24,7 +24,9 @@ Changes:
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
--
+- Fix `vtsuperct_*` opinions saved with an `Unknown` precedential status; they are `Published` now.
+- Fix `vt`, `vt_criminal` and `vtsuperct_*` reading only the first page (25 rows) of the opinions listing, and backscrapes skipping the last day of each range. Scrapes now read further pages only when the first one is full and ends on a date from yesterday on, and backscrapes read every page of their range.
+- Point `vt`, `vt_criminal` and `vtsuperct_*` to `vtcourts.gov`, the new domain that `vermontjudiciary.org` redirects to.
 
 ## 4.0.9 - 2026-12-16
 
