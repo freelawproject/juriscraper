@@ -350,6 +350,41 @@ class ScraperExtractFromText(unittest.TestCase):
                 {"Docket": {"docket_number": "Index No. E2020010270"}},
             ),
             (
+                # https://www.nycourts.gov/reporter/pdfs/2022/2022_35476.pdf
+                # The "Index #:" county stamp and the NYSCEF stamp are mixed up.
+                # First page, as extracted by CourtListener. See #2273
+                "202204011046   Index #\n   INDEX     : E2019012159\n   NO.   E2019012159\nFILED:     MONROE COUNTY CLERK 04/01/2022 03:26 PM\nNYSCEF DOC. NO. 197   RECEIVED NYSCEF: 04/01/2022\n",
+                {"Docket": {"docket_number": "Index No. E2019012159"}},
+            ),
+            (
+                # Second page of the same PDF
+                "202204011046   IndexNO.\n   INDEX  #: E2019012159\n   E2019012159\nFILED:     MONROE COUNTY CLERK 04/01/2022 03:26 PM\nNYSCEF DOC. NO. 197   RECEIVED NYSCEF: 04/01/2022\n",
+                {"Docket": {"docket_number": "Index No. E2019012159"}},
+            ),
+            (
+                # https://www.nycourts.gov/reporter/pdfs/2023/2023_35538.pdf
+                # Two NYSCEF stamps overlap and are mixed up
+                "FILED: NASSAU COUNTY CLERK 12/22/2023 11:09 AM   INDEX NO.\n   INDEX     605773/2023\n   NO. 605773/2023\nNYSCEF DOC.\n   DOC. NO.\n   NO. 22   RECEIVED NYSCEF:\n   RECEIVED NYSCEF: 12/15/2023\n",
+                {"Docket": {"docket_number": "Index No. 605773/2023"}},
+            ),
+            (
+                # https://www.nycourts.gov/reporter/pdfs/2023/2023_35769.pdf
+                # OCR text, as extracted by CourtListener. See #2273
+                "(FILED: NASSAU COUNTY CLERK 11/21/2023 10:28 AM INDEX NO.\n\nNYSCEF DOC. NO. 82 RECEIVED NYSCEF: 11/21/2023\n\nSUPREME COURT OF THE STATE OF NEW YORK\nCOUNTY OF NASSAU - CIVIL TERM PART 46\n\nPresent! HON. RHONDA E. FISCHER\nActing Justice of the Supreme Court\n\nAMY STRACK,\nPlaintiff, INDEX NO: 605580/2022\n-against-\n",
+                {"Docket": {"docket_number": "Index No. 605580/2022"}},
+            ),
+            (
+                # https://www.nycourts.gov/reporter/pdfs/2018/2018_34617.pdf
+                # OCR text, as extracted by CourtListener
+                "(FILED: SUFFOLK COUNTY CLERK 02/¥472018°03:>20' Pn\n\nNYSCEF DOC.\nSHORT FORM ORDER\n\nNO. 24 RECEIVED NYSCEF: 02/14/2018\nINDEX NO.: 601403/2016\n\nSUPREME COURT - STATE OF NEW YORK\n",
+                {"Docket": {"docket_number": "Index No. 601403/2016"}},
+            ),
+            (
+                # A date right after an "INDEX" is not a docket number
+                "FILED: MONROE COUNTY CLERK   INDEX\n   04/01/2022 03:26 PM\nNYSCEF DOC. NO. 197\n",
+                {},
+            ),
+            (
                 # https://www.nycourts.gov/reporter/current/3dseries/2026/2026_51324.shtml
                 "<!DOCTYPE html><html><body><div>\n<div>\n<h1>MJ v MJ</h1>\n<p>2026 NY Slip Op 51324(U) [89 Misc 3d 1248(A)]</p>\n<p>August 18, 2026</p>\n<p>Supreme Court, Nassau County</p>\n<p>Edmund M. Dane, J.</p>\n<p>Published by New York State Law Reporting Bureau pursuant to Judiciary Law § 431.</p>\n<p>This opinion is uncorrected and will not be published in the printed Official Reports.</p>\n</div>\n<div><b>Digest-Index Classification: </b>Dismissal and Nonsuit—Failure to Appear—Deliberate Violation of Court Rules. Husband and Wife and Other Domestic Relationships—Counsel Fees—Party's Obstructionist Tactics</div>\n<div>\n<p>MJ, Plaintiff,</p>\n<p>v</p>\n<p>MJ, Defendant.</p>\n</div>\n<p>Supreme Court, Nassau County</p>\n<p>Decided on August 18, 2026</p>\n<p>Index No. XXXXXX/2020</p>\n<p>Edmund M. Dane, J.</p>\n",
                 {
@@ -1193,6 +1228,38 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             )
         ],
+        "juriscraper.opinions.united_states.state.lactapp_1": [
+            (
+                # https://lafcca.hosted2.civiclive.com/common/pages/GetFile.ashx?key=RVMDALms
+                "                                STATE OF LOUISIANA\n\n                                  COURT OF APPEAL\n\n                                    FIRST CIRCUIT\n\n                                    2017 CA 0050\n\n                         RICKY PATRICK, BY AND THROUGH\n                            GLENN PATRICK HIS AGENT\n\n                                        VERSUS\n\n                    J. PATRICK, INC. MACHINE, PUMP &\n              FABRICATION, MELISA PATRICK AND DALE PATRICK\n\n\n                                          Judgment Rendered:         NOV O 1 2017\n\n                                      ******\n                  On Appeal from the Eighteenth Judicial District Court\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2017-11-01",
+                        "date_filed_is_approximate": False,
+                        "case_name": "Ricky Patrick, by and Through Glenn Patrick His Agent v. J. Patrick, Inc. Machine, Pump & Fabrication, Melisa Patrick and Dale Patrick",
+                    },
+                    "Docket": {
+                        "case_name": "Ricky Patrick, by and Through Glenn Patrick His Agent v. J. Patrick, Inc. Machine, Pump & Fabrication, Melisa Patrick and Dale Patrick"
+                    },
+                },
+            ),
+            (
+                # OCR noise in the caption: only the date is returned
+                # https://lafcca.hosted2.civiclive.com/common/pages/GetFile.ashx?key=LVMDANGs
+                "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\n2017 CA 0007\n{tuJ                            RONALD HERNDON\n0\\ \\t                                 VERSUS\nJudgment Rendered: _·_SE_··P_2_1_2_0_17__\n*****\nOn Appeal from the\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2017-09-21",
+                        "date_filed_is_approximate": False,
+                    },
+                },
+            ),
+            (
+                # misread year: nothing is returned
+                "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\nNO. 2016 CA 1530\nCONNIE B. VILLENUVE\nVERSUS\nMICHAEL EUGENE CASH AND BRENDA SUE CASH\nJudgment Rendered:   ,SEP 2 1 2011\n",
+                {},
+            ),
+        ],
         "juriscraper.opinions.united_states.state.lactapp_2": [
             (
                 # https://www.la2nd.org/wp-content/uploads/2025/04/56139-40ca.pdf,
@@ -1379,6 +1446,9 @@ class ScraperExtractFromText(unittest.TestCase):
                 "\nNebraska Supreme Court Online Library\nwww.nebraska.gov/apps-courts-epub/\n09/01/2025 01:32 PM CDT\n\n\n\n\n                                                         - 182 -\n                               Nebraska Supreme Court Advance Sheets\n                                        319 Nebraska Reports\n                                                GENTELE V. GENTELE\n                                                 Cite as 319 Neb. 182\n\n\n\n\n                                         Tara Gentele, appellant, v.\n                                        Christopher Gentele, appellee.\n                                                     ___ N.W.3d ___\n\n                                           Filed June 13, 2025.    No. S-24-472.\n\n                 1. Waiver: Appeal and Error. Whether a party waived his or her right to\n                    appellate review is a question of law.\n                 2. Judgments: Appeal and Error. When reviewing questions of law, an\n                    appellate court resolves the questions independently of the lower court’s\n                    conclusions.\n                 3. ____: ____. Generally, under the acceptance of benefits rule, an appel-\n                    lant may not voluntarily accept the benefits of part of a judgment in the\n                    appellant’s favor and afterward prosecute an appeal or error proceeding\n                    from the part that is against the appellant.\n\n                 Appeal from the District Court for Lancaster County:\n               Andrew R. Jacobsen, Judge. Appeal dismissed.",
                 {
                     "Citation": "319 Neb. 182",
+                    "OpinionCluster": {
+                        "headnotes": "1. Waiver: Appeal and Error. Whether a party waived his or her right to appellate review is a question of law.\n2. Judgments: Appeal and Error. When reviewing questions of law, an appellate court resolves the questions independently of the lower court’s conclusions.\n3. ____: ____. Generally, under the acceptance of benefits rule, an appellant may not voluntarily accept the benefits of part of a judgment in the appellant’s favor and afterward prosecute an appeal or error proceeding from the part that is against the appellant."
+                    },
                     "Docket": {
                         "appeal_from_str": "District Court for Lancaster County"
                     },
@@ -1386,7 +1456,35 @@ class ScraperExtractFromText(unittest.TestCase):
                         "assigned_to_str": "Andrew R. Jacobsen"
                     },
                 },
-            )
+            ),
+            (
+                # Older certified opinions start with the tail of the
+                # previous opinion, which may cite other cases
+                "\nNebraska Supreme Court Online Library\nwww.nebraska.gov/apps-courts-epub/\n11/23/2026 09:42 AM CST\n\n\n\n\n               12                             283 nebraska reports\n\n\n\n               did not abuse its discretion in overruling her motion. The dis-\n               trict court's order is affirmed.\n                                                                   Affirmed.\n                  Wright, J., not participating.\n\n               38\n                    See Strickland, supra note 21. See, also, State v. Yos-Chiguil,\n                    281 Neb. 618, 798 N.W.2d 832 (2011).\n\n\n\n\n                          Ronald Lovelace, appellee, v.\n                         City of Lincoln, Nebraska, appellant.\n                                                    809 N.W.2d 505\n\n                                        Filed January 13, 2012.   No. S-10-1241.\n\n                1. Workers' Compensation: Appeal and Error.\n\n   Appeal from the Workers' Compensation Court. Affirmed.",
+                {
+                    "Citation": "809 N.W.2d 505",
+                    "OpinionCluster": {
+                        "headnotes": "1. Workers' Compensation: Appeal and Error."
+                    },
+                },
+            ),
+            (
+                # A page break after a line that ends with a period does not
+                # end the headnote; the list ends at the procedural paragraph
+                "\n                                    State of Nebraska, appellee, v.\n                                      John Doe, appellant.\n                                                    902 N.W.2d 140\n\n                                        Filed September 29, 2017.   No. S-15-610.\n\n                 1. Trial: Courts. A trial court has broad discretion.\n\n                              - 869 -\n\n                     297 Nebraska Reports\n                           STATE v. DOE\n                        Cite as 297 Neb. 868\n\n                    It may make discovery and evidentiary rulings.\n                 2. Courts. Nebraska courts have inherent judicial power.\n\n                              - 870 -\n\n                     297 Nebraska Reports\n                           STATE v. DOE\n                        Cite as 297 Neb. 868\n\n                 Appeal from the District Court for Douglas County:\n               Thomas A. Otepka, Judge. Affirmed.\n\n   Jane Roe for appellant.",
+                {
+                    "Citation": "902 N.W.2d 140",
+                    "OpinionCluster": {
+                        "headnotes": "1. Trial: Courts. A trial court has broad discretion. It may make discovery and evidentiary rulings.\n2. Courts. Nebraska courts have inherent judicial power."
+                    },
+                    "Docket": {
+                        "appeal_from_str": "District Court for Douglas County"
+                    },
+                    "OriginatingCourtInformation": {
+                        "assigned_to_str": "Thomas A. Otepka"
+                    },
+                },
+            ),
         ],
         # https://www.courtlistener.com/api/rest/v4/opinions/2810802/
         "juriscraper.opinions.united_states.state.nebctapp": [
@@ -1394,6 +1492,9 @@ class ScraperExtractFromText(unittest.TestCase):
                 "\nNebraska Supreme Court Online Library\nwww.nebraska.gov/apps-courts-epub/\n09/01/2025 01:32 PM CDT\n\n\n\n\n                                                         - 182 -\n                               Nebraska Supreme Court Advance Sheets\n                                        319 Nebraska Reports\n                                                GENTELE V. GENTELE\n                                                 Cite as 319 Neb. 182\n\n\n\n\n                                         Tara Gentele, appellant, v.\n                                        Christopher Gentele, appellee.\n                                                     ___ N.W.3d ___\n\n                                           Filed June 13, 2025.    No. S-24-472.\n\n                 1. Waiver: Appeal and Error. Whether a party waived his or her right to\n                    appellate review is a question of law.\n                 2. Judgments: Appeal and Error. When reviewing questions of law, an\n                    appellate court resolves the questions independently of the lower court’s\n                    conclusions.\n                 3. ____: ____. Generally, under the acceptance of benefits rule, an appel-\n                    lant may not voluntarily accept the benefits of part of a judgment in the\n                    appellant’s favor and afterward prosecute an appeal or error proceeding\n                    from the part that is against the appellant.\n\n                 Appeal from the District Court for Lancaster County:\n               Andrew R. Jacobsen, Judge. Appeal dismissed.",
                 {
                     "Citation": "319 Neb. 182",
+                    "OpinionCluster": {
+                        "headnotes": "1. Waiver: Appeal and Error. Whether a party waived his or her right to appellate review is a question of law.\n2. Judgments: Appeal and Error. When reviewing questions of law, an appellate court resolves the questions independently of the lower court’s conclusions.\n3. ____: ____. Generally, under the acceptance of benefits rule, an appellant may not voluntarily accept the benefits of part of a judgment in the appellant’s favor and afterward prosecute an appeal or error proceeding from the part that is against the appellant."
+                    },
                     "Docket": {
                         "appeal_from_str": "District Court for Lancaster County"
                     },
@@ -1487,7 +1588,7 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_1st": [
+        "juriscraper.opinions.united_states.state.calctapp1d": [
             (
                 "Filed 8/28/25\n                      CERTIFIED FOR PUBLICATION\n\n       IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                        FIRST APPELLATE DISTRICT\n\n                                DIVISION TWO\n\n\n THE PEOPLE,\n         Plaintiff and Respondent,\n                                              A168758\n v.\n ROBERT ALLEN MIDELL,                         (San Mateo County Super. Ct.\n                                               No. 20NF012926A)\n         Defendant and Appellant.\n\n\n       Robert Midell, who is Black, seeks reversal of his multiple felony\nconvictions including attempted premediated murder, torture, and assault\nbecause his attorney compared him to an animal, he contends, in violation of\nthe California Racial Justice Act of 2020 (RJA) (Pen. Code, 1 § 745, et seq.).\nBecause the comparisons made here were part of a tactically developed\ndefense theme designed to negate the intent elements of the most serious\noffenses charged, Midell is procedurally barred from now using them as a\nbasis for reversal on appeal. Midell's additional arguments challenging the\ncourt's evidentiary rulings and sentencing are also unpersuasive; thus, we\naffirm the judgment.",
                 {
@@ -1497,7 +1598,13 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_2nd": [
+        "juriscraper.opinions.united_states.state.calctapp1d_u": [
+            (
+                "Filed 11/12/26 P. v. Neal CA1/1\n                  NOT TO BE PUBLISHED IN OFFICIAL REPORTS\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions not certified for\npublication or ordered published, except as specified by rule 8.1115(b). This opinion has not been certified for publication or\nordered published for purposes of rule 8.1115.\n\n\n          IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                                      FIRST APPELLATE DISTRICT\n\n                                                   DIVISION ONE\n\n\n THE PEOPLE,\n\n           Plaintiff and Respondent,                                    A173222\n v.\n                                                                        (Contra Costa County Super.\n LARRY DARYL NEAL, JR.,                                                 Ct. Nos. 02-24-00110,\n                                                                        01-24-04721)\n           Defendant and Appellant.\n\n\n\n         After a jury convicted appellant Larry Daryl Neal, Jr. of felony firearm\npossession offenses, the trial court sentenced him to state prison and imposed\nvarious fines and fees. On appeal, and in light of new guidance from the\nCalifornia Supreme Court, the parties agree the case should be remanded to\nallow Neal the opportunity to have the trial court consider his ability to pay\nthe fines and fees. We will reverse those orders, remand the matter for an\nability-to-pay determination, and affirm the balance of the judgment.",
+                {},
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp2d": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1507,7 +1614,17 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_3rd": [
+        "juriscraper.opinions.united_states.state.calctapp2d_u": [
+            (
+                "Filed 11/13/26 Underwood v. Hertz Corp. CA2/7\n   NOT TO BE PUBLISHED IN THE OFFICIAL REPORTS\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions\nnot certified for publication or ordered published, except as specified by rule 8.1115(b). This opinion\nhas not been certified for publication or ordered published for purposes of rule 8.1115.\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                         SECOND APPELLATE DISTRICT\n\n                                      DIVISION SEVEN\n\n DONALD UNDERWOOD,                                             B354062\n\n           Plaintiff and Appellant,                            (Los Angeles County\n                                                               Super. Ct.\n           v.                                                  No. 23STCV26175)\n\n HERTZ CORPORATION,\n\n           Defendant and Respondent.\n\n\n      APPEAL from a judgment of the Superior Court of\nLos Angeles County, Gary D. Roberts, Judge. Reversed with\ndirections.\n      Donald Underwood, in pro per., for Plaintiff and Appellant.\n      Kahana & Feld, Shayne L. Wulterin, Mitchell J.\nSteinberger and Mark. P Nelson for Defendant and Respondent.",
+                {
+                    "Docket": {
+                        "appeal_from_str": "Superior Court of Los Angeles County",
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp3d": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1517,7 +1634,13 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_4th_div1": [
+        "juriscraper.opinions.united_states.state.calctapp3d_u": [
+            (
+                "Filed 11/12/26 P. v. Thornburg CA3\n                                           NOT TO BE PUBLISHED\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions not certified for\npublication or ordered published, except as specified by rule 8.1115(b). This opinion has not been certified for publication\nor ordered published for purposes of rule 8.1115.\n\n\n\n              IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n                                      THIRD APPELLATE DISTRICT\n                                                         (Butte)\n\n\nTHE PEOPLE,                                                                      C104561\n     Plaintiff and Respondent,\n                                                                                 (Super. Ct. Nos. 22CF00420,\n         v.                                                                      22CF00885, 25CF01500)\n\nJEDEDIAH LEE THORNBURG,\n     Defendant and Appellant.\n\n\n\n         Appointed counsel for defendant Jedediah Lee Thornburg asked this court to\nindependently review the record to determine whether there are any arguable issues on\nappeal. (People v. Wende (1979) 25 Cal.3d 436.) After reviewing the record, we shall\norder corrections to errors in the sentencing minute orders and the abstract of judgment.\nThe judgment is otherwise affirmed.",
+                {},
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp4d1": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1527,7 +1650,17 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_4th_div2": [
+        "juriscraper.opinions.united_states.state.calctapp4d1_u": [
+            (
+                "Filed 11/12/26 P. v. Williams CA4/1\n\n\n                 NOT TO BE PUBLISHED IN OFFICIAL REPORTS\n\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions\nnot certified for publication or ordered published, except as specified by rule 8.1115(b). This opinion\nhas not been certified for publication or ordered published for purposes of rule 8.1115.\n\n\n\n\n             COURT OF APPEAL, FOURTH APPELLATE DISTRICT\n\n                                          DIVISION ONE\n\n                                   STATE OF CALIFORNIA\n\nTHE PEOPLE,                                                  D087241\n\n        Plaintiff and Respondent,                            (Super. Ct. No. SCD304600)\n\n        v.\n\nJOHN TURNER WILLIAMS,\n\n        Defendant and Appellant.\n\n        APPEAL from a judgment of the Superior Court of San Diego County,\nTheodore M. Weathers, Judge. Affirmed.\n        Michelle C. Rogers, under appointment by the Court of Appeal, for\nDefendant and Appellant.\n        No appearance for Plaintiff and Respondent.",
+                {
+                    "Docket": {
+                        "appeal_from_str": "Superior Court of San Diego County",
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp4d2": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1537,7 +1670,17 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_4th_div3": [
+        "juriscraper.opinions.united_states.state.calctapp4d2_u": [
+            (
+                "Filed 11/13/26 In re D.H. CA4/2\n                   NOT TO BE PUBLISHED IN OFFICIAL REPORTS\n\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions\nnot certified for publication or ordered published, except as specified by rule 8.1115(b). This opinion\nhas not been certified for publication or or dered published for purposes of rule 8.1115.\n\n\n\n\n          IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                              FOURTH APPELLATE DISTRICT\n\n                                          DIVISION TWO\n\n\n\nIn re D.H., a Person Coming Under the\nJuvenile Court Law.\n\nTHE PEOPLE,                                                         E088336\n\n        Plaintiff and Respondent,                                   (Super.Ct.No. DLRI2300165)\n\n        v.                                                          OPINION\n\nD.H.,\n\n        Defendant and Appellant.\n\n\n\n        APPEAL from the Superior Court of Riverside County. Mark E. Petersen, Judge.",
+                {
+                    "Docket": {
+                        "appeal_from_str": "Superior Court of Riverside County",
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp4d3": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1547,7 +1690,17 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_5th": [
+        "juriscraper.opinions.united_states.state.calctapp4d3_u": [
+            (
+                "Filed 11/12/26 T.G. v. M.D. CA4/3\n\n\n\n\n                 NOT TO BE PUBLISHED IN OFFICIAL REPORTS\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions not certified for\npublication or ordered published, except as specified by rule 8.1115(b). This opinion has not been certified for publication\nor ordered published for purposes of rule 8.1115.\n\n\n         IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                                  FOURTH APPELLATE DISTRICT\n\n                                               DIVISION THREE\n\n\n T.G.,\n\n       Plaintiff and Respondent,                                        G065713\n\n           v.                                                           (Super. Ct. No. 24P000142)\n\n M.D.,                                                                  OPINION\n\n       Defendants and Appellants.\n\n\n\n                   Appeal from a judgment of the Superior Court of Orange County,\nMary Kreber-Varipapa, Judge. Affirmed.\n                   T.G., in pro. per., for Defendant and Appellant.\n                   M.D., in pro. per., for Plaintiff and Respondent.",
+                {
+                    "Docket": {
+                        "appeal_from_str": "Superior Court of Orange County",
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp5d": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1557,7 +1710,17 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
-        "juriscraper.opinions.united_states.state.calctapp_6th": [
+        "juriscraper.opinions.united_states.state.calctapp5d_u": [
+            (
+                "Filed 11/12/26 P. v. Uribe CA5\n\n\n\n\n                NOT TO BE PUBLISHED IN THE OFFICIAL REPORTS\n\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions\nnot certified for publication or ordered published, except as specified by rule 8.1115(b). This opinion\nhas not been certified for publication or or dered published for purposes of rule 8.1115.\n\n\n\n          IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n                                 FIFTH APPELLATE DISTRICT\n\nTHE PEOPLE,\n                                                                                F089722\n         Plaintiff and Respondent,\n                                                                    (Super. Ct. No. CF96555873)\n                v.\n\nALFONSO URIBE,                                                                OPINION\n         Defendant and Appellant.\n\n\n\n\n                                            THE COURT*\n         APPEAL from a judgment of the Superior Court of Fresno County. James Kelley,\nJudge.\n         Theresa Osterman Stevenson, under appointment by the Court of Appeal, for\nDefendant and Appellant.\n         Office of the State Attorney General, Sacramento, California, for Plaintiff and\nRespondent.\n                                                -ooOoo-",
+                {
+                    "Docket": {
+                        "appeal_from_str": "Superior Court of Fresno County",
+                    },
+                },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp6d": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -1565,19 +1728,15 @@ class ScraperExtractFromText(unittest.TestCase):
                         "appeal_from_str": "Superior Court of Los Angeles County",
                     },
                 },
+            ),
+        ],
+        "juriscraper.opinions.united_states.state.calctapp6d_u": [
+            (
+                "Filed 11/12/26 Velazquez v. Vander-Bend Manufacturing CA6\n                      NOT TO BE PUBLISHED IN OFFICIAL REPORTS\nCalifornia Rules of Court, rule 8.1115(a), prohibits courts and parties from citing or relying on opinions not certified for\npublication or ordered published, except as specified by rule 8.1115(b). This opinion has not been certified for publication\nor ordered published for purposes of rule 8.1115.\n\n\n                  IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                                       SIXTH APPELLATE DISTRICT\n\n\n LETICIA VALLEJO VELAZQUEZ,                                              H053736\n                                                                         (Santa Clara County\n             Plaintiff and Respondent,                                   Super. Ct. No. 24CV444394)\n\n             v.\n\n VANDER-BEND MANUFACTURING,\n INC.,\n\n             Defendant and Appellant.\n\n         Leticia Vallejo Velazquez sued Vander-Bend Manufacturing, Inc., alleging wage\nand hour violations.1 When Vander-Bend petitioned to compel arbitration, the trial court\ndeclined, reasoning that any arbitration agreement between the parties was\nunconscionable. Because Vallejo did not show any substantive unconscionability in the\nalleged agreement, we will reverse the order and remand for further proceedings.",
+                {},
             ),
         ],
         "juriscraper.opinions.united_states.state.calctapp_app_div": [
-            (
-                "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
-                {
-                    "Docket": {
-                        "appeal_from_str": "Superior Court of Los Angeles County",
-                    },
-                },
-            ),
-        ],
-        "juriscraper.opinions.united_states.state.calctapp_u": [
             (
                 "Filed 7/31/25; Certified for Publication 8/27/25 (order attached)\n\n\n\n\nIN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA\n\n                       SECOND APPELLATE DISTRICT\n\n                                     DIVISION ONE\n\n\n O.B.,                                                    B339555\n\n          Plaintiff and Appellant,                        (Los Angeles County\n                                                          Super. Ct. No. 21STCV05971)\n          v.\n\n LOS ANGELES UNIFIED\n SCHOOL DISTRICT,\n\n          Defendant and\n          Respondent.\n\n\n      APPEAL from an order of the Superior Court of Los\nAngeles County, John J. Kralik, Judge. Reversed and remanded\nwith directions.\n      Herman Law and Allegra P. Rineer for Plaintiff and\nAppellant.\n      Artiano Shinoff, Paul V. Carelli IV, and Jeffrey P. Wade for\nDefendant and Respondent.",
                 {
@@ -2177,6 +2336,60 @@ class ScraperExtractFromText(unittest.TestCase):
                     }
                 },
             )
+        ],
+        "juriscraper.opinions.united_states.state.fladistctapp_4": [
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nK.H., the Mother,\nAppellant,\n\nv.\n\nDEPARTMENT OF CHILDREN AND FAMILIES and\nGUARDIAN AD LITEM,\nAppellees.\n\nNo. 4D2025-1910\n\n[December 3, 2025]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "K.H., the Mother v. Department of Children and Families and Guardian Ad Litem",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nD.G., the mother,\nAppellant,\n\nv.\n\nDEPARTMENT OF CHILDREN AND FAMILIES and\nSTATEWIDE GUARDIAN AD LITEM OFFICE o/b/o J.G.,\nAppellees.\n\nNo. 4D2026-2073\n\n[November 18, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "D.G., the Mother v. Department of Children and Families and Statewide Guardian Ad Litem Office O/B/O J.G.",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nVINCE VANNI, EMERENTIANA CIANA MAGLIO and\nCORAGGIO KENNETH MAGLIO,\nAppellants,\n\nv.\n\nGUARDIANSHIP OF CLAUDETTE C. VANNI,\nan alleged incapacitated person, and\nCLAUDETTE RENEE VANNI BOWMAN,\nAppellees.\n\nCase Nos. 4D2025-1916 and 4D2025-2030\n\n[December 9, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "Vince Vanni, Emerentiana Ciana Maglio and Coraggio Kenneth Maglio v. Guardianship of Claudette C. Vanni, an Alleged Incapacitated Person, and Claudette Renee Vanni Bowman",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                "DISTRICT COURT OF APPEAL OF THE STATE OF FLORIDA\nFOURTH DISTRICT\n\nIN THE INTEREST OF A.B., a child.\n\nNo. 4D2026-0123\n\n[January 10, 2026]",
+                {
+                    "OpinionCluster": {
+                        "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
+                    },
+                    "Docket": {
+                        "case_name": "In the Interest of A.B., a Child.",
+                        "case_name_short": "",
+                    },
+                },
+            ),
         ],
     }
 

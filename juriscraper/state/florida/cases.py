@@ -127,8 +127,9 @@ def florida_docket_type_raw_validator(
     if isinstance(info.context, DeserializableContext):
         if not isinstance(value, list):
             raise ValueError(f"expected list, but got {type(value).__name__}.")
-        if not all(isinstance(e, str) for e in value):
-            types = {type(e).__name__ for e in value}
+        entries: list[object] = [*value]
+        if not all(isinstance(e, str) for e in entries):
+            types = {type(e).__name__ for e in entries}
             raise ValueError(
                 f"expected list[str], but got list[{' | '.join(types)}]."
             )

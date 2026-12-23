@@ -4,6 +4,7 @@ This is pretty limited metadata about the case, although it
 presents some more information for BK cases.
 """
 
+import pathlib
 import pprint
 import re
 import sys
@@ -228,7 +229,7 @@ class CaseQuery(BaseDocketReport, BaseReport):
         self._metadata = data
         return data
 
-    async def query(self, pacer_case_id):
+    async def query(self, pacer_case_id: str):
         """Use a district court's PACER query function with a known case ID
 
         At the top of every district PACER court, there's a button that says,
@@ -313,8 +314,7 @@ class CaseQuery(BaseDocketReport, BaseReport):
         if self.is_valid is False:
             return {}
 
-        data = self.metadata.copy()
-        return data
+        return self.metadata.copy()
 
 
 def _main():
@@ -328,7 +328,7 @@ def _main():
     report = CaseQuery("mad")
     filepath = sys.argv[1]
     print(f"Parsing HTML file at {filepath}")
-    with open(filepath, "rb") as f:
+    with pathlib.Path(filepath).open("rb") as f:
         text = f.read().decode("utf-8")
     report._parse_text(text)
     pprint.pprint(report.data, indent=2)

@@ -5,6 +5,7 @@ Author: grossir
 History:
   2026-03-19: Created by grossir
   2026-03-24: Switched from calendar navigation to month/year search
+  2026-11-29: Updated to the redesigned site, which broke the scraper
 Notes:
   The site uses Cloudflare which blocks httpx via TLS fingerprinting.
   We use urllib.request which is not blocked.The site is an ASP.NET
@@ -30,14 +31,17 @@ logger = make_default_logger()
 
 class Site(OpinionSiteLinear):
     base_url = "https://www.la3circuit.org"
-    first_opinion_date = datetime(1992, 1, 1)
+    # oldest month with results on the search by month
+    first_opinion_date = datetime(2003, 9, 1)
     days_interval = 28
     use_urllib = True
+    form_prefix = "ctl00$MainPlaceHolder$"
+    statuses = {"Published": "Published", "Non-published": "Unpublished"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
-        self.url = f"{self.base_url}/index.aspx"
+        self.url = f"{self.base_url}/Cases/Opinions.aspx"
         self.status = "Unknown"
         self.needs_special_headers = True
         self.target_date = datetime.today()
@@ -78,12 +82,14 @@ class Site(OpinionSiteLinear):
             return tree
 
         target = self.target_date
-        month_name = target.strftime("%B")
 
+        # "Advanced Search" by month
         params = self._get_form_params(tree)
-        params["ctl00$MainContent$ddlSearchOpinions2_Month"] = month_name
-        params["ctl00$MainContent$ddlSearchOpinions2_Year"] = str(target.year)
-        params["ctl00$MainContent$btnSearchOpinionsByMonthYear"] = "Search"
+        params["__EVENTTARGET"] = f"{self.form_prefix}btnOpinionSearch"
+        params[f"{self.form_prefix}ddlSearchMonth"] = str(target.month)
+        params[f"{self.form_prefix}ddlSearchYear"] = str(target.year)
+        params[f"{self.form_prefix}hfUsedAdvancedSearch"] = "true"
+        params[f"{self.form_prefix}hfActiveSearchMode"] = "Month"
         data = urllib.parse.urlencode(params).encode("utf-8")
 
         headers = dict(self.request["headers"])
@@ -97,73 +103,53 @@ class Site(OpinionSiteLinear):
     @override
     def _process_html(self) -> None:
         tree = self.html
+        if tree is None:
+            return
         seen_urls = {case["url"] for case in self.cases}
-        rows = tree.xpath(
-            '//table[.//strong[contains(text(),"Opinion Search by")]]'
-            "//tbody/tr[.//a]"
-        )
-        if not rows:
-            # Fallback for test mode (example uses divOpinionSearchByDate)
-            rows = tree.xpath(
-                '//div[@id="divOpinionSearchByDate"]//tbody/tr[.//a]'
-            )
-        for row in rows:
-            td = row.xpath(".//td")[0]
-            link = td.xpath(".//h4/a/@href")
+        for row in tree.xpath("//article[contains(@class, 'opinion-row')]"):
+            # label to value of the "Case Number", "Parish", "Trial Court"
+            # and "Opinion Date" fields
+            fields = {
+                field.xpath("string(dt)").strip(): field.xpath(
+                    "string(dd)"
+                ).strip()
+                for field in row.xpath(".//div[dt and dd]")
+            }
+            docket = re.sub(r"\s+", "", fields.get("Case Number", ""))
+
+            link = row.xpath(".//a[contains(@href, 'Document.ashx')]/@href")
             if not link:
-                strongs_text = td.xpath(".//strong/text()")
-                docket_hint = strongs_text[0].strip() if strongs_text else "?"
                 logger.warning(
                     "No link found in row (docket: %s), skipping",
-                    docket_hint,
+                    docket or "?",
                 )
                 continue
-
             url = urljoin(f"{self.base_url}/", link[0])
-            strongs = td.xpath(".//strong/text()")
 
-            # First strong is the docket number
-            raw_docket = strongs[0].strip() if strongs else ""
-            docket = re.sub(r"\s+", "", raw_docket)
+            name = re.sub(
+                r"\s+",
+                " ",
+                row.xpath(
+                    "string(.//div[contains(@class, 'opinion-description')])"
+                ),
+            ).strip()
+            # Strip trailing ", ET AL." variations
+            name = re.sub(r",?\s*ET\s+AL\.?\s*$", "", name, flags=re.I)
+            # Ensure space after colons for proper titlecasing
+            name = re.sub(r":(\S)", r": \1", name)
+            name = titlecase(name)
+            # Normalize "Versus" to "v."
+            name = re.sub(r"\bVersus\b", "v.", name)
 
-            # Extract fields from text nodes following strong tags
-            text = td.text_content()
-            date_match = re.search(r"Opinion Date:\s*(\d{8})", text)
-            title_match = re.search(
-                r"Case Title:\s*(.+?)\s*(?:Vs\.\s*)?Parish:",
-                text,
-                re.DOTALL,
-            )
-            parish_match = re.search(
-                r"Parish:\s*(.+?)(?:\s*Lower Court:|$)", text
-            )
-            lower_court_match = re.search(r"Lower Court:\s*(.+)", text)
+            parish = fields.get("Parish", "")
+            lower_court = fields.get("Trial Court", "")
+            # city courts are repeated as the parish
+            if lower_court and parish and parish != lower_court:
+                lower_court = f"{lower_court}, {parish} Parish"
 
-            case_date = ""
-            if date_match:
-                raw = date_match.group(1)
-                case_date = f"{raw[:2]}/{raw[2:4]}/{raw[4:]}"
-
-            name = ""
-            if title_match:
-                name = re.sub(r"\s+", " ", title_match.group(1)).strip()
-                # Strip trailing ", ET AL." variations
-                name = re.sub(r",?\s*ET\s+AL\.?\s*$", "", name, flags=re.I)
-                # Ensure space after colons for proper titlecasing
-                name = re.sub(r":(\S)", r": \1", name)
-                name = titlecase(name)
-                # Normalize "Versus" to "v."
-                name = re.sub(r"\bVersus\b", "v.", name)
-
-            parish = ""
-            if parish_match:
-                parish = parish_match.group(1).strip()
-
-            lower_court = ""
-            if lower_court_match:
-                lower_court = lower_court_match.group(1).strip()
-                if parish:
-                    lower_court = f"{lower_court}, {parish} Parish"
+            badge = row.xpath(
+                "string(.//span[contains(@class, 'opinion-badge')])"
+            ).strip()
 
             # Deduplicate by URL
             if url in seen_urls:
@@ -179,9 +165,10 @@ class Site(OpinionSiteLinear):
                 {
                     "name": name,
                     "docket": docket,
-                    "date": case_date,
+                    "date": fields.get("Opinion Date", ""),
                     "url": url,
                     "lower_court": lower_court,
+                    "status": self.statuses.get(badge, self.status),
                 }
             )
 
@@ -190,7 +177,8 @@ class Site(OpinionSiteLinear):
         self.html = await self._download()
         self._process_html()
 
-    def make_backscrape_iterable(self, kwargs):
+    @override
+    def make_backscrape_iterable(self, kwargs: dict) -> None:
         super().make_backscrape_iterable(kwargs)
         self.back_scrape_iterable = unique_year_month(
             self.back_scrape_iterable
