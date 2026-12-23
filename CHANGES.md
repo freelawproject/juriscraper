@@ -18,7 +18,10 @@ Features:
 -
 
 Changes:
--
+- Remove the old `contributor_license_agreement.txt` form, which told
+  contributors to sign it and email a PDF. The CLA is signed online through
+  CLA Assistant, as `CONTRIBUTING.md` describes.
+- `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
 - `texcrimapp` and all `txctapp` scrapers returned no opinions after
@@ -89,6 +92,7 @@ Fixes:
 - `lactapp_3` and `lactapp_4` returned no opinions after their sites were
   redesigned. Their backscrapers reach back to September 2003 and February
   2016.
+- Exception raised in `download_content()` when content XML/HTML contains encoding directive. #2199
 
 ## 4.0.6 - 2026-11-26
 
