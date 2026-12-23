@@ -15,6 +15,8 @@ Releases are also tagged in git, if that's helpful.
 The following changes are not yet released, but are code complete:
 
 Features:
+- Add the Louisiana Attorney General opinions scraper (`laag`) and a
+  date-range backscraper, covering December 2011 onwards. #2355
 -
 
 Changes:
