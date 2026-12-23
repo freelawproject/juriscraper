@@ -24,6 +24,11 @@ class Site(guam.Site):
     first_opinion_date = date(2009, 1, 1)
     # Normalize mojibake whitespace before parsing
     mojibake_re = re.compile(r"[\xa0\xc2]+")
+    # A header line holding only docket number(s), with no case name
+    docket_only_re = re.compile(
+        r"^[A-Za-z0-9]{1,4}-?\d{2,7}(?:-\d{2,4})?"
+        r"(?:\s*(?:,|&|\s)\s*[A-Za-z0-9]{1,4}-?\d{2,7}(?:-\d{2,4})?)*\s*,?$"
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -126,9 +131,16 @@ class Site(guam.Site):
                     " ", anchor.text_content()
                 ).strip(" ,\r\n")
 
-                if line["before_anchor"]:
-                    # Old layout: "<docket>, <a href=...>Case Name</a><br>Desc, MM-DD-YYYY"
-                    docket = line["before_anchor"].strip(" ,>\r\n")
+                docket_only_header = bool(
+                    pending_header
+                    and self.docket_only_re.match(pending_header)
+                )
+                if line["before_anchor"] or docket_only_header:
+                    # Old layout: "<docket>, <a href=...>Case Name</a><br>Desc, MM-DD-YYYY",
+                    # with the docket either inline or on its own line above
+                    docket = (line["before_anchor"] or pending_header).strip(
+                        " ,>\r\n"
+                    )
                     name = anchor_text
                     desc_parts = []
                     for nxt in lines[idx + 1 :]:
@@ -144,6 +156,13 @@ class Site(guam.Site):
                     if not name:
                         name = anchor_text
                     description = text
+
+                if not docket or not name:
+                    logger.error(
+                        "superctguam: missing %s for row '%s'",
+                        "docket" if not docket else "name",
+                        url,
+                    )
 
                 row_date = self.find_date(description) or self.find_date(
                     posted_date
