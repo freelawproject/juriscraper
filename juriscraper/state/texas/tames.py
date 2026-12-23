@@ -178,7 +178,7 @@ class TAMESScraper(BaseStateScraper):
     @override
     async def backfill(
         self,
-        courts: list[str],
+        courts: Sequence[str],
         date_range: tuple[date, date],
     ) -> AsyncGenerator[TamesSearchRow, None]:
         """Backfill dockets for multiple courts over a date range.
@@ -347,7 +347,7 @@ class TAMESScraper(BaseStateScraper):
         self,
         start_date: date,
         end_date: date,
-        court_ids: list[str] | None = None,
+        court_ids: Sequence[str] | None = None,
     ) -> dict[str, str]:
         """Build the search POST body for a date range and set of courts."""
         # Format dates for the form (M/d/yyyy)
@@ -391,7 +391,7 @@ class TAMESScraper(BaseStateScraper):
         self,
         start_date: date,
         end_date: date,
-        court_ids: list[str] | None = None,
+        court_ids: Sequence[str] | None = None,
     ) -> tuple[HtmlElement, int, dict[str, str]]:
         """Fetch a fresh form and post one search.
 
@@ -425,7 +425,7 @@ class TAMESScraper(BaseStateScraper):
         self,
         start_date: date,
         end_date: date,
-        court_ids: list[str] | None = None,
+        court_ids: Sequence[str] | None = None,
     ) -> AsyncGenerator[int | TamesSearchRow, None]:
         """Submit a search and yield results one at a time.
 
