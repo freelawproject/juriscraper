@@ -291,15 +291,15 @@ class ACISCase(
 _ACISCase = TypeVar("_ACISCase", bound=ACISCase[Any, Any, Any, Any, Any, Any])
 
 
-class CaseListParser(
+class ACISCaseListParser(
     PaginatedResultsParser[_ACISCase], ABC, Generic[_ACISCase]
 ):
     """Parser for ACIS case list API results."""
 
-    endpoint: ClassVar[str] = "/courts/cms/cases/"
+    endpoint: ClassVar[str] = "/courts/cms/cases"
 
 
-class CaseInfoParser(LegacyParser[_ACISCase], ABC, Generic[_ACISCase]):
+class ACISCaseInfoParser(LegacyParser[_ACISCase], ABC, Generic[_ACISCase]):
     """
     Parser for ACIS case info API results.
 

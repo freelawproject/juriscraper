@@ -20,12 +20,10 @@ from .parties import (
     FloridaPartyRepresentative,
 )
 from .scraper import (
-    CourtMetadata,
     FloridaScraper,
 )
 
 __all__ = [
-    "CourtMetadata",
     "FloridaArgument",
     "FloridaCase",
     "FloridaCaseArgumentsParser",
