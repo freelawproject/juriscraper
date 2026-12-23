@@ -68,7 +68,7 @@ class BaseReport:
             return f"https://dcecf.psc.uscourts.gov/{self.PATH}"
         return f"https://ecf.{self.court_id}.uscourts.gov/{self.PATH}"
 
-    async def query(self, *args, **kwargs):
+    async def query(self, *args, **kwargs) -> None:
         """Query PACER and set self.response with the response."""
         raise NotImplementedError(".query() must be overridden")
 
