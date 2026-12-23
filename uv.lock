@@ -286,6 +286,21 @@ wheels = [
 ]
 
 [[package]]
+name = "jkent"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cssselect" },
+    { name = "lxml" },
+    { name = "pydantic" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/86/e9/90b77472d2b961327402cc2cae261976217e7ead96db635adb58579da8ce/jkent-0.1.0.tar.gz", hash = "sha256:0b31f1e284e72766454627f46022054f8d342b3763b2124b04c773bfea704880", size = 367461, upload-time = "2026-12-18T18:19:54.61Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/06/b0/09e5544d53a1d88c849d3292203eb80296fff41604d909d9d6bbdbab8b6e/jkent-0.1.0-py3-none-any.whl", hash = "sha256:0129a3a14875db471cea8d197fb9113762c0dcb4ef2e2ccc96336441def80ac6", size = 414435, upload-time = "2026-12-18T18:19:53.452Z" },
+]
+
+[[package]]
 name = "jsondate3-aware"
 version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -312,6 +327,7 @@ dependencies = [
     { name = "geonamescache" },
     { name = "html5lib" },
     { name = "httpx", extra = ["http2"] },
+    { name = "jkent" },
     { name = "lxml" },
     { name = "nh3" },
     { name = "pydantic" },
@@ -340,6 +356,7 @@ requires-dist = [
     { name = "geonamescache", specifier = ">=3.0.0" },
     { name = "html5lib" },
     { name = "httpx", extras = ["http2"], specifier = ">=0.28.1" },
+    { name = "jkent", specifier = ">=0.1.0" },
     { name = "lxml", specifier = ">=6.1" },
     { name = "nh3" },
     { name = "pydantic", specifier = ">=2.13.5" },
