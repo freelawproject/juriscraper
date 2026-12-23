@@ -6,7 +6,9 @@ from datetime import date, timedelta
 
 from juriscraper.lib.utils import clean_court_object
 from juriscraper.pacer.utils import (
+    get_court_id_from_doc_id_prefix,
     get_court_id_from_url,
+    get_doc_id_prefix_from_court_id,
     get_pacer_case_id_from_doc1_url,
     get_pacer_case_id_from_nonce_url,
     get_pacer_doc_id_from_doc1_url,
@@ -15,6 +17,7 @@ from juriscraper.pacer.utils import (
     make_doc1_url,
     parse_datetime_for_us_timezone,
     reverse_goDLS_function,
+    reverse_sumDocSelected_function,
 )
 
 
@@ -113,6 +116,19 @@ class PacerUtilTest(unittest.TestCase):
         """Can we parse the javascript correctly to get a good dict?"""
         qa_pairs = (
             (
+                "goDLS('/doc1/01712427473','56121','69','','','1','');return(false);",
+                {
+                    "form_post_url": "/doc1/01712427473",
+                    "caseid": "56121",
+                    "de_seq_num": "69",
+                    "got_receipt": "",
+                    "pdf_header": "",
+                    "pdf_toggle_possible": "1",
+                    "magic_num": "",
+                    "hdr": None,
+                },
+            ),
+            (
                 "goDLS('/doc1/01712427473','56121','69','','','1','','');return(false);",
                 {
                     "form_post_url": "/doc1/01712427473",
@@ -128,6 +144,21 @@ class PacerUtilTest(unittest.TestCase):
         )
         for q, a in qa_pairs:
             self.assertEqual(reverse_goDLS_function(q), a)
+
+    def test_reverse_sumDocSelected_function(self):
+        """Can we parse the javascript correctly to get a good dict?"""
+        qa_pairs = (
+            (
+                "sumDocSelected(this,1,13481, 7548050)",
+                {
+                    "page_count": 1,
+                    "file_size_bytes": 13481,
+                    "doc_id": 7548050,
+                },
+            ),
+        )
+        for q, a in qa_pairs:
+            self.assertEqual(reverse_sumDocSelected_function(q), a)
 
     def test_make_doc1_url(self):
         """Can we make good doc1 urls?"""
@@ -164,9 +195,33 @@ class PacerUtilTest(unittest.TestCase):
                 (None, "01702427473", True),
                 "https://ecf.almd.uscourts.gov/doc1/01712427473",
             ),
+            # The Alien Terrorist Removal Court, a new court with short IDs.
+            (
+                (None, "2081204", False),
+                "https://ecf.atrc.uscourts.gov/doc1/2081204",
+            ),
+            (
+                (None, "2080204", True),
+                "https://ecf.atrc.uscourts.gov/doc1/2081204",
+            ),
         )
         for q, a in qa_pairs:
             self.assertEqual(make_doc1_url(*q), a)
+
+    def test_doc_id_prefixes_round_trip(self):
+        """Does each court's doc ID prefix map back to that court?"""
+        for court_id, prefix in (
+            ("almb", "016"),
+            ("cofc", "015"),
+            ("atrc", "208"),
+        ):
+            with self.subTest(court_id=court_id):
+                self.assertEqual(
+                    get_doc_id_prefix_from_court_id(court_id), prefix
+                )
+                self.assertEqual(
+                    get_court_id_from_doc_id_prefix(prefix), court_id
+                )
 
     def test_clean_pacer_objects(self):
         """Can we properly clean various types of data?"""

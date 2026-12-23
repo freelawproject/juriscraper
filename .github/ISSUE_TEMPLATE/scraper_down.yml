@@ -1,0 +1,158 @@
+name: Scraper not working
+description: Report a scraper that is crashing, blocked, or silently missing documents
+title: "`<court_id>` scraper failing: <short reason>"
+labels: ["scraper down"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A Sentry error alone is not a report. Before opening this issue, look at the source site and at CourtListener, so the issue says **what broke, since when, and how much data we are missing**.
+
+        > [!IMPORTANT]
+        > - Search existing issues first. Blocked scrapers are tracked in #2229.
+        > - One issue per scraper, unless several scrapers share the same root cause.
+        > - Do not open an issue for transient failures (e.g. a one-off unexpected content type while the source is overloaded or under maintenance). Handle those in Sentry: "ignore until this happens again 10 times".
+        > - FLP developers: create the issue from your own GitHub account and link the Sentry issue, instead of creating it straight from Sentry, so you get the notifications. If you do create it from Sentry, tag yourself.
+        > - Failing scrapers should be fixed as soon as possible so the data gap does not grow.
+        > - If you did not check something, write "Not checked" instead of guessing. This does not apply to the date ranges, nor to the root cause when there is a Sentry issue.
+
+  - type: input
+    id: scrapers
+    attributes:
+      label: Affected scraper(s)
+      description: Court IDs of every scraper affected. Mention if it is an oral argument scraper.
+      placeholder: e.g. `ariz`, `arizctapp_div_1`
+    validations:
+      required: true
+
+  - type: dropdown
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction level
+      description: Used to set the priority, together with the size of the state.
+      options:
+        - Federal
+        - State court of last resort
+        - State intermediate appellate court
+        - State trial court
+        - Attorney General
+        - Territory
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: failure-type
+    attributes:
+      label: Failure reason
+      options:
+        - Source changed URL (new URL, new site, new vendor)
+        - Source HTML or API response changed
+        - Parsing error on specific records
+        - Blocked (403, CAPTCHA, IP or User-Agent block, rate limit)
+        - Failing silently (runs without error, but gets no documents or only some)
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: failure-dates
+    attributes:
+      label: Date range(s) of the failure
+      description: |
+        For each affected scraper, the date the failure started and the date it ended, or "ongoing". Be precise: once the fix is merged, a backscrape sub-issue will be created to cover exactly this range.
+        - Say where each date comes from: Sentry "first seen" / "last seen", the latest document on CourtListener, the date the source changed.
+        - If the failure was intermittent, list every range.
+        - If the scraper was partially working before the first error (pagination bugs, skipped rows), the range starts earlier than the first Sentry event. Say so.
+      placeholder: |
+        - `ariz`: 2026-10-20 (Sentry first seen) → ongoing
+        - `arizctapp_div_1`: 2026-10-20 (Sentry first seen) → ongoing
+        - `or`: 2026-10-18 → 2026-10-19, 2026-11-04, 2026-11-11, 2026-11-19 → ongoing
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Error and evidence
+      description: |
+        - Sentry issue link(s) and number of events (e.g. "335 events since 2026-07-07, every hourly run").
+        - The error message and the frames inside `juriscraper/`. Do not paste the generic `cl_scrape_opinions.py` frames only.
+        - For silent failures there is no Sentry error: paste the output of a manual run (`python sample_caller.py -c <module path> --save-responses`) or link the saved response in S3. Use the full module path of the affected scraper, e.g. `juriscraper.opinions.united_states.state.miss`, `juriscraper.opinions.united_states.federal_appellate.ca9_p` or `juriscraper.oral_args.united_states.federal_appellate.ca9`.
+      placeholder: |
+        Sentry: https://freelawproject.sentry.io/issues/COURTLISTENER-XXX (335 events since 2026-07-07)
+
+        ```
+        AttributeError: 'NoneType' object has no attribute 'strip'
+          File "juriscraper/opinions/united_states/state/indctapp_reclassified.py", line 40, in _process_html
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: source-state
+    attributes:
+      label: What the source looks like now
+      description: |
+        Open the source in a browser and describe what you see. Link the page the scraper requests.
+        - Does the source still work? Does it have documents newer than our latest one?
+        - If the URL, HTML or API changed, show old vs new (URLs, a snippet of a normal row vs the failing row, a screenshot).
+        - If we are blocked, say what is blocking us (status code, CAPTCHA vendor, `robots.txt` rules) and whether it also fails from a local machine.
+      placeholder: |
+        Source: https://www.in.gov/courts/appeals/reclassified/
+        The page loads and has 3 rows newer than our latest opinion. The newest row wraps its text in `<span>` elements, unlike all other rows.
+    validations:
+      required: true
+
+  - type: textarea
+    id: data-gap
+    attributes:
+      label: Data gap
+      description: |
+        Compare our latest document on CourtListener with the source, and estimate how many documents we are missing in the date range(s) above.
+        Link a CourtListener query for each court covering the affected date range: `https://www.courtlistener.com/?q=court_id%3A<court_id>&type=o&order_by=dateFiled%20desc&filed_after=MM%2FDD%2FYYYY&filed_before=MM%2FDD%2FYYYY&stat_Published=on&stat_Unpublished=on&stat_Unknown=on` (drop `filed_before` if the failure is ongoing).
+        For oral argument scrapers, query the oral arguments collection instead: `https://www.courtlistener.com/?q=court_id%3A<court_id>&type=oa&order_by=dateArgued%20desc&argued_after=MM%2FDD%2FYYYY&argued_before=MM%2FDD%2FYYYY`
+      placeholder: |
+        CourtListener query for the range: https://www.courtlistener.com/?q=court_id%3Amiss&type=o&order_by=dateFiled%20desc&filed_after=07%2F30%2F2026 (0 results)
+        Latest `miss` opinion on CourtListener: 2026-07-30
+        Latest on the source: 2026-08-13
+        Missing: about 25 opinions
+    validations:
+      required: true
+
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause
+      description: |
+        **Mandatory when there is a Sentry issue for this failure.** The error tells you where the scraper breaks; explain why it breaks there: what changed on the source or in our code, what you tested and what you ruled out. Repeating the error message is not a root cause.
+        If there is no Sentry information (silent failure), write "No Sentry error" and anything you found.
+      placeholder: e.g. The scraper picks the first module ID in the page; a new module was added before the opinions one on 2026-05-27, so the API rejects the request with 401.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-fix
+    attributes:
+      label: Possible fixes
+      description: |
+        Implementation ideas, so they are discussed here and not in the PR.
+        - **Discarded fixes**: what you tried that did not work, and why.
+        - **Promising fixes**: say if one needs a maintainer to test it in prod (common with IP or User-Agent blocks, which do not reproduce locally).
+        If you have not identified a fix, write "None identified".
+      placeholder: |
+        Discarded: switching to `use_urllib`; the request reaches the origin but still gets a 401.
+        Promising: send the User-Agent the court whitelisted. Needs a maintainer to test from the prod server.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I opened the source site and compared it with our latest document on CourtListener
+          required: true
+        - label: I searched for an existing issue for this scraper
+          required: true
+        - label: I ran the scraper (locally or on a server) and reproduced the failure

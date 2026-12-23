@@ -30,6 +30,18 @@ from httpx import (
     TimeoutException,
 )
 from httpx._client import UseClientDefault
+from httpx._types import (
+    AuthTypes,
+    CookieTypes,
+    HeaderTypes,
+    QueryParamTypes,
+    RequestContent,
+    RequestData,
+    RequestExtensions,
+    RequestFiles,
+    TimeoutTypes,
+    URLTypes,
+)
 from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
@@ -112,8 +124,9 @@ class ScheduledRequest(Request):
             extensions={"timeout": timeout},
         )
         self.follow_redirects: bool | UseClientDefault = follow_redirects
+        self.auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT
         self.response: asyncio.Future[Response] = asyncio.Future()
-        self.attempt = 0
+        self.attempt: int = 0
 
     @classmethod
     def _from_httpx_request(
@@ -121,6 +134,7 @@ class ScheduledRequest(Request):
         request: Request,
         *,
         follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
     ) -> "ScheduledRequest":
         """Wrap a pre-built :class:`httpx.Request` as a :class:`ScheduledRequest`.
 
@@ -131,6 +145,7 @@ class ScheduledRequest(Request):
         instance = cls.__new__(cls)
         instance.__dict__.update(request.__dict__)
         instance.follow_redirects = follow_redirects
+        instance.auth = auth
         instance.response = asyncio.Future()
         instance.attempt = 0
         return instance
@@ -315,7 +330,7 @@ class RequestManager(AsyncClient):
                     await _run_tasks(
                         *(h.before_send(self, request) for h in self.handlers)
                     )
-                    await self.send(request)
+                    await self._send_scheduled(request)
         except Exception as exc:
             if not request.response.done():
                 request.response.set_exception(exc)
@@ -375,22 +390,23 @@ class RequestManager(AsyncClient):
     async def request(
         self,
         method: str,
-        url: str,
+        url: URLTypes,
         *,
-        content: RequestContentType | None = None,
-        data: Mapping[str, PrimitiveData] | None = None,
+        content: RequestContent | None = None,
+        data: RequestData | None = None,
+        files: RequestFiles | None = None,
         json: Any | None = None,
-        params: Mapping[str, PrimitiveData | Sequence[PrimitiveData]]
-        | None = None,
-        headers: Mapping[str, str] | None = None,
-        cookies: CookieType | None = None,
+        params: QueryParamTypes | None = None,
+        headers: HeaderTypes | None = None,
+        cookies: CookieTypes | None = None,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
         follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
-        timeout: float | UseClientDefault | None = USE_CLIENT_DEFAULT,
-        **kwargs: Any,
+        timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+        extensions: RequestExtensions | None = None,
     ) -> Response:
         """Send a request and set all handlers to listen to it.
 
-        Parameters are passed directly to `httpx.AsyncClient.send`.
+        Parameters are passed directly to `httpx.AsyncClient.request`.
 
         Requests will not be sent until the `before_send` method has exited on
         all handlers, and Responses will not be returned until the `listen`
@@ -401,13 +417,15 @@ class RequestManager(AsyncClient):
             url: The URL to send the request to
             content: The content to send with the request
             data: The form data to send with the request
+            files: The files to send with the request
             json: The JSON data to send with the request
             params: The query parameters to send with the request
             headers: The headers to send with the request
             cookies: The cookies to send with the request
+            auth: The authentication to use for the request
             follow_redirects: Whether to follow redirect responses
             timeout: Response timeout
-            **kwargs: Arbitrary keyword arguments.
+            extensions: Request extensions passed to the transport
 
         Return:
             The response to the dispatched request after handler interference."""
@@ -418,12 +436,15 @@ class RequestManager(AsyncClient):
             url,
             content=content,
             data=data,
+            files=files,
             json=json,
             params=params,
             headers=headers,
             cookies=cookies,
+            auth=auth,
             follow_redirects=follow_redirects,
             timeout=timeout,
+            extensions=extensions,
         )
 
         task = self._schedule_request(request, listen=True)
@@ -454,15 +475,13 @@ class RequestManager(AsyncClient):
             request.response.cancel()
             self._in_request.reset(token)
 
-    @override
-    async def send(
-        self, request: ScheduledRequest, **kwargs: Any
+    async def _send_scheduled(
+        self, request: ScheduledRequest
     ) -> Response | None:
         """Send a `ScheduledRequest` and set the response or error on it accordingly.
 
         Args:
             request: The request to send.
-            **kwargs: Arbitrary keyword arguments.
 
         Returns:
             The `httpx.Response` or `None` if an error occurred."""
@@ -481,8 +500,9 @@ class RequestManager(AsyncClient):
         response = None
         logger.debug("Sending request: %s", request.url)
         try:
-            response = await super().send(
+            response = await self.send(
                 request,
+                auth=request.auth,
                 follow_redirects=request.follow_redirects,
             )
             _ = response.raise_for_status()
@@ -508,12 +528,14 @@ class RequestManager(AsyncClient):
         self,
         *args: Any,
         follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
         **kwargs: Any,
     ) -> ScheduledRequest:
         """Build a `ScheduledRequest` from the arguments passed to `request`."""
         return ScheduledRequest._from_httpx_request(
             super().build_request(*args, **kwargs),
             follow_redirects=follow_redirects,
+            auth=auth,
         )
 
     @override

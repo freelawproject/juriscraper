@@ -1,5 +1,6 @@
 import re
 from datetime import datetime
+from typing import Never, TypedDict
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import (
@@ -14,12 +15,21 @@ from .utils import is_pdf, make_doc1_url, make_docs1_url
 logger = make_default_logger()
 
 
+class DownloadConfirmationPageData(TypedDict):
+    document_number: str | None
+    docket_number: str | None
+    cost: str | None
+    billable_pages: str | None
+    document_description: str | None
+    transaction_date: datetime | None
+
+
 class DownloadConfirmationPage(BaseReport):
     """An object for querying and parsing appellate PACER documents confirmation
     download page.
     """
 
-    def __init__(self, court_id, pacer_session=None):
+    def __init__(self, court_id: str, pacer_session=None):
         super().__init__(court_id, pacer_session)
 
         self.is_appellate = False
@@ -30,12 +40,13 @@ class DownloadConfirmationPage(BaseReport):
         ]:
             self.is_appellate = True
 
-    async def query(self, pacer_doc_id):
+    async def query(self, pacer_doc_id: str):
         """Query the "confirmation download page" endpoint and set the results
         to self.response.
 
         :param pacer_doc_id: The internal PACER document ID for the item.
-        :return: a request response object
+        :return None: Instead, sets self.response attribute and runs
+        self.parse()
         """
 
         assert self.session is not None, (
@@ -59,7 +70,7 @@ class DownloadConfirmationPage(BaseReport):
         self.parse()
 
     @property
-    def data(self):
+    def data(self) -> DownloadConfirmationPageData | dict[Never, Never]:
         """Get data back from the query for the matching document entry.
 
         :return: If lookup fails, an empty dict. Else, a dict containing the
@@ -225,8 +236,4 @@ class DownloadConfirmationPage(BaseReport):
             transaction_date_str = transaction_date_str.split("-")[-1]
 
         transaction_date_str = force_unicode(transaction_date_str)
-        transaction_date = convert_date_string(
-            transaction_date_str, datetime=True
-        )
-
-        return transaction_date
+        return convert_date_string(transaction_date_str, datetime=True)

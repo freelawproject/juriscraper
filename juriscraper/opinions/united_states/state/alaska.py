@@ -20,12 +20,18 @@ from datetime import date, timedelta
 from html import unescape
 from urllib.parse import urlencode, urljoin
 
+import httpx
 from lxml import html
 from typing_extensions import override
 
-from juriscraper.AbstractSite import logger
+from juriscraper.AbstractSite import (
+    MissingRequestResponseException,
+    UnexpectedRequestResponseException,
+    logger,
+)
 from juriscraper.lib.exceptions import InvalidDocumentError
 from juriscraper.lib.string_utils import titlecase
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
@@ -317,6 +323,10 @@ class Site(OpinionSiteLinear):
 
         self.url = self._build_search_url()
         await self._request_url_get(self.url)
+        if self.request["response"] is None:
+            raise MissingRequestResponseException
+        if not isinstance(self.request["response"], httpx.Response):
+            raise UnexpectedRequestResponseException
         if "click here to continue" in self.request["response"].text.lower():
             self.url = self._follow_interstitial(self.request["response"].text)
             await self._request_url_get(self.url)
@@ -345,13 +355,14 @@ class Site(OpinionSiteLinear):
         )
         return links[0] if links else None
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract the lower court (and its judge) from the opinion text.
 
         :param scraped_text: The text to extract from.
         :return: A dictionary with the metadata.
         """
-        metadata = {}
+        metadata: ExtractedMetaData = {}
 
         lower_court_str = ""
         if match := self.lower_court_regex.search(scraped_text):

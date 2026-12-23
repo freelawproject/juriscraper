@@ -8,6 +8,7 @@ from typing_extensions import override
 
 from juriscraper.AbstractSite import logger
 from juriscraper.lib.exceptions import InvalidDocumentError
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
@@ -21,7 +22,7 @@ class Site(OpinionSiteLinear):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
         self.url = f"{self.base_url}/getDailyOrders"
-        self.expected_content_types = None
+        self.expected_content_types = []
         self.should_have_results = True
 
     @override
@@ -77,13 +78,14 @@ class Site(OpinionSiteLinear):
                 }
             )
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract citation, and OriginatingCourtInformation from text
 
         :param scraped_text: Text of scraped content
         :return: date filed
         """
-        result = {}
+        result: ExtractedMetaData = {}
         first_text = scraped_text[:400]
         if match := re.search(self.cite_regex, first_text):
             result["Citation"] = match.group(0)

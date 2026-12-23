@@ -78,10 +78,9 @@ def titlecase(text: str, DEBUG: bool = False) -> str:
                         print(f"  UC_INITIALS match for: {word}")
                     tc_line.append(word)
                     continue
-                else:
-                    if DEBUG:
-                        print(f"  Not initials. Lowercasing: {word}")
-                    word = word.lower()
+                if DEBUG:
+                    print(f"  Not initials. Lowercasing: {word}")
+                word = word.lower()
 
             if APOS_SECOND.match(word):
                 # O'Reiley, L'Oreal, D'Angelo
@@ -170,9 +169,7 @@ def titlecase(text: str, DEBUG: bool = False) -> str:
                 )
                 continue
 
-            hyphenated = []
-            for item in word.split("-"):
-                hyphenated.append(_uppercase_word(item))
+            hyphenated = [_uppercase_word(item) for item in word.split("-")]
             tc_line.append("-".join(hyphenated))
 
         result = " ".join(tc_line)
@@ -192,9 +189,7 @@ def titlecase(text: str, DEBUG: bool = False) -> str:
         text = "\n".join(processed)
 
     # replace V. with v.
-    text = re.sub(re.compile(r"\WV\.\W"), " v. ", text)
-
-    return text
+    return re.sub(re.compile(r"\WV\.\W"), " v. ", text)
 
 
 def _uppercase_word(word: str) -> str:
@@ -236,12 +231,9 @@ def fix_camel_case(s: str) -> str:
                     s_out += s[i]
             elif s[i - 1].islower() and s[i].isupper():
                 # A pattern like 'McLaughlin'
-                try:
-                    mac_or_mc = (s[i - 2] == "a" and s[i - 3] == "M") or s[
-                        i - 2
-                    ] == "M"
-                except KeyError:
-                    s_out += f" {s[i]}"
+                mac_or_mc = (s[i - 2] == "a" and s[i - 3] == "M") or s[
+                    i - 2
+                ] == "M"
                 if s[i - 1] == "c" and mac_or_mc:
                     s_out += s[i]
                 else:
@@ -290,7 +282,7 @@ BW = (
 BAD_WORDS = re.compile(r"^(%s)(,|\.)?$" % BW, re.I)
 
 
-def harmonize(text) -> str:
+def harmonize(text: str) -> str:
     """Fixes case names so they are cleaner.
 
     Using a bunch of regex's, this function cleans up common data problems in
@@ -314,9 +306,9 @@ def harmonize(text) -> str:
     text = re.sub(r"\sv\.?\s", " v. ", text)
 
     # Remove the BAD_WORDS.
-    text = text.split()
+    split_text = text.split()
     cleaned_text = []
-    for word in text:
+    for word in split_text:
         word = re.sub(BAD_WORDS, "", word)
         cleaned_text.append(word)
     text = " ".join(cleaned_text)
@@ -343,13 +335,13 @@ def harmonize(text) -> str:
     result = re.sub(ET_AL, "", result)
 
     # Fix the No. and Nos.
-    if result.startswith("No.") or result.startswith("Nos."):
+    if result.startswith(("No.", "Nos.")):
         result = re.sub(r"^Nos?\.\s+", "", result)
 
     return clean_string(result)
 
 
-def clean_string(s) -> str:
+def clean_string(s: str) -> str:
     """Clean up strings.
 
     Accomplishes the following:
@@ -392,9 +384,9 @@ def clean_string(s) -> str:
     bad_endings = re.compile(r"%s$" % bad_punctuation)
     bad_beginnings = re.compile(r"^%s" % bad_punctuation)
 
-    s = s.split(" v. ")
+    sp = s.split(" v. ")
     cleaned_string = []
-    for frag in s:
+    for frag in sp:
         frag = re.sub(bad_endings, "", frag)
         frag = re.sub(bad_beginnings, "", frag)
         cleaned_string.append(frag)
@@ -404,64 +396,29 @@ def clean_string(s) -> str:
     s = " ".join(s.split())
 
     # Convert non-breaking spaces to regular spaces
-    s = s.replace("\u00a0", " ")
-
-    return s
+    return s.replace("\u00a0", " ")
 
 
 def force_unicode(
-    s, encoding="utf-8", strings_only=False, errors="strict"
+    s: object,
+    encoding: str = "utf-8",
+    errors: str = "strict",
 ) -> str:
-    # Borrows heavily from django.utils.encoding.force_unicode.
-    # This should be applied to *input* not *output*!
-    # Handle the common case first, saves 30-40% in performance when s
-    # is an instance of unicode. This function gets called often in that
-    # setting.
+    """Convert any object to a string, decoding it if it is bytes.
+
+    :param s: The object to convert.
+    :param encoding: The encoding to decode bytes with.
+    :param errors: The error handling scheme to decode bytes with, as
+    defined by `bytes.decode`.
+    :return: The object as a string.
+    """
+    if s is None:
+        raise TypeError("None is not unicode")
     if isinstance(s, str):
         return s
-    try:
-        if not isinstance(s, str):
-            if hasattr(s, "__unicode__"):
-                s = str(s)
-            else:
-                try:
-                    s = str(str(s), encoding, errors)
-                except UnicodeEncodeError:
-                    if not isinstance(s, Exception):
-                        raise
-                    # If we get to here, the caller has passed in an Exception
-                    # subclass populated with non-ASCII data without special
-                    # handling to display as a string. We need to handle this
-                    # without raising a further exception. We do an
-                    # approximation to what the Exception's standard str()
-                    # output should be.
-                    s = " ".join(
-                        [
-                            force_unicode(arg, encoding, strings_only, errors)
-                            for arg in s
-                        ]
-                    )
-        elif not isinstance(s, str):
-            # Note: We use .decode() here, instead of unicode(s, encoding,
-            # errors), so that if s is a SafeString, it ends up being a
-            # SafeUnicode at the end.
-            s = s.decode(encoding, errors)
-    except UnicodeDecodeError:
-        if not isinstance(s, Exception):
-            raise
-        else:
-            # If we get to here, the caller has passed in an Exception
-            # subclass populated with non-ASCII bytestring data without a
-            # working unicode method. Try to handle this without raising a
-            # further exception by individually forcing the exception args
-            # to unicode.
-            s = " ".join(
-                [
-                    force_unicode(arg, encoding, strings_only, errors)
-                    for arg in s
-                ]
-            )
-    return s
+    if isinstance(s, bytes):
+        return s.decode(encoding, errors)
+    return str(s)
 
 
 def trunc(s: str, length: int, ellipsis: str | None = None) -> str:
@@ -481,18 +438,17 @@ def trunc(s: str, length: int, ellipsis: str | None = None) -> str:
     if len(s) <= length:
         # Do not ellipsize if the item is not truncated.
         return s
-    else:
-        # find the rightmost space using a zero-indexed (+1) length minus the
-        # length of the ellipsis.
-        rightmost_space_index = length - ellipsis_length + 1
-        end = s.rfind(" ", 0, rightmost_space_index)
-        if end == -1:
-            # no spaces found, just use max position
-            end = length - ellipsis_length
-        s = s[0:end]
-        if ellipsis:
-            s = f"{s}{ellipsis}"
-        return s
+    # find the rightmost space using a zero-indexed (+1) length minus the
+    # length of the ellipsis.
+    rightmost_space_index = length - ellipsis_length + 1
+    end = s.rfind(" ", 0, rightmost_space_index)
+    if end == -1:
+        # no spaces found, just use max position
+        end = length - ellipsis_length
+    s = s[0:end]
+    if ellipsis:
+        s = f"{s}{ellipsis}"
+    return s
 
 
 @overload
@@ -528,8 +484,7 @@ def convert_date_string(
     dt = parser.parse(date_string, fuzzy=fuzzy)
     if datetime:
         return dt
-    else:
-        return dt.date()
+    return dt.date()
 
 
 def split_date_range_string(date_range_string: str) -> date:
@@ -733,9 +688,11 @@ class CaseNameTweaker:
         # Add variations with punctuation
         punctuation_bad_words = []
         for word in bad_words:
-            for punctuation in string.punctuation:
-                if not word.endswith(punctuation):
-                    punctuation_bad_words.append(f"{word}{punctuation}")
+            punctuation_bad_words.extend(
+                f"{word}{punctuation}"
+                for punctuation in string.punctuation
+                if not word.endswith(punctuation)
+            )
         bad_words = bad_words + punctuation_bad_words
 
         bad_words = [s.lower() for s in bad_words]
@@ -768,18 +725,17 @@ class CaseNameTweaker:
             if len(parts[0]) <= 3:
                 # Good length for a shortened case name.
                 return s
-            else:
-                # Too long; too weird. Punt.
-                return ""
+            # Too long; too weird. Punt.
+            return ""
 
-        elif len(parts) == 2:
+        if len(parts) == 2:
             # X v. Y --> [['X'], ['Y']]
             # X Y Z v. A B --> [['X', 'Y', 'Z'], ['A', 'B']]
             if len(parts[0]) == 1:
                 if parts[0][0].lower() not in self.bad_words:
                     # Simple case: Langley v. Google
                     return parts[0][0]
-                elif (
+                if (
                     len(parts[1]) == 1
                     # Plaintiff was a bad_word. Try the defendant.
                     # Dallas v. Lissner
@@ -838,7 +794,7 @@ def size_string_to_bytes(size: str) -> int:
     n_bytes = float(size_group)
     units = {"B": 1, "KB": 10**3, "MB": 10**6, "GB": 10**9, "TB": 10**12}
     size_unit = units.get(size_unit_group, 0)
-    return int(round(n_bytes * size_unit))
+    return round(n_bytes * size_unit)
 
 
 def clean_url(url: str) -> str:

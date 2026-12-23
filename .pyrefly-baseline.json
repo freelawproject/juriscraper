@@ -1,12 +1,6 @@
 {
+  "min_severity": "warn",
   "errors": [
-    {
-      "column": 30,
-      "path": "juriscraper/AbstractSite.py",
-      "name": "unknown-attribute-type",
-      "concise_description": "This expression is implicitly inferred to be `Any`. Please provide an explicit type annotation.",
-      "severity": "error"
-    },
     {
       "column": 33,
       "path": "juriscraper/AbstractSite.py",
@@ -33,209 +27,6 @@
       "path": "juriscraper/AbstractSite.py",
       "name": "bad-argument-type",
       "concise_description": "Argument `Unknown | None` is not assignable to parameter `gap` with type `int` in function `juriscraper.lib.date_utils.make_date_range_tuples`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 18,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `group`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_VT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 11,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "deprecated",
-      "concise_description": "`datetime.datetime.utcnow` is deprecated",
-      "severity": "warn"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 39,
-      "path": "juriscraper/lib/auth_utils.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/date_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/lib/email_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `Message` has no attribute `decode`",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/exceptions.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_KT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/exceptions.py",
-      "name": "implicit-any-type-argument",
-      "concise_description": "Cannot determine the type parameter `_VT` for generic class `dict[_KT, _VT]`",
-      "severity": "error"
-    },
-    {
-      "column": 12,
-      "path": "juriscraper/lib/html_utils.py",
-      "name": "no-any-return-implicit",
-      "concise_description": "Returning implicit Any from function declared to return \"bool\"",
-      "severity": "error"
-    },
-    {
-      "column": 32,
-      "path": "juriscraper/lib/html_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `findall`",
-      "severity": "error"
-    },
-    {
-      "column": 57,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `encode`",
-      "severity": "error"
-    },
-    {
-      "column": 51,
-      "path": "juriscraper/lib/microservices_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str | None` is not assignable to parameter `url` with type `URL | str` in function `httpx._client.AsyncClient.get`",
-      "severity": "error"
-    },
-    {
-      "column": 26,
-      "path": "juriscraper/lib/network_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `AsyncClient` has no attribute `acms_user_data`",
-      "severity": "error"
-    },
-    {
-      "column": 32,
-      "path": "juriscraper/lib/network_utils.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `AsyncClient` has no attribute `acms_user_data`",
-      "severity": "error"
-    },
-    {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unbound-name",
-      "concise_description": "`mac_or_mc` may be uninitialized",
-      "severity": "error"
-    },
-    {
-      "column": 28,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `str()` call; argument is already of type `str`",
-      "severity": "warn"
-    },
-    {
-      "column": 29,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str` is not assignable to parameter `object` with type `Buffer` in function `str.__new__`",
-      "severity": "error"
-    },
-    {
-      "column": 40,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 32,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "not-iterable",
-      "concise_description": "Type `Exception` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/lib/string_utils.py",
-      "name": "unnecessary-type-conversion",
-      "concise_description": "Unnecessary `int()` call; argument is already of type `int`",
-      "severity": "warn"
-    },
-    {
-      "column": 25,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `_content` with type `bytes`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-assignment",
-      "concise_description": "`Unknown | None` is not assignable to attribute `headers` with type `Headers`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/lib/test_utils.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `value` with type `Request` in function `httpx._models.Response.request`",
       "severity": "error"
     },
     {
@@ -281,10 +72,10 @@
       "severity": "error"
     },
     {
-      "column": 44,
+      "column": 28,
       "path": "juriscraper/opinions/united_states/administrative_agency/bva.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `Site` has no attribute `mock_url`",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Path` is not assignable to parameter `media_root` with type `str` in function `juriscraper.AbstractSite.AbstractSite.download_content`",
       "severity": "error"
     },
     {
@@ -295,15 +86,15 @@
       "severity": "error"
     },
     {
-      "column": 23,
-      "path": "juriscraper/opinions/united_states/administrative_agency/mspb_p.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `Site` has no attribute `mock_url`",
+      "column": 22,
+      "path": "juriscraper/opinions/united_states/administrative_agency/bva.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
       "severity": "error"
     },
     {
       "column": 20,
-      "path": "juriscraper/opinions/united_states/administrative_agency/mspb_p.py",
+      "path": "juriscraper/opinions/united_states/administrative_agency/bva.py",
       "name": "unsupported-operation",
       "concise_description": "`None` is not subscriptable",
       "severity": "error"
@@ -327,6 +118,41 @@
       "path": "juriscraper/opinions/united_states/administrative_agency/ttab.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `get`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states/attorney_general/calag.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states/attorney_general/mdag.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states/attorney_general/nyag.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states/attorney_general/oklaag.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "juriscraper/opinions/united_states/attorney_general/texag.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
     },
     {
@@ -393,13 +219,6 @@
       "severity": "error"
     },
     {
-      "column": 33,
-      "path": "juriscraper/opinions/united_states/federal_appellate/ca7.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `content`",
-      "severity": "error"
-    },
-    {
       "column": 21,
       "path": "juriscraper/opinions/united_states/federal_appellate/ca8.py",
       "name": "missing-attribute",
@@ -425,13 +244,6 @@
       "path": "juriscraper/opinions/united_states/federal_appellate/cadc.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 33,
-      "path": "juriscraper/opinions/united_states/federal_appellate/cafc.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `content`",
       "severity": "error"
     },
     {
@@ -694,13 +506,6 @@
       "severity": "error"
     },
     {
-      "column": 21,
-      "path": "juriscraper/opinions/united_states/state/arizctapp_div_2.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 16,
       "path": "juriscraper/opinions/united_states/state/ark.py",
       "name": "missing-attribute",
@@ -722,13 +527,6 @@
       "severity": "error"
     },
     {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/calag.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 23,
       "path": "juriscraper/opinions/united_states/state/colo.py",
       "name": "unsupported-operation",
@@ -747,13 +545,6 @@
       "path": "juriscraper/opinions/united_states/state/colo.py",
       "name": "unsupported-operation",
       "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 31,
-      "path": "juriscraper/opinions/united_states/state/colo.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `json`",
       "severity": "error"
     },
     {
@@ -824,13 +615,6 @@
       "path": "juriscraper/opinions/united_states/state/conn.py",
       "name": "unbound-name",
       "concise_description": "`date_filed` may be uninitialized",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/dc.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
     },
     {
@@ -932,13 +716,6 @@
       "severity": "error"
     },
     {
-      "column": 36,
-      "path": "juriscraper/opinions/united_states/state/la.py",
-      "name": "bad-assignment",
-      "concise_description": "`Response` is not assignable to dict key `response` with type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None`",
-      "severity": "error"
-    },
-    {
       "column": 21,
       "path": "juriscraper/opinions/united_states/state/lactapp_1.py",
       "name": "unsupported-operation",
@@ -946,17 +723,10 @@
       "severity": "error"
     },
     {
-      "column": 16,
+      "column": 13,
       "path": "juriscraper/opinions/united_states/state/lactapp_3.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/lactapp_3.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `date_list` with type `list[tuple[Unknown]] | list[Unknown]` in function `juriscraper.lib.date_utils.unique_year_month`",
       "severity": "error"
     },
     {
@@ -1101,13 +871,6 @@
     },
     {
       "column": 20,
-      "path": "juriscraper/opinions/united_states/state/mdag.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 20,
       "path": "juriscraper/opinions/united_states/state/me.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
@@ -1139,13 +902,6 @@
       "path": "juriscraper/opinions/united_states/state/michctapp.py",
       "name": "unsupported-operation",
       "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/michctapp.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `json`",
       "severity": "error"
     },
     {
@@ -1181,34 +937,6 @@
       "path": "juriscraper/opinions/united_states/state/mont.py",
       "name": "not-iterable",
       "concise_description": "Type `None` is not iterable",
-      "severity": "error"
-    },
-    {
-      "column": 30,
-      "path": "juriscraper/opinions/united_states/state/mont.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['Docket'], dict[@_, @_])",
-      "severity": "error"
-    },
-    {
-      "column": 34,
-      "path": "juriscraper/opinions/united_states/state/mont.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['OriginatingCourtInformation'], dict[@_, @_])",
-      "severity": "error"
-    },
-    {
-      "column": 34,
-      "path": "juriscraper/opinions/united_states/state/mont.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['OriginatingCourtInformation'], dict[@_, @_])",
-      "severity": "error"
-    },
-    {
-      "column": 30,
-      "path": "juriscraper/opinions/united_states/state/mont.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['Docket'], dict[@_, @_])",
       "severity": "error"
     },
     {
@@ -1265,55 +993,6 @@
       "path": "juriscraper/opinions/united_states/state/nd.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.update` called with arguments: (dict[str, dict[@_, @_]])",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 28,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "no-matching-overload",
-      "concise_description": "No matching overload found for function `typing.MutableMapping.update` called with arguments: (dict[str, dict[@_, @_]])",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/opinions/united_states/state/nd.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
       "severity": "error"
     },
     {
@@ -1422,13 +1101,6 @@
       "severity": "warn"
     },
     {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/nyag.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 17,
       "path": "juriscraper/opinions/united_states/state/nytrial.py",
       "name": "missing-attribute",
@@ -1513,31 +1185,10 @@
       "severity": "error"
     },
     {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/oklaag.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 33,
       "path": "juriscraper/opinions/united_states/state/or.py",
       "name": "unsupported-operation",
       "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/opinions/united_states/state/or.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `json`",
-      "severity": "error"
-    },
-    {
-      "column": 34,
-      "path": "juriscraper/opinions/united_states/state/or.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `dict[str, dict[str, str]]`",
       "severity": "error"
     },
     {
@@ -1566,13 +1217,6 @@
       "path": "juriscraper/opinions/united_states/state/ri.py",
       "name": "bad-argument-type",
       "concise_description": "Argument `Unknown | None` is not assignable to parameter `doc` with type `HtmlElement | _ElementTree[HtmlElement]` in function `lxml.html._funcs.tostring`",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/opinions/united_states/state/ri.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `json`",
       "severity": "error"
     },
     {
@@ -1674,13 +1318,6 @@
       "severity": "error"
     },
     {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/state/texag.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
-      "severity": "error"
-    },
-    {
       "column": 23,
       "path": "juriscraper/opinions/united_states/state/texapp.py",
       "name": "missing-attribute",
@@ -1772,34 +1409,6 @@
       "severity": "error"
     },
     {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/state/vt.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/state/vt.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/state/vt.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
-      "column": 17,
-      "path": "juriscraper/opinions/united_states/state/vt.py",
-      "name": "unsupported-operation",
-      "concise_description": "Cannot set item in `str`",
-      "severity": "error"
-    },
-    {
       "column": 20,
       "path": "juriscraper/opinions/united_states/state/wash.py",
       "name": "missing-attribute",
@@ -1877,6 +1486,13 @@
       "severity": "error"
     },
     {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states/territories/guam.py",
+      "name": "not-iterable",
+      "concise_description": "Type `None` is not iterable",
+      "severity": "error"
+    },
+    {
       "column": 18,
       "path": "juriscraper/opinions/united_states/territories/nmariana.py",
       "name": "missing-attribute",
@@ -1898,10 +1514,24 @@
       "severity": "error"
     },
     {
+      "column": 58,
+      "path": "juriscraper/opinions/united_states/territories/prapp.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `date` is not assignable to parameter `datetime_obj` with type `datetime` in function `Site.format_spanish_month_year`",
+      "severity": "error"
+    },
+    {
       "column": 21,
       "path": "juriscraper/opinions/united_states/territories/prsupreme.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "juriscraper/opinions/united_states/territories/prsupreme.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `date_string` with type `str` in function `datetime.datetime.strptime`",
       "severity": "error"
     },
     {
@@ -1961,10 +1591,59 @@
       "severity": "error"
     },
     {
-      "column": 33,
-      "path": "juriscraper/oral_args/united_states/federal_appellate/ca1.py",
+      "column": 21,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
       "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `content`",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "juriscraper/oral_args/oral_argument_template.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_links`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 41,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 45,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca10.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `html` with type `HtmlElement` in function `juriscraper.lib.html_utils.get_table_column_text`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca11.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
     },
     {
@@ -1977,6 +1656,20 @@
     {
       "column": 20,
       "path": "juriscraper/oral_args/united_states/federal_appellate/ca3.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca4.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca4.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
@@ -1996,10 +1689,52 @@
       "severity": "error"
     },
     {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 49,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca7.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
       "column": 15,
       "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
       "name": "bad-override",
       "concise_description": "Class member `Site._download` overrides parent class `OralArgumentSiteLinear` in an inconsistent manner",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `URL | str` in function `httpx._client.AsyncClient.post`",
+      "severity": "error"
+    },
+    {
+      "column": 51,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/ca9.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str` is not assignable to parameter `data` with type `Mapping[str, Any] | None` in function `httpx._client.AsyncClient.post`",
       "severity": "error"
     },
     {
@@ -2024,15 +1759,50 @@
       "severity": "error"
     },
     {
-      "column": 20,
+      "column": 35,
       "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of type `AsyncClient | dict[Unknown, Unknown] | dict[str, str] | None` has no attribute `json`",
+      "name": "bad-specialization",
+      "concise_description": "`Unknown | None` is not assignable to any of constraints `str`, `bytes` of type variable `AnyStr`",
       "severity": "error"
     },
     {
       "column": 21,
       "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 58,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/cafc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `strftime`",
+      "severity": "error"
+    },
+    {
+      "column": 52,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 41,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/oral_args/united_states/federal_appellate/scotus.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
@@ -2059,13 +1829,6 @@
       "severity": "error"
     },
     {
-      "column": 41,
-      "path": "juriscraper/pacer/acms_attachment_page.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `session` with type `AsyncClient` in function `juriscraper.lib.network_utils.AcmsApiClient.__init__`",
-      "severity": "error"
-    },
-    {
       "column": 15,
       "path": "juriscraper/pacer/acms_attachment_page.py",
       "name": "bad-override",
@@ -2073,45 +1836,10 @@
       "severity": "error"
     },
     {
-      "column": 16,
-      "path": "juriscraper/pacer/acms_attachment_page.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `acms_user_data`",
-      "severity": "error"
-    },
-    {
-      "column": 19,
-      "path": "juriscraper/pacer/acms_attachment_page.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `get_acms_auth_object`",
-      "severity": "error"
-    },
-    {
-      "column": 41,
-      "path": "juriscraper/pacer/acms_docket.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `session` with type `AsyncClient` in function `juriscraper.lib.network_utils.AcmsApiClient.__init__`",
-      "severity": "error"
-    },
-    {
       "column": 15,
       "path": "juriscraper/pacer/acms_docket.py",
       "name": "bad-override",
       "concise_description": "Class member `ACMSDocketReport.query` overrides parent class `AppellateDocketReport` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 23,
-      "path": "juriscraper/pacer/acms_docket.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
-      "severity": "error"
-    },
-    {
-      "column": 24,
-      "path": "juriscraper/pacer/acms_docket.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
       "severity": "error"
     },
     {
@@ -2126,20 +1854,6 @@
       "path": "juriscraper/pacer/acms_docket.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `str` has no attribute `get`",
-      "severity": "error"
-    },
-    {
-      "column": 28,
-      "path": "juriscraper/pacer/acms_docket.py",
-      "name": "redundant-condition",
-      "concise_description": "String literal used as condition. It's equivalent to `True`",
-      "severity": "warn"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/pacer/acms_docket.py",
-      "name": "unsupported-operation",
-      "concise_description": "`None` is not subscriptable",
       "severity": "error"
     },
     {
@@ -2297,13 +2011,6 @@
       "severity": "error"
     },
     {
-      "column": 30,
-      "path": "juriscraper/pacer/attachment_page.py",
-      "name": "unknown-attribute-type",
-      "concise_description": "This expression is implicitly inferred to be `Any`. Please provide an explicit type annotation.",
-      "severity": "error"
-    },
-    {
       "column": 15,
       "path": "juriscraper/pacer/attachment_page.py",
       "name": "bad-override",
@@ -2409,13 +2116,6 @@
       "severity": "error"
     },
     {
-      "column": 21,
-      "path": "juriscraper/pacer/case_query_advanced.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `list[str]` is not assignable to parameter `potential_docket_numbers` with type `list[_ElementUnicodeResult]` in function `juriscraper.pacer.docket_report.BaseDocketReport._parse_docket_number_strs`",
-      "severity": "error"
-    },
-    {
       "column": 15,
       "path": "juriscraper/pacer/case_query_advanced.py",
       "name": "bad-override",
@@ -2444,6 +2144,13 @@
       "severity": "error"
     },
     {
+      "column": 44,
+      "path": "juriscraper/pacer/claims_activity.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `date | list[dict[str, str]] | str | None` is not assignable to parameter `text` with type `str` in function `juriscraper.lib.string_utils.harmonize`",
+      "severity": "error"
+    },
+    {
       "column": 43,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
@@ -2454,42 +2161,49 @@
       "column": 21,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_pacer_claim_id_from_claim_url`",
+      "concise_description": "Argument `Any | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_pacer_claim_id_from_claim_url`",
       "severity": "error"
     },
     {
       "column": 21,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_number_from_claim_url`",
+      "concise_description": "Argument `Any | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_number_from_claim_url`",
       "severity": "error"
     },
     {
       "column": 21,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_pacer_claim_id_from_claim_url`",
+      "concise_description": "Argument `Any | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_pacer_claim_id_from_claim_url`",
       "severity": "error"
     },
     {
       "column": 58,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_number_from_claim_url`",
+      "concise_description": "Argument `Any | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_number_from_claim_url`",
       "severity": "error"
     },
     {
       "column": 59,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-argument-type",
-      "concise_description": "Argument `Unknown | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_doc_seq_from_claim_url`",
+      "concise_description": "Argument `Any | None` is not assignable to parameter `url` with type `str` in function `ClaimsActivity.get_claim_doc_seq_from_claim_url`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "juriscraper/pacer/claims_activity.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `dict[str, str | None]`",
       "severity": "error"
     },
     {
       "column": 16,
       "path": "juriscraper/pacer/claims_activity.py",
       "name": "bad-return",
-      "concise_description": "Returned type `dict[str, str | Any | None]` is not assignable to declared return type `dict[str, list[dict[str, str]] | str]`",
+      "concise_description": "Returned type `dict[str, str | None]` is not assignable to declared return type `dict[str, list[dict[str, str]] | str]`",
       "severity": "error"
     },
     {
@@ -2577,13 +2291,6 @@
       "severity": "error"
     },
     {
-      "column": 25,
-      "path": "juriscraper/pacer/docket_report.py",
-      "name": "unknown-attribute-type",
-      "concise_description": "This expression is implicitly inferred to be `Any`. Please provide an explicit type annotation.",
-      "severity": "error"
-    },
-    {
       "column": 21,
       "path": "juriscraper/pacer/docket_report.py",
       "name": "missing-attribute",
@@ -2661,7 +2368,7 @@
       "severity": "error"
     },
     {
-      "column": 33,
+      "column": 16,
       "path": "juriscraper/pacer/docket_report.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
@@ -2675,11 +2382,11 @@
       "severity": "error"
     },
     {
-      "column": 41,
+      "column": 9,
       "path": "juriscraper/pacer/docket_report.py",
-      "name": "bad-assignment",
-      "concise_description": "`bool` is not assignable to attribute `_is_adversary_proceeding` with type `Never`",
-      "severity": "error"
+      "name": "attribute-assign-on-never",
+      "concise_description": "Assigning to attribute `_is_adversary_proceeding` on an object with type `Never`",
+      "severity": "warn"
     },
     {
       "column": 15,
@@ -2731,7 +2438,7 @@
       "severity": "error"
     },
     {
-      "column": 26,
+      "column": 22,
       "path": "juriscraper/pacer/docket_report.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
@@ -2892,6 +2599,13 @@
       "severity": "error"
     },
     {
+      "column": 31,
+      "path": "juriscraper/pacer/email.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str | None` is not assignable to parameter `docket_number` with type `str` in function `create_docket_entry`",
+      "severity": "error"
+    },
+    {
       "column": 43,
       "path": "juriscraper/pacer/email.py",
       "name": "bad-argument-type",
@@ -2899,10 +2613,17 @@
       "severity": "error"
     },
     {
-      "column": 50,
+      "column": 47,
       "path": "juriscraper/pacer/email.py",
       "name": "bad-argument-type",
       "concise_description": "Argument `Unknown | None` is not assignable to parameter `current_node` with type `HtmlElement` in function `NotificationEmail._get_case_name`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/pacer/email.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str | None` is not assignable to parameter `docket_number` with type `str` in function `create_docket_entry`",
       "severity": "error"
     },
     {
@@ -2913,17 +2634,10 @@
       "severity": "error"
     },
     {
-      "column": 53,
+      "column": 35,
       "path": "juriscraper/pacer/email.py",
-      "name": "bad-typed-dict-key",
-      "concise_description": "TypedDict `DocketEntryType` does not have key `short_description`",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-return",
-      "concise_description": "Returned type `list[dict[str, list[DocketEntryType] | str | None]]` is not assignable to declared return type `list[DocketType]`",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str | None` is not assignable to parameter `docket_number` with type `str` in function `create_docket_entry`",
       "severity": "error"
     },
     {
@@ -2969,52 +2683,10 @@
       "severity": "error"
     },
     {
-      "column": 21,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-assignment",
-      "concise_description": "`str | None` is not assignable to dict key `pacer_doc_id` with type `None`",
-      "severity": "error"
-    },
-    {
-      "column": 21,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-assignment",
-      "concise_description": "`str | None` is not assignable to dict key `pacer_magic_num` with type `None`",
-      "severity": "error"
-    },
-    {
       "column": 39,
       "path": "juriscraper/pacer/email.py",
       "name": "bad-argument-type",
       "concise_description": "Argument `Unknown | None` is not assignable to parameter `appellate` with type `bool` in function `juriscraper.pacer.utils.get_pacer_magic_num_from_doc1_url`",
-      "severity": "error"
-    },
-    {
-      "column": 25,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-assignment",
-      "concise_description": "`str | Any | None` is not assignable to dict key `pacer_case_id` with type `None`",
-      "severity": "error"
-    },
-    {
-      "column": 25,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-assignment",
-      "concise_description": "`str | Any | None` is not assignable to dict key `pacer_seq_no` with type `None`",
-      "severity": "error"
-    },
-    {
-      "column": 47,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-assignment",
-      "concise_description": "`str | None` is not assignable to dict key `pacer_case_id` with type `None`",
-      "severity": "error"
-    },
-    {
-      "column": 20,
-      "path": "juriscraper/pacer/email.py",
-      "name": "bad-return",
-      "concise_description": "Returned type `list[dict[str, date | str | Unknown | None]]` is not assignable to declared return type `list[DocketEntryType]`",
       "severity": "error"
     },
     {
@@ -3029,6 +2701,13 @@
       "path": "juriscraper/pacer/email.py",
       "name": "bad-return",
       "concise_description": "Returned type `tuple[str | Any, ...] | None` is not assignable to declared return type `tuple[str | None, str] | None`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "juriscraper/pacer/email.py",
+      "name": "unbound-name",
+      "concise_description": "`subject_split_case_name` may be uninitialized",
       "severity": "error"
     },
     {
@@ -3207,13 +2886,6 @@
       "severity": "error"
     },
     {
-      "column": 21,
-      "path": "juriscraper/pacer/hidden_api.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `json`",
-      "severity": "error"
-    },
-    {
       "column": 9,
       "path": "juriscraper/pacer/internet_archive.py",
       "name": "missing-attribute",
@@ -3291,17 +2963,17 @@
       "severity": "error"
     },
     {
-      "column": 25,
-      "path": "juriscraper/pacer/reports.py",
-      "name": "unknown-attribute-type",
-      "concise_description": "This expression is implicitly inferred to be `Any`. Please provide an explicit type annotation.",
-      "severity": "error"
-    },
-    {
       "column": 9,
       "path": "juriscraper/pacer/reports.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `raise_for_status`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/pacer/reports.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `request` with type `Response` in function `juriscraper.lib.html_utils.set_response_encoding`",
       "severity": "error"
     },
     {
@@ -3323,34 +2995,6 @@
       "path": "juriscraper/pacer/reports.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `post`",
-      "severity": "error"
-    },
-    {
-      "column": 17,
-      "path": "juriscraper/pacer/reports.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `str | None` is not assignable to parameter `pacer_case_id` with type `str` in function `BaseReport._query_pdf_download`",
-      "severity": "error"
-    },
-    {
-      "column": 17,
-      "path": "juriscraper/pacer/reports.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `int | None` is not assignable to parameter `pacer_doc_id` with type `str` in function `BaseReport._query_pdf_download`",
-      "severity": "error"
-    },
-    {
-      "column": 27,
-      "path": "juriscraper/pacer/reports.py",
-      "name": "bad-argument-type",
-      "concise_description": "Argument `int | None` is not assignable to parameter `pacer_doc_id` with type `str` in function `BaseReport._query_pdf_download`",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/pacer/reports.py",
-      "name": "unsupported-operation",
-      "concise_description": "`in` is not supported between `Literal['You do not have permission to view this document.']` and `bytes`",
       "severity": "error"
     },
     {
@@ -3445,108 +3089,24 @@
       "severity": "error"
     },
     {
-      "column": 37,
-      "path": "juriscraper/scotus/scotus_docket_report.py",
+      "column": 20,
+      "path": "juriscraper/scotus/_scotus_docket_report_parsing.py",
       "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `groups`",
-      "severity": "error"
-    },
-    {
-      "column": 35,
-      "path": "juriscraper/scotus/scotus_docket_report.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `groups`",
-      "severity": "error"
-    },
-    {
-      "column": 9,
-      "path": "juriscraper/scotus/scotus_docket_report_htm.py",
-      "name": "bad-override",
-      "concise_description": "Class member `SCOTUSDocketReportHTM._build_docket_entry` overrides parent class `SCOTUSDocketReportHTML` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/state/RequestManager.py",
-      "name": "bad-override",
-      "concise_description": "Class member `RequestManager.request` overrides parent class `AsyncClient` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/state/RequestManager.py",
-      "name": "bad-override",
-      "concise_description": "Class member `RequestManager.send` overrides parent class `AsyncClient` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 13,
-      "path": "juriscraper/state/florida/cases.py",
-      "name": "unknown-variable-type",
-      "concise_description": "The type of `parts` is unknown; it is inferred as an implicit `Any`",
-      "severity": "error"
-    },
-    {
-      "column": 15,
-      "path": "juriscraper/state/florida/cases.py",
-      "name": "unknown-argument-type",
-      "concise_description": "The type of this argument is unknown",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/state/florida/docket_entries.py",
-      "name": "no-any-return-explicit",
-      "concise_description": "Returning Any from function declared to return \"DocketEntryType\"",
-      "severity": "error"
-    },
-    {
-      "column": 16,
-      "path": "juriscraper/state/florida/parties.py",
-      "name": "no-any-return-explicit",
-      "concise_description": "Returning Any from function declared to return \"PartyType\"",
-      "severity": "error"
-    },
-    {
-      "column": 21,
-      "path": "juriscraper/state/florida/scraper.py",
-      "name": "unreachable-match-case",
-      "concise_description": "Case pattern can never match subject of type `FloridaPaginatedResults[FloridaCase]`",
-      "severity": "warn"
-    },
-    {
-      "column": 38,
-      "path": "juriscraper/state/texas/common.py",
-      "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `get`",
+      "concise_description": "Object of class `QName` has no attribute `lower`",
       "severity": "error"
     },
     {
       "column": 33,
-      "path": "juriscraper/state/texas/common.py",
+      "path": "juriscraper/scotus/_scotus_docket_report_parsing.py",
       "name": "missing-attribute",
-      "concise_description": "Object of class `NoneType` has no attribute `text_content`",
+      "concise_description": "Object of class `NoneType` has no attribute `groups`",
       "severity": "error"
     },
     {
-      "column": 5,
-      "path": "juriscraper/state/texas/supreme_court.py",
-      "name": "bad-override-mutable-attribute",
-      "concise_description": "Class member `TexasSupremeCourtDocket.case_events` overrides parent class `TexasCommonData` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 5,
-      "path": "juriscraper/state/texas/supreme_court.py",
-      "name": "bad-override-mutable-attribute",
-      "concise_description": "Class member `TexasSupremeCourtDocket.appellate_briefs` overrides parent class `TexasCommonData` in an inconsistent manner",
-      "severity": "error"
-    },
-    {
-      "column": 5,
-      "path": "juriscraper/state/texas/tames.py",
-      "name": "bad-override",
-      "concise_description": "Class member `TAMESScraper.COURT_IDS` overrides parent class `BaseStateScraper` in an inconsistent manner",
+      "column": 31,
+      "path": "juriscraper/scotus/_scotus_docket_report_parsing.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `groups`",
       "severity": "error"
     }
   ]

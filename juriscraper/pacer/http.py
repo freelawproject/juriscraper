@@ -1,7 +1,7 @@
 import gzip
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextvars import ContextVar
 from http.cookiejar import Cookie
 from typing import Any
@@ -161,7 +161,7 @@ class PacerSession(httpx.AsyncClient):
         # Historical name. This now controls eager ACMS session initialization;
         # bearer tokens are fetched later during case requests.
         self.get_acms_tokens = get_acms_tokens
-        self.acms_user_data = {}
+        self.acms_user_data: dict[str, Any] = {}
         self.acms_tokens = {}
         # Per-court ACMS auth cookies
         self.acms_cookies: dict[str, Cookies] = {}
@@ -181,20 +181,17 @@ class PacerSession(httpx.AsyncClient):
     async def get_anonymous(
         self, url: str | httpx.URL, *, params=None, timeout=300
     ) -> httpx.Response:
-        """GET without session headers, cookies, HTTP auth, or PACER login.
+        """GET without session cookies, HTTP auth, or PACER login.
 
-        Reuse this client's transport with fresh cookies for each call.
-        Cookies set during redirects stay local to that call.
+        Reuse this client's transport and default headers with fresh cookies
+        for each call. Cookies set during redirects stay local to that call.
         """
-        request = httpx.Request(
-            "GET",
-            url,
-            params=params,
-            extensions={"timeout": httpx.Timeout(timeout).as_dict()},
-        )
         # HTTPX reads and updates self.cookies throughout the redirect chain.
         token = self._anonymous_cookies.set(Cookies())
         try:
+            request = self.build_request(
+                "GET", url, params=params, timeout=timeout
+            )
             return await self.send(request, auth=httpx.Auth())
         finally:
             self._anonymous_cookies.reset(token)
@@ -375,17 +372,28 @@ class PacerSession(httpx.AsyncClient):
         return await super().head(url, **kwargs)
 
     @staticmethod
-    def _prepare_multipart_form_data(data):
+    def _prepare_multipart_form_data(
+        data: Mapping[str, object],
+    ) -> dict[str, tuple[None, str | bytes]]:
         """
         Transforms a data dictionary into the multi-part form data that PACER
         expects as the POST body
+
+        HTTPX only accepts str or bytes for multipart field values, so other
+        values (e.g. ints) are coerced to str. Fields whose value is None are
+        omitted, matching how requests encoded them.
+
         :param data: dict of data to transform
         :return: dict with values wrapped into tuples like:(None, <value>)
         """
-        output = {}
-        for key in data:
-            output[key] = (None, data[key])
-        return output
+        return {
+            key: (
+                None,
+                value if isinstance(value, str | bytes) else str(value),
+            )
+            for key, value in data.items()
+            if value is not None
+        }
 
     @staticmethod
     def _desecure_acms_cookies(jar: Cookies) -> None:
@@ -632,13 +640,12 @@ class PacerSession(httpx.AsyncClient):
             )
             await self.login()
             return True
-        else:
-            if self._do_additional_request(r):
-                return True
-            raise PacerLoginException(
-                "Invalid/expired PACER session and do not have credentials "
-                "for re-login."
-            )
+        if self._do_additional_request(r):
+            return True
+        raise PacerLoginException(
+            "Invalid/expired PACER session and do not have credentials "
+            "for re-login."
+        )
 
     def _get_docket_sheet_url(self, court_id: str) -> str:
         """
@@ -650,12 +657,11 @@ class PacerSession(httpx.AsyncClient):
         """
         if court_id == "ca9":
             return "https://ca9-showdoc.azurewebsites.us/"
-        elif court_id == "ca2":
+        if court_id == "ca2":
             return "https://ca2-showdoc.azurewebsites.us/"
-        else:
-            raise NotImplementedError(
-                f"Docket sheet URL not implemented for court_id: {court_id}"
-            )
+        raise NotImplementedError(
+            f"Docket sheet URL not implemented for court_id: {court_id}"
+        )
 
     async def _get_saml_auth_request_parameters(
         self, court_id: str
@@ -675,7 +681,7 @@ class PacerSession(httpx.AsyncClient):
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
             "Accept-Encoding": "gzip, deflate, br",
         }
-        logger.info(f"Attempting to get SAML credentials for {court_id}")
+        logger.info("Attempting to get SAML credentials for %s", court_id)
         # Base URL for retrieving SAML credentials.
         url = self._get_docket_sheet_url(court_id)
         response = await self._prepare_login_request(
@@ -729,7 +735,7 @@ class PacerSession(httpx.AsyncClient):
                 "probably invalid."
             )
 
-        logger.info(f"Establishing ACMS session for {court_id}")
+        logger.info("Establishing ACMS session for %s", court_id)
         saml_url = f"https://{court_id}-showdoc.azurewebsites.us/Saml2/Acs"
         response = await self._prepare_login_request(
             saml_url,
@@ -753,7 +759,7 @@ class PacerSession(httpx.AsyncClient):
             )
         self._desecure_acms_cookies(acms_jar)
         self.acms_cookies[court_id] = acms_jar
-        logger.info(f"ACMS session established for {court_id}")
+        logger.info("ACMS session established for %s", court_id)
 
     # Kept so existing callers don't break on the old name. Unlike the old
     # method, this no longer sets acms_tokens or acms_user_data: ACMS doesn't

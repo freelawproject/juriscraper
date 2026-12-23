@@ -1,4 +1,5 @@
 import email
+from typing import cast
 
 from lxml import html
 from lxml.html import HtmlElement
@@ -33,8 +34,11 @@ def parse_email_html(text: str) -> HtmlElement | None:
         )
         return None
 
-    payload = content_part.get_payload(decode=True)
-    charset = content_part.get_content_charset(content_part.get_charset())
+    # A non-multipart part always yields bytes when decoded; the stubs can't
+    # express that dependency on `is_multipart()`.
+    payload = cast(bytes, content_part.get_payload(decode=True))
+    # RFC 2046 section 4.1.2: a text part that omits its charset is us-ascii.
+    charset = content_part.get_content_charset("us-ascii")
 
     try:
         body = payload.decode(charset)

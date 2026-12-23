@@ -6,16 +6,23 @@ Date created:2014-02-21
 History:
     - 2025-08-29: Update to OpinionSiteLinear and added extract_from_text method to get lower court info, Luis Manzur
     - 2026-03-02: Update url, Luis Manzur
+    - 2026-11-29: Add backscraper using the date range filter
 """
 
 import re
+from datetime import date
 
 from typing_extensions import override
 
+from juriscraper.AbstractSite import logger
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    first_opinion_date = date(1998, 8, 6)
+    days_interval = 30
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
@@ -23,13 +30,48 @@ class Site(OpinionSiteLinear):
         qualifier_no_opinions = (
             'not(contains(td[2]/span/text(), "NO OPINIONS"))'
         )
-        qualifier_has_pdf_link = 'contains(.//td[1]/a/@href, ".pdf")'
+        # older documents have a ".PDF" extension
+        qualifier_has_pdf_link = (
+            'contains(translate(.//td[1]/a/@href, "PDF", "pdf"), ".pdf")'
+        )
         self.base_path = f"//table//tr[{qualifier_no_opinions} and {qualifier_has_pdf_link}]"
         self.should_have_results = True
         self.status = "Published"
 
         self.needs_special_headers = True
         self.request["headers"]["User-Agent"] = self.chrome_user_agent
+        self.make_backscrape_iterable(kwargs)
+
+    @override
+    async def _download_backwards(self, dates: tuple[date, date]) -> None:
+        """Download and parse all the pages of the date range search
+
+        Many of the older rows are listed without a link to the document,
+        and are skipped, same as in the regular scraper
+
+        :param dates: (start, end) date tuple
+        :return: None
+        """
+        start, end = dates
+        logger.info("Backscraping for range %s %s", start, end)
+        base_url = (
+            f"{self.url.split('?')[0]}?search="
+            f"&date={start.strftime('%m/%d/%Y')}"
+            f"&date_range={end.strftime('%m/%d/%Y')}&type=All"
+        )
+        page = 0
+        while True:
+            self.url = f"{base_url}&page={page}"
+            html = await self._download()
+            if html is None:
+                break
+            self.html = html
+            self._process_html()
+
+            next_page_xpath = "//li[contains(@class, 'pager__item--next')]/a"
+            if not html.xpath(next_page_xpath):
+                break
+            page += 1
 
     @override
     def _process_html(self) -> None:
@@ -37,8 +79,11 @@ class Site(OpinionSiteLinear):
 
         :return: None
         """
+        html = self.html
+        if html is None:
+            return
 
-        for row in self.html.xpath(self.base_path):
+        for row in html.xpath(self.base_path):
             docket = row.xpath("./td[1]/a/text()")[0].strip()
             url = row.xpath("./td[1]/a/@href")[0].strip()
             name = row.xpath("./td[2]/text()")[0].strip()
@@ -63,7 +108,8 @@ class Site(OpinionSiteLinear):
                 }
             )
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract lower court from the scraped text.
 
         :param scraped_text: The text to extract from.

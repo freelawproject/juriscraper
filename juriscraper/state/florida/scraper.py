@@ -24,6 +24,7 @@ yielded to the caller which is responsible for storage.
 from __future__ import annotations
 
 import asyncio
+import pathlib
 from collections.abc import AsyncGenerator, Awaitable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -408,11 +409,15 @@ class FloridaScraper:
                 cl_parser.endpoint, cl_parser, params=params
             )
 
-            response = await anext(pages_aiter, None)
-
-            match response:
+            # Here we peek at the first result to check for exceptional
+            # conditions. If the initial response is a failure, there is
+            # nothing to be done. If the response indicates that the result set
+            # is too large, the instant pagination is abandoned and replaced by
+            # pagination over a divided time range.
+            initial_response = await anext(pages_aiter, None)
+            match initial_response:
                 case PaginationFailed():
-                    yield response
+                    yield initial_response
                     continue
                 case None:
                     logger.error(
@@ -432,7 +437,7 @@ class FloridaScraper:
                                 court_external_id,
                                 start,
                                 end,
-                                response.page.total_elements,
+                                initial_response.page.total_elements,
                             )
                             # Date ranges here should stay in reverse chronological order to ensure results are scraped in _chronological_ order
                             stack.append((mid + timedelta(days=1), end))
@@ -444,8 +449,14 @@ class FloridaScraper:
                             % (court_id, start, MAX_RESULTS)
                         )
 
+            # Having reach this point, the initial page is result set is deemed
+            # acceptable. We proceed to yield the result the initial and
+            # subsequent pages.
             i = 0
-            total = max(response.page.total_elements, 1)
+            total = max(initial_response.page.total_elements, 1)
+            response: (
+                FloridaPaginatedResults[FloridaCase] | PaginationFailed | None
+            ) = initial_response
             while response is not None:
                 match response:
                     case PaginationFailed():
@@ -684,15 +695,13 @@ async def get_cases(
 ) -> tuple[dict[FloridaCourtID, CourtMetadata], list[FloridaCase]]:
     """Run the scraper on a given date range"""
     scraper = FloridaScraper(rps=2.5)
-    cases = []
 
-    async for case in scraper.backfill(start, end):
-        cases.append(case)
+    cases = [case async for case in scraper.backfill(start, end)]
 
     return (await scraper.courts), cases
 
 
-def _main():
+def _main() -> None:
     """Run the scraper on a given date range"""
 
     import argparse
@@ -715,7 +724,7 @@ def _main():
     courts, cases = asyncio.run(get_cases(args.start, args.end))
 
     if args.output:
-        with open(args.output, "wb") as f:
+        with pathlib.Path(args.output).open("wb") as f:
             f.write(
                 pydantic_core.to_json(
                     {

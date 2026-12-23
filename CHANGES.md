@@ -18,10 +18,211 @@ Features:
 -
 
 Changes:
--
+- Remove the old `contributor_license_agreement.txt` form, which told
+  contributors to sign it and email a PDF. The CLA is signed online through
+  CLA Assistant, as `CONTRIBUTING.md` describes.
+- `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
 - `ca9_p` and `ca9_u`: read the court's `opinions` and `memoranda` tables instead of the 25 item RSS feeds, and order them by the court's upload timestamp instead of the filing date. Adds backscraping. #2120
+
+## 4.0.9 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
+- `ga` returned a 404 after the court moved its site from `gasupreme.us` to
+  `gasupreme.gov`. #2499
+
+## 4.0.8 - 2026-12-16
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
+- `fladistctapp_4` skipped opinions with a blank `case_style` (such as
+  dependency and parental-rights cases). It now keeps them using a
+  placeholder name and reads the case name from the PDF in
+  `extract_from_text`, which also returns the short name and logs an error
+  when the caption can't be read. The names of all `fladistctapp_4` opinions
+  now come from the PDF.
+
+## 4.0.7 - 2026-12-16
+
+Features:
+- Add a date-range backscraper to the `calctapp*` districts. It reads the
+  review-granted opinions listing, which goes back to 2001; opinions where
+  review was not granted can't be backscraped.
+- Add a backscraper to `lactapp_1` that selects docket years (2006
+  onwards). The case name and date of those opinions come from
+  `extract_from_text`.
+- Add a date-range backscraper to `dc`, covering August 1998 onwards.
+  Documents with an upper case `.PDF` extension, which were skipped, are now
+  collected.
+
+Changes:
+- `AttachmentPage.query()`, `AppellateAttachmentPage.query()`, `CaseQuery.query()`, `DownloadConfirmationPage.query()`, `PossibleCaseNumberApi.query()` parameters are annotated.
+- Adopt `StrEnum` for enumerations in `scotus`.
+- Adopt tagged dictionary approach for `SCOTUSEmailData`.
+- Structure the types of `OralArgumentSite`.
+- Add a GitHub issue template for reporting failing scrapers #2482
+- Loosen `state.docket.Docket.date_filed` to allow `None` to line up with observed data
+- Loosen generic type bounds for state docket entries and parties
+- Convert `Enum`s with `str` values to `StrEnum`s (`state.docket.DocketEntryType`, `state.docket.TransferDirection`, `state.docket.TransferReason`, `state.docket.PartyType`, `state.docket.DocketType`, and `state.florida.courts.CourtID`)
+- Update `geonamescache` from v2.0.0 to v3.0.0
+- Add annotations to various sites in `lib`
+
+Fixes:
+- Map the Alien Terrorist Removal Court (`atrc`) to its PACER document ID
+  prefix, `208`. Without it, building its doc1 URLs and parsing its
+  attachment pages raised `KeyError`.
+- `ohio` and `ohioctapp_*` backscrapers requested the same page up to 99
+  times, and returned its cases each time, when a year of results fit in a
+  single page. Date bounds of `backscrape_over_paginated_results`, also used
+  by `nd`, are now inclusive.
+- `lactapp_3` and `lactapp_4` returned no opinions after their sites were
+  redesigned. Their backscrapers reach back to September 2003 and February
+  2016.
+- Exception raised in `download_content()` when content XML/HTML contains encoding directive. #2199
+
+## 4.0.6 - 2026-11-26
+
+Features:
+- Add `AcmsApiClient.get_index_content()`, which loads an ACMS case's
+  IndexContent page and keeps the API bearer token it carries, since ACMS
+  no longer returns one during login. `ACMSDocketReport.query_by_docket_number()`
+  builds on it to look a case up by docket number and load its docket,
+  taking entries from the page when present and from the API otherwise.
+  freelawproject/courtlistener#6680
+
+Changes:
+-
+
+Fixes:
+- Incorrectly applied ternary in leading to blank URL in "Possible case numbers" API
+- Correct type annotation for `ACMSAttachmentPageData.entry_number`
+- `AcmsApiClient` raises `PacerLoginException` when an API call is made
+  before a token or account data is stored, instead of sending an
+  anonymous request or crashing with `KeyError`. `AcmsCaseSearch` now
+  sends its request through the new `AcmsApiClient.search_cases()`, so it
+  raises the same exception instead of an `HTTPStatusError`.
+  freelawproject/courtlistener#6680
+- Fix `nytrial` docket number extraction for some PDFs. #2273
+
+## 4.0.5 - 2026-11-23
+
+Features:
+- Add a backscraper to `neb` and `nebctapp`. It reads the Nebraska Appellate
+  Courts Online Library volume listings, which cover 275 Neb. (2008) and
+  16 Neb. App. (2007) onwards. `extract_from_text` now returns the N.W.2d /
+  N.W.3d parallel citation when the certified opinion has one, and the
+  numbered headnotes as `OpinionCluster.headnotes`.
+  freelawproject/courtlistener#8501
+
+Changes:
+- CI: Publish to PyPI with trusted publishing instead of an API token.
+- Adopt tagged dictionary approach for `TexasCourt*Docket` and `TexasOriginating*Court`.
+- Adopt `StrEnum` for enumerations in `state.texas`.
+- Structure return type of `*AttachmentPage.data()`.
+
+Fixes:
+-
+
+## 4.0.4 - 2026-11-18
+
+Features:
+-
+
+Changes:
+- `SCOTUSDocketReport*` interfaces are stripped down. The methods `normalize_date()` and `clean_lower_court_cases()` have been removed to a private helper module.
+- `SCOTUSDocketReport*` hierarchy is flattened. Each implementation is now an immediate subclass of `SCOTUSDocketReportBase`. What was `SCOTUSDocketReport` is renamed to `SCOTUSDocketReportJSON`; an alias from `SCOTUSDocketReport` to `SCOTUSDocketReportJSON` is established for compatibility.
+- `CaseQueryAdvanced.query()`, `ClaimsRegister.query()`, `DocketHistoryReport.query()`, `DocketReport.query()`, `ShowCaseDocApi.query()`, `FreeOpinionReport.query()` and `AppellateDocketReport.query()` parameters are annotated.
+- Upgrade Pyrefly to v1.4.0
+- `SCOTUSDocketReport*` return values are structured; failure cases yield a `dict[Never, Never]`.
+
+Fixes:
+-
+
+## 4.0.3 - 2026-11-13
+
+Features:
+- Add `nev_u` and `nevapp_u` scrapers for unpublished dispositions of the
+  Nevada Supreme Court and Court of Appeals #2011
+- Add the Arkansas Attorney General opinions scraper (`arkag`) with publication-date interval backscraping and signer extraction. #2353
+- Add backscrapers to `mspb_p` and `mspb_u`. They read MSPB's full
+  decision manifests: 16,816 precedential decisions from 1979 and 10,802
+  nonprecedential decisions from 2007 (as of 2026-11-01). Manifests
+  outside the requested date range are not downloaded. #2386
+- `mspb_p` and `mspb_u` return the M.S.P.R. citation as
+  `parallel_citation` (or as `citation` when there is no decision
+  number), with citations normalized so eyecite can parse them, e.g.
+  `9 M S P B  448` to `9 M.S.P.B. 448`. #2386
+
+Changes:
+- Rename the `calctapp_*` district scrapers to the CourtListener court ids
+  of their districts and divisions, e.g. `calctapp_1st` to `calctapp1d` and
+  `calctapp_4th_div1` to `calctapp4d1` #2375
+- Replace `calctapp_u` with one unpublished scraper per district and
+  division, e.g. `calctapp1d_u` and `calctapp4d1_u`, so unpublished
+  opinions go to the same court as published ones #2375
+- Add a GitHub issue template for new scraper requests #2392
+- Structure return type of `NotificationEmail.data()` and `S3NotificationEmail.data()`.
+- The return type of `OpinionSite.extract_from_text()` is given a rudimentary structure, `ExtractedMetaData`.
+- Annotate all implementations of `_parse_text()` in `pacer`.
+- Scrapers in `texas` return an empty `dict[Never, Never]` instead of an empty `dict[str, None]` in failure cases.
+
+Fixes:
+- `mspb_p` and `mspb_u` read the manifests MSPB's own listing pages load
+  instead of the `_Table.json` files, which stopped updating in
+  September 2026. `mspb_u` no longer builds URLs with a double slash. #2386
+- `txctapp5`, `txctapp8`, `txctapp12` and `txctapp14` get opinions from the
+  Released Orders/Opinions pages. The Document Search returns no opinions
+  for these courts. #2396
+
+## 4.0.2 - 2026-10-29
+
+Features:
+-
+
+Changes:
+- Document how to sign the CLA online via CLA Assistant in `CONTRIBUTING.md`. #2369
+- Move the six attorney general scrapers (`calag`, `mdag`, `minnag`, `nyag`,
+  `oklaag`, `texag`) from `opinions.united_states.state` into a new
+  `opinions.united_states.attorney_general` package. Court IDs are unchanged,
+  but crawls invoked with the `state` package path must add the
+  `attorney_general` package path to keep covering them. #168
+
+Fixes:
+- Fix `tenn`, `tennctapp`, `tenncrimapp` and `tenn_workers_comp` crash when a row's opinion link has an empty URL; those rows are now skipped. #2303
+- Fix `arizctapp_div_2` returning zero items after the court redesigned its recent opinions page. #2367
+- Fix `ariz` and `arizctapp_div_1` 404s by sending the `pageSize` parameter the opinions API now requires. #2357
+- Send the session's default headers, including `User-Agent`, on PACER magic link downloads; PACER was intermittently resetting the connection without them.
+- Fix SCOTUS email parser failing on double quotes in docket entry titles
+- Fix `ga`: read the release date from the `<h3>` heading the 2026 opinions page now uses; opinions since 2026-06-30 were all dated 2026-06-16 and dropped #2287
+- Fix `ala`: accept every document type that contains "Opinion" or "Decision", such as "Published Opinion"; the exact-match filter dropped them (also `alacivapp`, `alacrimapp`) #2287
+
+## 4.0.1 - 2026-10-15
+
+Features:
+- Drop Python 3.10 and add Python 3.15 support
+- Add a backscraper to `nmariana`. #1946
+
+Changes:
+- Define the type of the `court_id` parameter to `pacer` report initializers (type `str`).
+
+Fixes:
+- Coerce non-string multipart form values to str and omit `None` values in
+  `PacerSession` so httpx can encode them #2301
+- Fix `nmariana` judge names and authors parsed from the panel. #1946
+- Fix `nmariana` per curiam: set it from the opinion's "PER CURIAM" heading, not from a missing "*" author. #1946
+- Fix `nmariana` docket numbers: take them with their label from the opinion header, not the e-filing stamp, and leave them out when not found. #1946
 
 ## 4.0.0 - 2026-10-12
 

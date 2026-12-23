@@ -4,9 +4,11 @@ Court Short Name: La. Ct. App. 4th Cir.
 Author: Luis-manzur
 History:
   2025-04-22: Created by Luis-manzur
+  2026-11-29: Updated to the redesigned site, which broke the scraper
 """
 
 import re
+from calendar import monthrange
 from datetime import date, datetime
 
 from lxml.html import HtmlElement
@@ -15,17 +17,23 @@ from typing_extensions import override
 from juriscraper.lib.date_utils import unique_year_month
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.lib.type_utils import OpinionType
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
-    first_opinion_date = datetime(1992, 1, 1)
+    # The search forms offer years since 1992, but as of November 2026
+    # they return no opinions previous to 2016-02-17
+    first_opinion_date = datetime(2016, 2, 1)
     days_interval = 1
+    date_search_target = "ctl00$Main$btnOpDateSearch"
+    null_date = "12/30/1899"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
-        self.url = "https://www.la4th.org/Default.aspx"
+        # the opinion search forms moved here from Default.aspx
+        self.url = "https://www.la4th.org/Search.aspx"
         self.search_date = datetime.today()
         self.make_backscrape_iterable(kwargs)
         self.status = "Published"
@@ -47,24 +55,30 @@ class Site(OpinionSiteLinear):
         self.cases = []
         for result in results:
             docket = result.xpath(".//strong/text()")[0]
-            name = (
-                result.xpath(".//p[not(strong)]/text()")[0]
-                .replace(" VS. .", ".")
-                .strip()
+            # The parties are split by a "vs." span:
+            # <strong>Parties:</strong> A <span>vs.</span><span> versus </span> B
+            parties = result.xpath(
+                ".//p[strong[contains(text(), 'Parties')]]/text()"
             )
-            decree = result.xpath(
-                ".//p[strong[contains(text(), 'Decree')]]/text()"
-            )[0]
+            if parties:
+                name = " VS. ".join(p.strip() for p in parties if p.strip())
+            else:
+                # layout previous to the 2026 redesign
+                name = result.xpath(".//p[not(strong)]/text()")[0]
+            name = name.replace(" VS. .", ".").strip()
+            # Some results have no decree
+            decree = "".join(
+                result.xpath(".//p[strong[contains(text(), 'Decree')]]/text()")
+            ).strip()
+            # "Opinion Date:", or "Decision Date:" for writ dispositions
             date = result.xpath(
-                ".//p[strong[contains(text(), 'Opinion Date')]]/text()"
-            )[0]
-            download_url = result.xpath(
-                ".//p/a[contains(text(), 'View Document')]/@href"
-            )[0]
+                ".//p[strong[contains(text(), ' Date')]]/text()"
+            )[0].strip()
+            download_url = result.xpath(".//p/a/@href")[0]
 
             self.cases.append(
                 {
-                    "docket": docket,
+                    "docket": docket.strip(),
                     "name": titlecase(name),
                     "disposition": titlecase(decree),
                     "date": date,
@@ -102,8 +116,35 @@ class Site(OpinionSiteLinear):
         self.search_date = search_date
         self.html = await self._download()
         self._process_html()
+        if self.cases:
+            return
 
-    def make_backscrape_iterable(self, kwargs) -> None:
+        # Opinions previous to July 2017 have no "Opinion Date" on the
+        # source, where it is shown as "12/30/1899", so the search by month
+        # can't find them. They can only be found by the search by date
+        cases = []
+        month_target = self.parameters["__EVENTTARGET"]
+        self.parameters["__EVENTTARGET"] = self.date_search_target
+        for day in range(
+            1, monthrange(search_date.year, search_date.month)[1] + 1
+        ):
+            day_date = search_date.replace(day=day)
+            if day_date.weekday() > 4:
+                continue
+            searched = day_date.strftime("%m/%d/%Y")
+            self.parameters["ctl00$Main$txtOpDate"] = searched
+            self.html = await self._download()
+            self._process_html()
+            for case in self.cases:
+                if case["date"] == self.null_date:
+                    case["date"] = searched
+            cases.extend(self.cases)
+
+        self.parameters["__EVENTTARGET"] = month_target
+        self.cases = cases
+
+    @override
+    def make_backscrape_iterable(self, kwargs: dict) -> None:
         """Make back scrape iterable
 
         :param kwargs: the back scraping params
@@ -128,13 +169,14 @@ class Site(OpinionSiteLinear):
             self.method = "POST"
         return await super()._download()
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extracts structured metadata from the provided opinion text.
 
         :param scraped_text: The content of the document downloaded
         :return Metadata to be added to the case
         """
-        metadata: dict[str, dict] = {
+        metadata: ExtractedMetaData = {
             "OpinionCluster": {},
             "Opinion": {},
             "Docket": {},

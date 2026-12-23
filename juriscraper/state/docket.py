@@ -5,12 +5,22 @@ here in this format.
 """
 
 from datetime import date
-from enum import Enum
-from typing import Generic, TypeVar
+from enum import StrEnum
+from typing import Any, Generic, TypeVar, final
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 _DeserializableT = TypeVar("_DeserializableT", bound="Deserializable")
+
+
+@final
+class DeserializableContext:
+    """
+    This is validation context provided by `Deserializable.deserialize()`.
+    Roughly, this signifies that the data being parsed has been serialized
+    previously by `model_dump_json()`. Validators may use this to vary their
+    behavior. The class is empty, because its presence is a sufficient signal.
+    """
 
 
 class Deserializable(BaseModel):
@@ -24,7 +34,7 @@ class Deserializable(BaseModel):
         """Deserialize a JSON string into an instance of this model."""
         return cls.model_validate_json(
             text,
-            context={"deserialize": True},
+            context=DeserializableContext(),
             by_name=True,
         )
 
@@ -39,7 +49,7 @@ class Document(BaseModel):
     url: str
 
 
-class DocketEntryType(Enum):
+class DocketEntryType(StrEnum):
     """
     Represents the type of docket entries.
     """
@@ -83,7 +93,7 @@ class DocketEntry(Deserializable, Generic[_DocketEntryDocument]):
     entry_type: DocketEntryType
 
 
-class TransferDirection(Enum):
+class TransferDirection(StrEnum):
     """
     Represents the direction of a docket transfer.
     """
@@ -94,7 +104,7 @@ class TransferDirection(Enum):
     """A transfer out of this court."""
 
 
-class TransferReason(Enum):
+class TransferReason(StrEnum):
     """
     Represents the reason for transferring a docket.
     """
@@ -135,7 +145,7 @@ class Representative(Deserializable):
     name: str
 
 
-class PartyType(Enum):
+class PartyType(StrEnum):
     """
     The type of party in a case (e.g. plaintiff, defendant, the state, etc.).
     """
@@ -171,7 +181,7 @@ class Party(Deserializable, Generic[_PartyRepresentative]):
     representatives: list[_PartyRepresentative]
 
 
-class DocketType(Enum):
+class DocketType(StrEnum):
     """
     The type of docket.
     """
@@ -205,8 +215,8 @@ class DocketType(Enum):
 
 
 _DocketDocketTransfer = TypeVar("_DocketDocketTransfer", bound=DocketTransfer)
-_DocketDocketEntry = TypeVar("_DocketDocketEntry", bound=DocketEntry[Document])
-_DocketParty = TypeVar("_DocketParty", bound=Party[Representative])
+_DocketDocketEntry = TypeVar("_DocketDocketEntry", bound=DocketEntry[Any])
+_DocketParty = TypeVar("_DocketParty", bound=Party[Any])
 
 
 class Docket(
@@ -221,7 +231,7 @@ class Docket(
     :ivar case_name: A (potentially) shortened version of the full case name.
     :ivar case_name_full: The full case name with minimal modifications.
     :ivar case_name_short: The case name after being processed by `CaseNameTweaker`
-    :ivar date_filed: The date this docket was filed with the court.
+    :ivar date_filed: The date this docket was filed with the court if available.
     :ivar transfers: Transfers of this docket to and from the court.
     :ivar entries: Docket entries that have been filed in this case.
     :ivar parties: Parties in this case.
@@ -233,7 +243,7 @@ class Docket(
     case_name: str
     case_name_full: str
     case_name_short: str
-    date_filed: date
+    date_filed: date | None = Field(frozen=True)
     transfers: list[_DocketDocketTransfer]
     entries: list[_DocketDocketEntry]
     parties: list[_DocketParty]

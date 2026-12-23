@@ -24,6 +24,9 @@ class Site(OpinionSiteLinear):
     base_url = "https://flcourts-media.flcourts.gov/_search/opinions/?limit={}&offset={}&query=&scopes[]={}&searchtype=opinions&siteaccess={}&startdate={}&enddate={}"
     scopes = "supreme_court"
     site_access = "supreme2"
+    # Courts that read the case name from the PDF in `extract_from_text` can
+    # set this to keep rows with a blank `case_style`.
+    placeholder_name: str = ""
     # Example built URL
     # "https://flcourts-media.flcourts.gov/_search/opinions/?limit=100&offset=0&query=&scopes[]=supreme_court&searchtype=opinions&siteaccess=supreme2&startdate=2025-07-01&enddate=2026-01-01"
 
@@ -94,13 +97,17 @@ class Site(OpinionSiteLinear):
                 logger.info("Skipping non-opinion document %s", fields)
                 continue
 
-            name = fields.get("case_style", "")
+            name = (fields.get("case_style") or "").strip()
             if not name:
-                # These seem to be family - children related cases. See example
-                # in district 4 example file
-                # https://flcourts-media.ccplatform.net/content/download/2472477/28965542?version=5
-                logger.info("Skipping case with no name %s", fields)
-                continue
+                if not self.placeholder_name:
+                    # These seem to be family - children related cases. See
+                    # example in district 4 example file
+                    # https://flcourts-media.ccplatform.net/content/download/2472477/28965542?version=5
+                    logger.info("Skipping case with no name %s", fields)
+                    continue
+                name = self.placeholder_name
+            else:
+                name = titlecase(name)
 
             opinion = fields.get("opinion")
             if not opinion:
@@ -118,7 +125,7 @@ class Site(OpinionSiteLinear):
                 {
                     "url": urljoin(self.base_url, opinion["uri"]),
                     "docket": self.get_docket_number(fields["case_number"]),
-                    "name": titlecase(name),
+                    "name": name,
                     "date": fields["disposition_date"]["date"]["date"].split(
                         " "
                     )[0],

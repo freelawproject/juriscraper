@@ -71,9 +71,12 @@ Templates for scrapers:
 4. Update CHANGES.md file
 5. Push your changes to your fork.
 6. Submit a pull request.
+
 ### Contributor License Agreement (CLA)
 
-Before we can accept your contribution, you must sign the Contributor License Agreement found at the root of this repository. It protects both your rights and those of the Free Law Project.
+Before we can accept your contribution, you must sign our Contributor License Agreement. It protects both your rights and those of the Free Law Project.
+
+You sign it online; there's nothing to print or email. When you open your first pull request, the CLA Assistant bot will comment with a link. Follow it, sign in with GitHub, and agree to the CLA. The `license/cla` check on your pull request turns green once you've signed, and you only need to sign once.
 
 ---
 
@@ -216,23 +219,13 @@ It's also possible to iterate over all courts in a Python package, even if they'
 
 ```python
 # Start with an import path. This will do all federal courts.
-court_id = 'juriscraper.opinions.united_states.federal'
+court_id = "juriscraper.opinions.united_states.federal"
 
 # Import all the scrapers
-scrapers = __import__(
-    court_id,
-    globals(),
-    locals(),
-    ['*']
-).__all__
+scrapers = __import__(court_id, globals(), locals(), ["*"]).__all__
 
 for scraper in scrapers:
-    mod = __import__(
-        f'{court_id}.{scraper}',
-        globals(),
-        locals(),
-        [scraper]
-    )
+    mod = __import__(f"{court_id}.{scraper}", globals(), locals(), [scraper])
     # Create a Site instance, then get the contents
     site = mod.Site()
     site.parse()

@@ -13,10 +13,16 @@ History:
 import re
 
 import feedparser
+import httpx
 from lxml.html import fromstring
 from typing_extensions import override
 
+from juriscraper.AbstractSite import (
+    MissingRequestResponseException,
+    UnexpectedRequestResponseException,
+)
 from juriscraper.lib.string_utils import titlecase
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
@@ -42,6 +48,10 @@ class Site(OpinionSiteLinear):
         the date, case name, docket number, and status and pdf URL.
         Return: None
         """
+        if self.request["response"] is None:
+            raise MissingRequestResponseException
+        if not isinstance(self.request["response"], httpx.Response):
+            raise UnexpectedRequestResponseException
         feed = feedparser.parse(self.request["response"].content)
         for item in feed["entries"]:
             value = item["content"][0]["value"]
@@ -70,7 +80,8 @@ class Site(OpinionSiteLinear):
             status = "Unknown"
         return status
 
-    def extract_from_text(self, scraped_text: str) -> dict:
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
         """Extract lower court from the scraped text.
 
         :param scraped_text: The text to extract from.
