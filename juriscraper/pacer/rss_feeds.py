@@ -183,7 +183,7 @@ class PacerRssFeed(DocketReport):
             return f"https://ecf.{self.court_id}.uscourts.gov/n/beam/servlet/TransportRoom?servlet=RSSGenerator"
         return f"https://ecf.{self.court_id}.uscourts.gov/{self.PATH}"
 
-    async def query(self):
+    async def query(self) -> None:
         """Query the RSS feed for a given court ID
 
         Note that we use httpx here, and so we forgo some of the

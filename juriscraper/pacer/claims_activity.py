@@ -400,7 +400,7 @@ class ClaimsActivity(BaseDocketReport, BaseReport):
         creditor_name: str,
         date_start: date | None = None,
         date_end: date | None = None,
-    ):
+    ) -> None:
         """Query the claims activity and return the results.
 
         :param pacer_case_id: The internal PACER ID for the case.
