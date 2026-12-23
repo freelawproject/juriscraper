@@ -1,4 +1,6 @@
+import re
 from collections.abc import Mapping
+from re import Pattern
 from typing import Annotated, ClassVar
 
 from pydantic import BeforeValidator
@@ -49,6 +51,10 @@ NEVADA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
     "waive rule": DocketType.BAR,
 }
 
+NEVADA_PLACE_COURT_RE: Pattern[str] = re.compile(
+    r"(.+)\s+(?:city|county|cnty|co\.?)"
+)
+
 
 def originating_court_id_validator(
     value: object, info: ValidationInfo[object | None]
@@ -98,6 +104,35 @@ def originating_court_id_validator(
             case _:
                 raise ValueError(
                     f"Unrecognized Nevada district court (district {ordinal}"
+                )
+
+    if (m := NEVADA_PLACE_COURT_RE.match(court_name)) is not None:
+        match m[1]:
+            case "carson" | "storey":
+                return NevadaCourtID.DISTRICT_1
+            case "washoe":
+                return NevadaCourtID.DISTRICT_2
+            case "lyon":
+                return NevadaCourtID.DISTRICT_3
+            case "elko":
+                return NevadaCourtID.DISTRICT_4
+            case "esmeralda":
+                return NevadaCourtID.DISTRICT_5
+            case "nye" | "humboldt":
+                return NevadaCourtID.DISTRICT_6
+            case "eureka" | "lincoln" | "white pine":
+                return NevadaCourtID.DISTRICT_7
+            case "clark":
+                return NevadaCourtID.DISTRICT_8
+            case "douglas":
+                return NevadaCourtID.DISTRICT_9
+            case "churchill":
+                return NevadaCourtID.DISTRICT_10
+            case "pershing" | "lander" | "mineral":
+                return NevadaCourtID.DISTRICT_11
+            case _:
+                raise ValueError(
+                    f"Unable to determine district of Nevada court: {court_name!r}"
                 )
 
     if "municipal" in court_name or "justice" in court_name:

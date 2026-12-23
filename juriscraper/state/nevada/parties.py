@@ -1,6 +1,8 @@
 from collections.abc import Mapping
 from typing import ClassVar
 
+from pydantic import Field
+from pydantic.aliases import AliasPath
 from typing_extensions import override
 
 from juriscraper.state.common.acis import ACISParty
@@ -16,6 +18,13 @@ from juriscraper.state.docket import PartyType
 
 class NevadaPartyRepresentative(ACISPartyRepresentative):
     """Extension of the Representative data structure with Nevada-specific fields and validation."""
+
+    organization: str | None = Field(
+        validation_alias=AliasPath(
+            "legalOrganizationPartyHeader", "displayName"
+        ),
+        default=None,
+    )
 
 
 class NevadaParty(ACISParty[NevadaPartyRepresentative]):

@@ -11,6 +11,7 @@ from .docket_entries import (
     NevadaDocketEntryListParser,
 )
 from .documents import NevadaDocument, NevadaDocumentAccessParser
+from .issues import NevadaCaseIssue, NevadaCaseIssueSubType
 from .parties import (
     NevadaParty,
     NevadaPartyListParser,
@@ -29,4 +30,6 @@ __all__ = [
     "NevadaParty",
     "NevadaPartyListParser",
     "NevadaPartyRepresentative",
+    "NevadaCaseIssue",
+    "NevadaCaseIssueSubType",
 ]

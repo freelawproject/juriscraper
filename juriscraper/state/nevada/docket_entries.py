@@ -24,7 +24,7 @@ class CaseActor(BaseModel):
     """
 
     party_name: str = Field(
-        validation_alias=AliasPath("party", "partyActorInstance", "sortName")
+        validation_alias=AliasPath("party", "partyActorInstance", "sortName"),
     )
     attorney_name: str | None = Field(
         validation_alias=AliasPath(
@@ -79,6 +79,10 @@ class NevadaDocketEntry(ACISDocketEntry[NevadaDocument, CaseActor]):
         "transcript request": DocketEntryType.PROCEDURAL,
         "writ": DocketEntryType.ORDER,
     }
+
+    other_submitter: str | None = Field(
+        validation_alias="otherSubmitter", default=None
+    )
 
 
 class NevadaDocketEntryListParser(
