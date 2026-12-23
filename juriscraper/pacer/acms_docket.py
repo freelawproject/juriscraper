@@ -41,7 +41,7 @@ class ACMSDocketReport(AppellateDocketReport):
         """
         self._acms_json = json.loads(text)
 
-    async def query(self, case_id: str):
+    async def query(self, case_id: str) -> None:
         """
         Queries the court API for case and docket details for a given case ID.
 

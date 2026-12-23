@@ -1481,7 +1481,7 @@ class DocketReport(BaseDocketReport, BaseReport):
         show_multiple_docs: bool = False,
         output_format: Literal["html", "pdf"] = "html",
         order_by: Literal["date", "-date", "document_number"] = "date",
-    ):
+    ) -> None:
         """Query the docket report and return the results.
 
         :param pacer_case_id: The internal PACER case ID for a case.

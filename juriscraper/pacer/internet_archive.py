@@ -63,7 +63,7 @@ class InternetArchive(BaseDocketReport):
             return None
         return r
 
-    async def query(self, pacer_case_id):
+    async def query(self, pacer_case_id) -> None:
         """Download a docket XML page from the Internet Archive"""
         timeout = Timeout(60, read=300)
         url = get_docketxml_url(self.court_id, pacer_case_id)
