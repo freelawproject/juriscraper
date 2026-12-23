@@ -3,7 +3,7 @@ from abc import ABC
 from collections.abc import Mapping
 from datetime import date, datetime
 from enum import StrEnum
-from typing import Annotated, Any, ClassVar, Generic, TypeVar, cast
+from typing import Annotated, Any, ClassVar, Generic, Self, TypeVar, cast
 
 from pydantic import (
     UUID4,
@@ -12,8 +12,8 @@ from pydantic import (
     BaseModel,
     BeforeValidator,
     Field,
-    computed_field,
     field_validator,
+    model_validator,
 )
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
@@ -105,7 +105,7 @@ _ACISOriginatingCase = TypeVar(
 _ACISEntry = TypeVar("_ACISEntry", bound=DocketEntry[Any])
 _ACISParty = TypeVar("_ACISParty", bound=Party[Any])
 _ACISArgument = TypeVar("_ACISArgument")
-_ACISDocketNumber = TypeVar("_ACISDocketNumber")
+_ACISDocketNumber = TypeVar("_ACISDocketNumber", bound=str)
 _ACISDocketType = TypeVar("_ACISDocketType", bound=DocketType)
 
 
@@ -147,7 +147,8 @@ class ACISCase(
     :ivar case_group_flag: Whether this case is part of a case group. ``None`` if the API did not return a value.
     :ivar panel_flag: Whether a panel has been assigned to this case. ``None`` if the API did not return a value.
     :ivar originating_cases: Lower court cases from which this case originated.
-    :ivar transfers: Transfers of this case between courts.
+    :ivar transfers: Transfers of this case between courts. Derived from
+        ``originating_cases`` during validation unless supplied explicitly.
     :ivar entries: Docket entries filed in this case.
     :ivar parties: Parties in this case.
     :ivar arguments: Oral arguments associated with this case.
@@ -228,21 +229,23 @@ class ACISCase(
     docket_type: _ACISDocketType = Field(
         validation_alias=AliasPath("caseHeader", "caseClassification")
     )
-    docket_number: str = Field(
+    docket_number: _ACISDocketNumber = Field(
         validation_alias=AliasPath("caseHeader", "caseNumber")
     )
     court_id: StrEnum = Field(
         validation_alias=AliasPath("caseHeader", "courtID")
     )
+    transfers: list[DocketTransfer] = []
     entries: list[_ACISEntry] = []
     parties: list[_ACISParty] = []
     arguments: list[_ACISArgument] = []
 
-    @override
-    @computed_field
-    @property
-    def transfers(self) -> list[DocketTransfer]:
-        return [
+    @model_validator(mode="after")
+    def populate_transfers(self) -> Self:
+        """Derives ``transfers`` from ``originating_cases`` if not supplied."""
+        if "transfers" in self.model_fields_set:
+            return self
+        self.transfers = [
             DocketTransfer(
                 direction=TransferDirection.INBOUND,
                 reason=TransferReason.APPEAL,
@@ -251,6 +254,7 @@ class ACISCase(
             )
             for oc in self.originating_cases
         ]
+        return self
 
     @field_validator("court_id", mode="before")
     @classmethod

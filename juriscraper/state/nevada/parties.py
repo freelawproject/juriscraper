@@ -21,7 +21,9 @@ class NevadaPartyRepresentative(ACISPartyRepresentative):
 
     organization: str | None = Field(
         validation_alias=AliasPath(
-            "legalOrganizationPartyHeader", "displayName"
+            "legalOrganizationPartyHeader",
+            "partyActorInstance",
+            "displayName",
         ),
         default=None,
     )

@@ -52,7 +52,7 @@ NEVADA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
 }
 
 NEVADA_PLACE_COURT_RE: Pattern[str] = re.compile(
-    r"(.+)\s+(?:city|county|cnty|co\.?)"
+    r"(.+)\s+(?:city|county|cnty|co)\b"
 )
 
 
@@ -106,6 +106,13 @@ def originating_court_id_validator(
                     f"Unrecognized Nevada district court (district {ordinal}"
                 )
 
+    # Check these before the place name, since they may also name a county.
+    if "municipal" in court_name:
+        return NevadaCourtID.MUNICIPAL
+
+    if "justice" in court_name:
+        return NevadaCourtID.JUSTICE_COURT
+
     if (m := NEVADA_PLACE_COURT_RE.match(court_name)) is not None:
         match m[1]:
             case "carson" | "storey":
@@ -116,9 +123,9 @@ def originating_court_id_validator(
                 return NevadaCourtID.DISTRICT_3
             case "elko":
                 return NevadaCourtID.DISTRICT_4
-            case "esmeralda":
+            case "esmeralda" | "nye":
                 return NevadaCourtID.DISTRICT_5
-            case "nye" | "humboldt":
+            case "humboldt":
                 return NevadaCourtID.DISTRICT_6
             case "eureka" | "lincoln" | "white pine":
                 return NevadaCourtID.DISTRICT_7
@@ -134,9 +141,6 @@ def originating_court_id_validator(
                 raise ValueError(
                     f"Unable to determine district of Nevada court: {court_name!r}"
                 )
-
-    if "municipal" in court_name or "justice" in court_name:
-        return NevadaCourtID.JUSTICE_COURT
 
     if "supreme" in court_name:
         return NevadaCourtID.SUPREME_COURT

@@ -1,11 +1,15 @@
 import json
 
+from pydantic import ValidationError
+
 from juriscraper.state.common.acis import ACISCourtsParser
 from juriscraper.state.nevada.cases import (
     NevadaCase,
     NevadaCaseInfoParser,
     NevadaCaseListParser,
+    NevadaOriginatingCase,
 )
+from juriscraper.state.nevada.courts import NevadaCourtID
 from juriscraper.state.nevada.docket_entries import (
     NevadaDocketEntryListParser,
 )
@@ -51,9 +55,53 @@ class NevadaParseTest(PacerParseTestCase):
             path_root, "*.compare.json", NevadaDocumentAccessParser
         )
 
+    def test_originating_court_ids(self):
+        """Are originating court names mapped to the right court?"""
+        for name, expected in (
+            ("Las Vegas Municipal Court", NevadaCourtID.MUNICIPAL),
+            ("Las Vegas Justice Court", NevadaCourtID.JUSTICE_COURT),
+            ("Clark County Justice Court", NevadaCourtID.JUSTICE_COURT),
+            ("Reno Justice Court, Washoe County", NevadaCourtID.JUSTICE_COURT),
+            ("Supreme Court", NevadaCourtID.SUPREME_COURT),
+            ("Clark Co.", NevadaCourtID.DISTRICT_8),
+            ("Carson City", NevadaCourtID.DISTRICT_1),
+            ("Nye Co.", NevadaCourtID.DISTRICT_5),
+            ("Humboldt Co.", NevadaCourtID.DISTRICT_6),
+            (
+                "Second Judicial District Court, Washoe County",
+                NevadaCourtID.DISTRICT_2,
+            ),
+        ):
+            with self.subTest(name=name):
+                case = NevadaOriginatingCase.model_validate(
+                    {"originatingCourtName": name}
+                )
+                self.assertEqual(case.court_id, expected)
+
+    def test_docket_number_validation(self):
+        """Do cases accept known docket number formats and reject others?"""
+        path = NEVADA_ROOT / "case_info" / "92795-COA.compare.json"
+        raw = json.loads(path.read_text())
+        for number in ("92795", "92795-COA", "ADKT 0623"):
+            with self.subTest(number=number):
+                raw["caseHeader"]["caseNumber"] = number
+                case = NevadaCase.model_validate(raw)
+                self.assertEqual(case.docket_number, number)
+        for number in ("", "92795-XYZ", "ADKT", "SC2025-0001"):
+            with self.subTest(number=number):
+                raw["caseHeader"]["caseNumber"] = number
+                with self.assertRaises(ValidationError) as cm:
+                    NevadaCase.model_validate(raw)
+                self.assertEqual(
+                    [e["type"] for e in cm.exception.errors()],
+                    ["nevada_docket_number_validator"],
+                )
+
     def test_deserialization_idempotency(self):
         path_root = NEVADA_ROOT / "serialized"
-        for file in path_root.glob("*.json"):
+        files = list(path_root.glob("*.json"))
+        self.assertTrue(files, f"No serialized examples in {path_root}")
+        for file in files:
             with self.subTest(file=file):
                 text = file.read_text()
                 serialized = json.loads(text)

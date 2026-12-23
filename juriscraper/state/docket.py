@@ -4,7 +4,7 @@ may output additional data, but all should output at least the data defined
 here in this format.
 """
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from datetime import date
 from enum import StrEnum
 from typing import Any, Generic, TypeVar, final
@@ -256,15 +256,12 @@ class Docket(
     """
 
     court_id: str = Field(frozen=True)
-    docket_number: str
+    docket_number: str = Field(frozen=True)
     case_name: str
     case_name_full: str
     case_name_short: str
     date_filed: date | None = Field(frozen=True)
+    transfers: list[DocketTransfer]
     entries: list[_DocketDocketEntry]
     parties: list[_DocketParty]
     docket_type: DocketType = Field(frozen=True)
-
-    @property
-    @abstractmethod
-    def transfers(self) -> list[DocketTransfer]: ...
