@@ -11,6 +11,7 @@ History:
 """
 
 import json
+import pathlib
 import re
 from datetime import datetime, timedelta
 from urllib.parse import urljoin
@@ -129,7 +130,7 @@ class Site(OpinionSiteLinear):
         self.downloader_executed = True
 
         if self.test_mode_enabled():
-            with open(self.mock_url) as mock_file:
+            with pathlib.Path(self.mock_url).open() as mock_file:
                 return json.load(mock_file)
 
         sess = self.request["session"]
@@ -209,6 +210,8 @@ class Site(OpinionSiteLinear):
         for record in records:
             docket = get_attribute(record, "case_num")
 
+            # A soft delete: the court leaves these rows off its own listings.
+            # Their PDF often returns a 404, though some are still served.
             if get_attribute(record, "deleted").lower() in {"1", "true"}:
                 continue
 
@@ -289,9 +292,10 @@ class Site(OpinionSiteLinear):
             return ""
 
     def get_judge_fields(self, record: dict) -> dict:
-        """Map the table's judge column onto case keys
+        """Map the table's judge columns onto case keys
 
-        The column names the judge, except on "Per Curiam" opinions.
+        `judge` names the author, except on "Per Curiam" opinions. Some rows
+        also name other judges in `other_judges`.
 
         :param record: a DynamoDB row
         :return: the judge related part of the case dict
@@ -301,7 +305,12 @@ class Site(OpinionSiteLinear):
         if per_curiam:
             author = ""
 
-        return {"author": author, "per_curiam": per_curiam}
+        # Names are "Last, First", so commas can't separate them
+        judges = "; ".join(
+            filter(None, [author, get_attribute(record, "other_judges")])
+        )
+
+        return {"author": author, "per_curiam": per_curiam, "judge": judges}
 
     def _date_sort(self) -> None:
         """Preserve the upload time ordering applied by `_process_html`
