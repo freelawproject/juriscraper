@@ -1,0 +1,584 @@
+[
+  {
+    "active": true,
+    "display_name": "Supreme Court",
+    "external_identifier": 1,
+    "locations": [
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Adelson Educational Campus",
+        "location_id": 1000011,
+        "location_name": "Adelson Educational Campus"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Advanced Technologies Academy",
+        "location_id": 1000028,
+        "location_name": "Advanced Technologies Academy"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Albert M. Lowry High School",
+        "location_id": 1000005,
+        "location_name": "Albert M. Lowry High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "A-Tech",
+        "location_id": 1000018,
+        "location_name": "A-Tech"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Bishop Gorman High School",
+        "location_id": 1000008,
+        "location_name": "Bishop Gorman High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Bishop Manogue",
+        "location_id": 1000020,
+        "location_name": "Bishop Manogue"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Canyon Springs High School",
+        "location_id": 1000027,
+        "location_name": "Canyon Springs High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Carson City",
+        "location_id": 1000032,
+        "location_name": "Carson City"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Carson City Courtroom",
+        "location_id": 1000024,
+        "location_name": "Carson City Courtroom"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Churchill County High School",
+        "location_id": 1000009,
+        "location_name": "Churchill County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Douglas County High School",
+        "location_id": 1000017,
+        "location_name": "Douglas County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Elko High School",
+        "location_id": 1000006,
+        "location_name": "Elko High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Faith Lutheran Academy",
+        "location_id": 1000026,
+        "location_name": "Faith Lutheran Academy"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Hyde Park Middle School",
+        "location_id": 1000031,
+        "location_name": "Hyde Park Middle School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas",
+        "location_id": 1000023,
+        "location_name": "Las Vegas"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas Courtroom",
+        "location_id": 1000025,
+        "location_name": "Las Vegas Courtroom"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas Office",
+        "location_id": 1000001,
+        "location_name": "Las Vegas Office"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Liberty High School",
+        "location_id": 1000029,
+        "location_name": "Liberty High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Lincoln County High School",
+        "location_id": 1000015,
+        "location_name": "Lincoln County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Pahrump Valley High School",
+        "location_id": 1000013,
+        "location_name": "Pahrump Valley High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Palo Verde High School",
+        "location_id": 1000037,
+        "location_name": "Palo Verde High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Reed High School",
+        "location_id": 1000022,
+        "location_name": "Reed High School"
+      },
+      {
+        "calendar_event_flag": false,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000034,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": false,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000016,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000002,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Reno High School",
+        "location_id": 1000012,
+        "location_name": "Reno High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Sparks High School",
+        "location_id": 1000007,
+        "location_name": "Sparks High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Spring Creek High School",
+        "location_id": 1000004,
+        "location_name": "Spring Creek High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)",
+        "location_id": 1000030,
+        "location_name": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "The National Judicial College",
+        "location_id": 1000003,
+        "location_name": "The National Judicial College"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Tonopah",
+        "location_id": 1000014,
+        "location_name": "Tonopah"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Unknown",
+        "location_id": 1000036,
+        "location_name": "Unknown"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Valley High School",
+        "location_id": 1000021,
+        "location_name": "Valley High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Videoconference",
+        "location_id": 1000039,
+        "location_name": "Videoconference"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "West Wendover",
+        "location_id": 1000010,
+        "location_name": "West Wendover"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "White Pine County High School",
+        "location_id": 1000033,
+        "location_name": "White Pine County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "William S. Boyd School of Law - UNLV",
+        "location_id": 1000035,
+        "location_name": "William S. Boyd School of Law - UNLV"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Yerington",
+        "location_id": 1000019,
+        "location_name": "Yerington"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": true,
+        "location_comment": "Nevada Supreme Court",
+        "location_id": 1000000,
+        "location_name": "Nevada Supreme Court"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": true,
+        "location_comment": "Nevada Court of Appeals",
+        "location_id": 1000038,
+        "location_name": "Nevada Court of Appeals"
+      }
+    ],
+    "modified_date": "2026-06-06T05:38:15.608051Z",
+    "modified_user_id": "61ce960d-9810-48b1-8a6c-e7c74b4e7f1e",
+    "note": "Supreme Court",
+    "resource_id": "dc01122c-a19d-4eb7-bfe9-5b96e93c26fd"
+  },
+  {
+    "active": true,
+    "display_name": "Court of Appeals",
+    "external_identifier": 2,
+    "locations": [
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Adelson Educational Campus",
+        "location_id": 1000011,
+        "location_name": "Adelson Educational Campus"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Advanced Technologies Academy",
+        "location_id": 1000028,
+        "location_name": "Advanced Technologies Academy"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Albert M. Lowry High School",
+        "location_id": 1000005,
+        "location_name": "Albert M. Lowry High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "A-Tech",
+        "location_id": 1000018,
+        "location_name": "A-Tech"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Bishop Gorman High School",
+        "location_id": 1000008,
+        "location_name": "Bishop Gorman High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Bishop Manogue",
+        "location_id": 1000020,
+        "location_name": "Bishop Manogue"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Canyon Springs High School",
+        "location_id": 1000027,
+        "location_name": "Canyon Springs High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Carson City",
+        "location_id": 1000032,
+        "location_name": "Carson City"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Carson City Courtroom",
+        "location_id": 1000024,
+        "location_name": "Carson City Courtroom"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Churchill County High School",
+        "location_id": 1000009,
+        "location_name": "Churchill County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Douglas County High School",
+        "location_id": 1000017,
+        "location_name": "Douglas County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Elko High School",
+        "location_id": 1000006,
+        "location_name": "Elko High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Faith Lutheran Academy",
+        "location_id": 1000026,
+        "location_name": "Faith Lutheran Academy"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Hyde Park Middle School",
+        "location_id": 1000031,
+        "location_name": "Hyde Park Middle School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas",
+        "location_id": 1000023,
+        "location_name": "Las Vegas"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas Courtroom",
+        "location_id": 1000025,
+        "location_name": "Las Vegas Courtroom"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Las Vegas Office",
+        "location_id": 1000001,
+        "location_name": "Las Vegas Office"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Liberty High School",
+        "location_id": 1000029,
+        "location_name": "Liberty High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Lincoln County High School",
+        "location_id": 1000015,
+        "location_name": "Lincoln County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Pahrump Valley High School",
+        "location_id": 1000013,
+        "location_name": "Pahrump Valley High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Palo Verde High School",
+        "location_id": 1000037,
+        "location_name": "Palo Verde High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Reed High School",
+        "location_id": 1000022,
+        "location_name": "Reed High School"
+      },
+      {
+        "calendar_event_flag": false,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000034,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": false,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000016,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Regional Justice Center",
+        "location_id": 1000002,
+        "location_name": "Regional Justice Center"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Reno High School",
+        "location_id": 1000012,
+        "location_name": "Reno High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Sparks High School",
+        "location_id": 1000007,
+        "location_name": "Sparks High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Spring Creek High School",
+        "location_id": 1000004,
+        "location_name": "Spring Creek High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)",
+        "location_id": 1000030,
+        "location_name": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "The National Judicial College",
+        "location_id": 1000003,
+        "location_name": "The National Judicial College"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Tonopah",
+        "location_id": 1000014,
+        "location_name": "Tonopah"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Unknown",
+        "location_id": 1000036,
+        "location_name": "Unknown"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Valley High School",
+        "location_id": 1000021,
+        "location_name": "Valley High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Videoconference",
+        "location_id": 1000039,
+        "location_name": "Videoconference"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "West Wendover",
+        "location_id": 1000010,
+        "location_name": "West Wendover"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "White Pine County High School",
+        "location_id": 1000033,
+        "location_name": "White Pine County High School"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "William S. Boyd School of Law - UNLV",
+        "location_id": 1000035,
+        "location_name": "William S. Boyd School of Law - UNLV"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": false,
+        "location_comment": "Yerington",
+        "location_id": 1000019,
+        "location_name": "Yerington"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": true,
+        "location_comment": "Nevada Supreme Court",
+        "location_id": 1000000,
+        "location_name": "Nevada Supreme Court"
+      },
+      {
+        "calendar_event_flag": true,
+        "case_location_flag": true,
+        "location_comment": "Nevada Court of Appeals",
+        "location_id": 1000038,
+        "location_name": "Nevada Court of Appeals"
+      }
+    ],
+    "modified_date": "2026-06-06T05:38:15.666179Z",
+    "modified_user_id": "61ce960d-9810-48b1-8a6c-e7c74b4e7f1e",
+    "note": "Court of Appeals",
+    "resource_id": "74764f58-a87f-4ec5-8233-7a1255e410b3"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "arguments": [],
+  "case_group_flag": true,
+  "case_name": "BYRD (MARSHA) v. STATE (CRIMINAL)",
+  "case_name_full": "MARSHA STEWART BYRD v. THE STATE OF NEVADA",
+  "case_name_short": "",
+  "case_uuid": "c97b385c-0a71-4389-9794-220915b827df",
+  "class_group_type": "",
+  "class_group_type_id": 10008,
+  "classification_id": null,
+  "closed_flag": false,
+  "court_abbreviation": "",
+  "court_id": "nevapp",
+  "date_filed": "2026-12-16",
+  "datetime_filed": "2026-12-16T22:08:00Z",
+  "docket_number": "92795-COA",
+  "docket_type": "criminal",
+  "docket_type_raw": [
+    "Criminal Appeal",
+    "Other",
+    "Post-Conviction"
+  ],
+  "entries": [],
+  "location": "Nevada Court of Appeals",
+  "location_id": 0,
+  "originating_cases": [
+    {
+      "case_number": "A858514",
+      "court_id": "nevdistct8",
+      "court_name": "Eighth Judicial District Court, Clark County"
+    },
+    {
+      "case_number": "C349392",
+      "court_id": "nevdistct8",
+      "court_name": "Eighth Judicial District Court, Clark County"
+    }
+  ],
+  "panel_flag": true,
+  "parties": [],
+  "transfers": [
+    {
+      "court_id": "nevdistct8",
+      "direction": "inbound",
+      "docket_number": "A858514",
+      "reason": "appeal"
+    },
+    {
+      "court_id": "nevdistct8",
+      "direction": "inbound",
+      "docket_number": "C349392",
+      "reason": "appeal"
+    }
+  ]
+}
