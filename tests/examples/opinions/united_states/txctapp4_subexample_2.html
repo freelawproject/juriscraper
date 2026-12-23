@@ -1,206 +1,498 @@
-<html><head><title>
+
+
+<!DOCTYPE html />
+<html lang="en">
+<head id="ctl00_Head1"><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><title>
 	Case Detail
-</title>
-    <header>
-        </header>
-        </head><body><div class="container-fluid" id="content">
+</title><meta name="description" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="shortcut icon" href="/ico/favicon.ico" /><link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet" />
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+
+    <link href="css/bootstrap.css" rel="stylesheet" /><link href="css/bootstrap-responsive.css" rel="stylesheet" />
+    <script src="../scripts/bootstrap.min.js"></script>
+
+    <link href="css/searchoca.css" rel="stylesheet" /><link href="/bundles/sitecss.css?v=w1RgAp9P1-TRSp9_uic2MTh7dSul2uGaoRz7-ez4hlA1" rel="stylesheet"/>
+<script src="/bundles/sitescripts.js?v=kvElNWWqS6AVvDqCfHD5B3KVcfON8RSpkz1RLGBv4wg1"></script>
+
+
+    <script language="javascript" type="text/javascript">
+        function loadXMLDoc(url) {
+            // window.clipboardData.setData("text", url);
+            // alert(url);
+            if (window.clipboardData) {
+                window.clipboardData.setData('text', url);
+                alert('The text is copied to your clipboard...' + url);
+            }
+            else {
+                var clipboarddiv = document.getElementById('divclipboardswf');
+                if (clipboarddiv == null) {
+                    clipboarddiv = document.createElement('div');
+                    clipboarddiv.setAttribute("name", "divclipboardswf");
+                    clipboarddiv.setAttribute("id", "divclipboardswf");
+                    document.body.appendChild(clipboarddiv);
+                }
+                clipboarddiv.innerHTML = '<embed src="clipboard.swf" FlashVars="clipboard=' +
+                    encodeURIComponent(url) + '" width="0" height="0" type="application/x-shockwave-flash"></embed>';
+                copyIntoClipboard(url);
+                alert('Clip board copy did not work in none IE browser, select link and right click to copy link...' + url);
+            }
+            return false;
+        }
+        function copyIntoClipboard(text) {
+
+            var flashId = 'flashId-HKxmj5';
+
+            /* Replace this with your clipboard.swf location */
+            var clipboardSWF = 'http://appengine.bravo9.com/copy-into-clipboard/clipboard.swf';
+
+            if (!document.getElementById(flashId)) {
+                var div = document.createElement('div');
+                div.id = flashId;
+                document.body.appendChild(div);
+            }
+            document.getElementById(flashId).innerHTML = '';
+            var content = '<embed src="' +
+                clipboardSWF +
+                '" FlashVars="clipboard=' + encodeURIComponent(text) +
+                '" width="0" height="0" type="application/x-shockwave-flash"></embed>';
+            document.getElementById(flashId).innerHTML = content;
+        }
+    </script>
+
+    <!-- script src="scripts/search.js"></script -->
+    <!-- this js section for managing window resizing -->
+
+    <script type="text/javascript" src="scripts/hideheader.js"></script>
+
+    <script type="text/javascript">
+        var baseUrl = '/';
+
+        var count = 0;
+
+        $(document).ready(function () {
+            window.onresize = (function () {
+                    InitializeWindowSettings();
+            });
+
+        });
+
+    </script>
+    <script type="text/javascript">
+
+    </script>
+
+    <style type="text/css">
+        .footer dd {
+            color: #96B7D4;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            height: 30px;
+        }
+
+        .panel-phone ul.nav-list {
+            font-size: 1em !important;
+        }
+    </style>
+
+
+</head>
+<body>
+    <!--[if lt IE 7]>
+			<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
+    <![endif]-->
+    <header id="top-header" class="header-main no-print">
+        <div id="mainnav" class="mainnav">
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="brand span6">
+                        <a class="brand" href="https://www.txcourts.gov/">
+                            <div class="brand-block">Texas Judicial</div>
+                            <p class="brandp">Branch</p>
+                        </a>
+                    </div>
+                    <div class="span3 text-right">
+                        <ul class="inline">
+                            <li>
+                                <a href="#MainContent"><span class="sr-only">Skip to main content</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <nav class="span3">
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- top nav -->
+    <nav class="navbar tcomenu no-print">
+        <div class="navbar-inner">
+            <div class="container-fluid">
+                <button type="button" class="btn btn-navbar btn-small" data-toggle="collapse" data-target="#nav1">Menu</button>
+                <div class="nav-collapse collapse" id="nav1">
+                    <ul class="nav">
+  <li class="menuborder active"><a href="http://www.txcourts.gov/">Home</a></li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Courts<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li>
+        <div class="tcomenu-content">
+          <ul class="span3 unstyled">
+            <li><a href="http://www.txcourts.gov/about-texas-courts/" target="_self">About Texas Courts</a></li>
+            <li><a href="http://www.txcourts.gov/supreme/" target="_self">Supreme Court</a></li>
+            <li><a href="http://www.txcourts.gov/cca/" target="_self">Court of Criminal Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/1stcoa/" target="_self">1<sup>st</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/2ndcoa/" target="_self">2<sup>nd</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/3rdcoa/" target="_self">3<sup>rd</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/4thcoa/" target="_self">4<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/5thcoa/" target="_self">5<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/6thcoa/" target="_self">6<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/7thcoa/" target="_self">7<sup>th</sup> Court of Appeals</a></li></ul><ul class=" span3 unstyled "><li><a href="http://www.txcourts.gov/8thcoa/" target="_self">8<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/9thcoa/" target="_self">9<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/10thcoa/" target="_self">10<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/11thcoa/" target="_self">11<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/12thcoa/" target="_self">12<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/13thcoa/" target="_self">13<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/14thcoa/" target="_self">14<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/15thcoa/" target="_self">15<sup>th</sup> Court of Appeals</a></li>
+            <li><a href="http://www.txcourts.gov/courts/non-appellate-courts/multi-district-litigation-panel/" target="_self">Multi-District Litigation Panel</a></li>
+            <li><a href="http://www.txcourts.gov/courts/non-appellate-courts/specialty-courts/" target="_self">Specialty Courts</a></li>
+            <li><a href="http://www.txcourts.gov/courts/non-appellate-courts/trial-courts/" target="_self">Trial Courts</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Rules &amp; Forms<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li><a href="http://www.txcourts.gov/rules-forms/forms/" target="_self">Forms</a></li>
+      <li><a href="http://www.txcourts.gov/rules-forms/rules-advisories/" target="_self">Rules Advisories</a></li>
+      <li><a href="http://www.txcourts.gov/rules-forms/rules-standards/" target="_self">Rules & Standards</a></li>
+    </ul>
+  </li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Organizations<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li>
+        <div class="tcomenu-content">
+          <ul class="unstyled border-rt pull-left">
+            <li class="header">Policy &amp; Funding</li>
+            <li><a href="http://www.txcourts.gov/organizations/policy-funding/administrative-judicial-regions/" target="_self">Administrative Judicial Regions</a></li>
+            <li><a href="http://texaschildrenscommission.gov/" target="_blank">Children's Commission</a></li>
+            <li><a href="http://www.txcourts.gov/organizations/policy-funding/criminal-justice-integrity-unit/" target="_self">Criminal Justice Integrity Unit</a></li>
+            <li><a href="http://www.txcourts.gov/jbcc/" target="_self">Judicial Branch Certification Commission</a></li>
+            <li><a href="http://www.txcourts.gov/jcit/" target="_self">Judicial  Committee on Information Technology</a></li>
+            <li><a href="http://www.txcourts.gov/jcc/" target="_self">Judicial Compensation Commission</a></li>
+            <li><a href="http://www.txcourts.gov/scac/" target="_self">Supreme Court Advisory Committee</a></li>
+            <li><a href="http://www.txcourts.gov/organizations/policy-funding/task-force-on-judicial-emergency-preparedness/" target="_self">Task Force on Judicial Emergency Preparedness</a></li>
+            <li><a href="http://www.texasatj.org/" target="_blank">Texas Access to Justice Commission</a></li>
+            <li><a href="http://www.teajf.org/index.aspx" target="_blank">Texas Access to Justice Foundation</a></li>
+            <li><a href="http://www.txcourts.gov/organizations/policy-funding/texas-commission-to-expand-civil-legal-services/" target="_self">Texas Commission to Expand Civil Legal Services</a></li>
+            <li><a href="http://www.tidc.texas.gov" target="_blank">Texas Indigent Defense Commission</a></li>
+            <li><a href="http://www.txcourts.gov/tjc/" target="_self">Texas Judicial Council</a></li>
+            <li><a href="http://www.txcourts.gov/organizations/policy-funding/timothy-cole-exoneration-review-commission/" target="_self">Timothy Cole Exoneration Review Commission</a></li>
+          </ul>
+          <ul class="unstyled pull-left">
+            <li class="header">Agencies</li>
+            <li><a href="http://www.ocfw.texas.gov/" target="_blank">Office of Capital and Forensic Writs</a></li>
+            <li><a href="http://www.txcourts.gov/oca/" target="_self">Office of Court Administration</a></li>
+            <li><a href="http://www.scjc.texas.gov/" target="_blank">State Commission on Judicial Conduct</a></li>
+            <li><a href="http://www.sll.texas.gov/" target="_blank">State Law Library</a></li>
+            <li><a href="http://www.spa.texas.gov/" target="_blank">State Prosecuting Attorney</a></li>
+          </ul>
+          <ul class="unstyled border-lt pull-left">
+            <li class="header">Bar &amp; Education</li>
+            <li><a href="http://www.ble.state.tx.us/ " target="_blank">Board of Law Examiners</a></li>
+            <li><a href="http://www.txcourts.gov/organizations/bar-education/judicial-education/" target="_self">Judicial Education</a></li>
+            <li><a href="http://www.texasbar.com/" target="_blank">State Bar of Texas</a></li>
+            <li><a href="http://www.tbls.org/Default.aspx " target="_blank">Texas Board of Legal Specialization</a></li>
+            <li><a href="http://www.legalethicstexas.com/Home.aspx " target="_blank">Texas Center for Legal Ethics</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Publications &amp; Training<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li><a href="http://www.txcourts.gov/publications-training/judicial-ethics-bench-books/" target="_self">Judicial Ethics & Bench Books</a></li>
+      <li><a href="http://www.txcourts.gov/publications-training/legislative-information/" target="_self">Legislative Information</a></li>
+      <li><a href="http://www.txcourts.gov/publications-training/publications/" target="_self">Publications</a></li>
+      <li><a href="http://www.txcourts.gov/publications-training/training-materials/" target="_self">Training Materials</a></li>
+    </ul>
+  </li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Programs &amp; Services<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li><a href="http://www.txcourts.gov/programs-services/certification-registration-licensing/" target="_self">Certification, Registration & Licensing</a></li>
+      <li><a href="http://www.txcourts.gov/cip/" target="_self">Collection Improvement Program</a></li>
+      <li><a href="http://www.txcourts.gov/ccs/" target="_self">Court Consultant Services</a></li>
+      <li><a href="http://www.txcourts.gov/dvrp/" target="_self">Domestic Violence Resource Program</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/electronic-filing/" target="_self">Electronic Filing</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/guardianship-compliance-project/" target="_self">Guardianship Compliance Project</a></li>
+      <li><a href="http://www.tidc.texas.gov/" target="_blank">Indigent Defense</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/interpretation-translation/" target="_self">Interpretation & Translation</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/legal-aid/" target="_self">Legal Aid</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/self-help/" target="_self">Self-Help</a></li>
+      <li><a href="http://www.txcourts.gov/programs-services/statewide-ecitation-system/" target="_self">Statewide eCitation System</a></li>
+    </ul>
+  </li>
+  <li class="menuborder dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">Judicial Data<span class="sr-only">Click to expand submenu</span><b class="caret"></b></a><ul class="dropdown-menu">
+      <li><a href="http://card.txcourts.gov/" target="_blank">Court Activity Database</a></li>
+      <li><a href="http://www.txcourts.gov/judicial-directory/" target="_self">Judicial Directory</a></li>
+      <li><a href="http://www.txcourts.gov/open-records-policy/" target="_self">Open Records Policy</a></li>
+      <li><a href="http://www.txcourts.gov/reporting-to-oca/" target="_self">Reporting to OCA</a></li>
+      <li><a href="http://www.txcourts.gov/statistics/" target="_self">Statistics & Other Data</a></li>
+      <li><a href="http://www.txcourts.gov/judicial-data/vexatious-litigants/" target="_self">Vexatious Litigants</a></li>
+    </ul>
+  </li>
+  <li class="menuborder"><a href="http://www.efiletexas.gov/" target="_blank">eFile Texas</a></li>
+  <li class="menuborder"><a href="http://www.txcourts.gov/media/" target="_self">Media</a></li>
+</ul>
+                </div>
+                <!--/.nav-collapse -->
+            </div>
+        </div>
+    </nav>
+    <!-- end top nav -->
+    <!-- side nav -->
+    <div class="container-fluid" id="content">
         <div class="row-fluid tcopage-header">
             <div class="span4 no-print">
-                <h1>
+                <h1 id="pageName">
                     Fourth Court of Appeals
                 </h1>
             </div>
             <div class="span4 search no-print">
             </div>
             <div class="span4 search no-print">
+                <form class="form-inline pull-right" method="get" action="https://www.txcourts.gov/search-result-page.aspx">
                     <div class="input-append input-push-top no-print">
-                        <label>
-                            <span>Site Search</span></label>
-                            <i></i>
+                        <label for="searchInput">
+                            <span class="sr-only">Site Search</span></label>
+                        <input class="span10" id="searchInput" name="q" placeholder="Site Search" type="text"
+                            required="required" />
+                        <button type="submit" class="btn btn-primary" title="Search">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </div>
+                </form>
             </div>
         </div>
+
         <div class="row-fluid no-print">
             <div class="span6 pull-left">
-                    <ul>
-                        <li><a href="https://www.txcourts.gov/">Home</a><span>/</span></li>
-                        <li>Courts<span>/</span></li>
-                        <li><a href="https://www.txcourts.gov//4thcoa.aspx">Fourth Court of Appeals</a></li>
+                <nav class="pull-left">
+                    <ul class="breadcrumb breadcrumbsBackColor">
+                        <li><a href="https://www.txcourts.gov/">Home</a><span class="divider">/</span></li>
+                        <li>Courts<span class="divider">/</span></li>
+                        <li class="active"><a href="https://www.txcourts.gov//4thcoa.aspx">Fourth Court of Appeals</a></li>
                     </ul>
+                </nav>
             </div>
             <div class="span6">
             </div>
         </div>
+
+        
+
         <div class="row-fluid">
+            <!--Start:main page content-->
             <div class="span2 no-print">
-                <div class="panel-heading-no-collapse">Case Information<i></i></div>
-  <div class="panel-heading-no-collapse">
-                        Administration
-                            <i></i>
+                <nav class="panel panel-phone no-print"><div class="panel-heading-no-collapse">Case Information<i class="icon-caret-right pull-right"></i></div>
+  <ul class="nav nav-list">
+    <li><a href="/CaseSearch.aspx?coa=coa04&amp;s=c">Case Search</a></li>
+    <li><a href="/CaseSearch.aspx?coa=coa04&amp;d=1">Document Search</a></li>
+    <li><a href="/Events/default.aspx?coa=coa04">Event Reports</a></li>
+    <li><a href="/DocketSrch.aspx?coa=coa04">Released Orders/Opinions</a></li>
+    <li><a href="/Submission.aspx?coa=coa04">Case Submissions</a></li>
+    <li><a href="/submittedCases.aspx?coa=coa04">Submitted Cases</a></li>
+    <li><a href="/SubmissionsArchive.aspx?coa=coa04&amp;s=c">Oral Arguments Archive</a></li>
+    <li><a href="https://casemail.txcourts.gov/?coa=coa04">Case Mail</a></li>
+  </ul></nav>
+
+
+                
+                <nav id="ctl00_adminLinks" class="panel panel-phone no-print">
+                    <div class="panel-heading-no-collapse">
+                        Appellate Staff Only
+                            <i class="icon-caret-right pull-right"></i>
                     </div>
-                    <ul>
+                    <ul class="nav nav-list">
                         <li>
+                            
                         </li>
+                        
                         <li>
-                            <a href="/login.aspx?coa=coa04">Log In</a>
+                            <a id="ctl00_lnkLogin" href="/login.aspx?coa=coa04">Log In</a>
                         </li>
+                        
                     </ul>
+                </nav>
             </div>
+
             <div class="span10" id="MainContent">
+
+                <form name="aspnetForm" method="post" action="./Case.aspx?cn=04-23-01077-CV&amp;coa=coa04" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="" />
+
+
+<script src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvsPi2TxEcqoaXSo4PqjDh9BzHkGtA7L2fdD6Az2gjN0uFn1e6J_ZN6bOTdfi0FS8k9ff2-3ZufqwUos_NBEEyWXT2hpk6VL22rQyYf_Ty0R7uXsZc1G_jkAhmqm91EyHwi98tQc0AyFWjHo2fZU0SN01&amp;t=ffffffffaac22c18" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="C606338E" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="XyCuY/ziCvcJQeClm9Sy8FB323yuDN7Bh9y4TKUxocIVrkAI6sP4Q8oIGmlHnSjxycFJCIkRenoc6hwmIm2mvXj4NN2Zu/pTSolatj5TQv+WoQPuhQW0VrshrX3X1Wo9Hosc7L2swwedW3PTwTSOB3ixoJE/SjLWAXvVK2Nk5FD0202m8MywqOu8kOSlYQUtEHKwE5kXH9B9Ca147hWxdF1fmRVVeOEvMkJjyMysaISMU/ekUyBl3s74jxxah+l3HO+LTyONAO3iAtimIpvClevK7IpVyu/8HbAPk/w3E2LLt16AD05+uZmYJmcUSctmHmEefJJ1ixIJ58F7AP+mb399Voq+xkjngO7abrjrOlAcZKa/EQK9u9onmXPxf4sRNziENvsNBtOYhM2S2DJq7Q==" />
+
+                    
+                    
+    
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$hfGridSorts" id="ctl00_ContentPlaceHolder1_hfGridSorts" value="BriefsSort=EventDate;BriefsSortDirection=DESC;EventsSort=EventDate;EventsSortDirection=DESC" />
     <div id="main-panel-content">
         <div id="main-content-head" class="panel-heading">
             Case:
-            04-23-00828-CV
-            &#160;&#160;&#160;
+            04-23-01077-CV
+            &nbsp;&nbsp;&nbsp;
         </div>
         <div id="main-content" class="panel-content">
             <div id="printfriendly" class="row-fluid no-print">
-                <div class="span2">
-                    <strong><a href="https://search.txcourts.gov/Case.aspx?cn=04-23-00828-CV&amp;coa=coa04&amp;p=1"><i></i>
-                        Print-Friendly</a> </strong>
+                <div class="span2" style="float: left;">
+                    <strong><a id="ctl00_ContentPlaceHolder1_lnkCasePdf" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$lnkCasePdf&#39;,&#39;&#39;)"><i class="fa fa-print"></i> Print-Friendly PDF</a></strong>
+                    
                 </div>
                 <div id="linkCaseMail" class="span3">
-                    <strong><a href="https://casemail.txcourts.gov/CaseAdd.aspx?coa=coa04&amp;FullCaseNumber=04-23-00828-CV&amp;cID=coa4">
-                        <i></i>&#160;Add to CaseMail</a></strong>
+                    <strong><a href='https://casemail.txcourts.gov/CaseAdd.aspx?coa=coa04&FullCaseNumber=04-23-01077-CV&cID=coa4'>
+                        <i class="fa fa-envelope-o"></i>&nbsp;Add to CaseMail</a></strong>
                 </div>
             </div>
-            <div class="row-fluid">
+
+            <div class="row-fluid" style="display: block">
                 <div class="span12">
                     <div class="panel" id="panelTextSelection">
                         <div class="panel-content">
                             <div id="case" class="row-fluid">
                                 <div class="span2">
-                                    <label>
+                                    <label class="form1">
                                         Case:
                                     </label>
                                 </div>
-                                <div class="span10">
+                                <div class="span10" style="float: left;">
                                     <div>
                                         <strong>
-                                            04-23-00828-CV
+                                            04-23-01077-CV
                                         </strong>
                                     </div>
                                 </div>
                             </div>
                             <div class="row-fluid">
                                 <div class="span2">
-                                    <label>
+                                    <label class="form1">
                                         Date Filed:
                                     </label>
                                 </div>
                                 <div class="span10">
                                     <div>
-                                        09/05/2023
+                                        12/14/2023
                                     </div>
                                 </div>
                             </div>
                             <div class="row-fluid">
                                 <div class="span2">
-                                    <label>
+                                    <label class="form1">
                                         Case Type:
                                     </label>
                                 </div>
                                 <div class="span10">
-                                    Termination of parental rights or conservatorship - accelerated
+                                    Miscellaneous/other civil
                                 </div>
                             </div>
                             <div class="row-fluid">
                                 <div class="span2">
-                                    <label>
+                                    <label class="form1">
                                         Style:
                                     </label>
                                 </div>
                                 <div class="span10">
-                                    In the Interest of R.P., a Child&#160;
+                                    Hannah Roberts&nbsp;
                                 </div>
                             </div>
                             <div class="row-fluid">
                                 <div class="span2">
-                                    <label>
+                                    <label class="form1">
                                         v.:
                                     </label>
                                 </div>
                                 <div class="span10">
-                                    &#160;
+                                    Jason Burnett&nbsp;
                                 </div>
                             </div>
                             <div id="ctl00_ContentPlaceHolder1_COAOnly">
+	
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Orig Proc:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        No&#160;
+                                        No&nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Transfer From:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Transfer In:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Transfer Case:
                                         </label>
                                     </div>
                                     <div class="span8">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Transfer To:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Transfer Out:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Pub Service:
                                         </label>
                                     </div>
                                     <div class="span10">
-                                        West Publishing&#160;
+                                        West Publishing&nbsp;
                                     </div>
                                 </div>
+                            
 </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row-fluid">
+            <div class="row-fluid" style="display: block">
                 <div class="span12">
                     <div class="panel" id="Div3">
                         <div class="panel-heading panel-heading-content">
@@ -208,49 +500,27 @@
                         </div>
                         <div class="panel-content">
                             <div id="ctl00_ContentPlaceHolder1_pnlBriefs">
-                                <div id="ctl00_ContentPlaceHolder1_grdBriefs" class="RadGrid RadGrid_Default">
-	<table class="rgMasterTable rgClipCells">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+	
+                                <div class="data-grid-frame">
+<div>
+		<table class="data-grid grid-dark" cellspacing="0" rules="rows" border="1" id="ctl00_ContentPlaceHolder1_grdBriefs" width="100%">
 			<tr>
-				<th scope="col"><a title="Click here to sort">Date</a>&#160;</th><th scope="col"><a title="Click here to sort">Event Type</a></th><th scope="col"><a title="Click here to sort">Description</a></th><th scope="col">Document</th>
+				<th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdBriefs&#39;,&#39;Sort$EventDate&#39;)">Date</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='on'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdBriefs&#39;,&#39;Sort$EventType&#39;)">Event Type</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th class="hide-narrow" scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdBriefs&#39;,&#39;Sort$Description&#39;)">Description</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col">Document</th>
+			</tr><tr>
+				<td colspan="8">
+        <b>No briefs.</b>
+    </td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgRow">
-			<td>11/07/2023</td><td>Brief filed - oral argument not requested</td><td>Appellee</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=fde259a1-f475-4339-a0ac-aebb4277e738&amp;coa=coa04&amp;DT=BRIEF%20FLD%20NO&amp;MediaID=0a9c2c4e-359c-45c9-ab71-a9d91c29e728"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>10/04/2023</td><td>Brief filed - oral argument not requested</td><td>Appellant</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=164fbc7c-371e-4bb2-851b-c8034748146c&amp;coa=coa04&amp;DT=BRIEF%20FLD%20NO&amp;MediaID=0a582f01-61d5-476f-9c7f-007a41bbee5b"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr>
-		</tbody>
-	</table><div id="ctl00_ContentPlaceHolder1_grdBriefs_SharedCalendarContainer">
-	</div>	</div>
+		</table>
+	</div>
+</div>
+                            
 </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row-fluid">
+            <div class="row-fluid" style="display: block">
                 <div class="span12">
                     <div class="panel" id="Div4">
                         <div class="panel-heading panel-heading-content">
@@ -258,199 +528,181 @@
                         </div>
                         <div class="panel-content">
                             <div id="ctl00_ContentPlaceHolder1_pnlEvents">
-                                <div id="ctl00_ContentPlaceHolder1_grdEvents" class="RadGrid RadGrid_Default">
-	<table class="rgMasterTable rgClipCells">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+	
+                                <div class="data-grid-frame">
+<div>
+		<table class="data-grid grid-dark" cellspacing="0" rules="rows" border="1" id="ctl00_ContentPlaceHolder1_grdEvents" width="100%">
 			<tr>
-				<th scope="col"><a title="Click here to sort">Date</a></th><th scope="col"><a title="Click here to sort">Event Type</a></th><th scope="col"><a title="Click here to sort">Disposition</a></th><th scope="col">Document</th>
+				<th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdEvents&#39;,&#39;Sort$EventDate&#39;)">Date</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='on'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdEvents&#39;,&#39;Sort$EventType&#39;)">Event Type</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th class="hide-narrow" scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdEvents&#39;,&#39;Sort$Disposition&#39;)">Disposition</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col">Document</th>
+			</tr><tr>
+				<td width="75">05/22/2024</td><td width="125">Internal memo</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl02_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=31ee21e0-28e6-4b48-912f-fb232b9cdf7e&amp;coa=coa04&amp;DT=Other&amp;MediaID=fce2f2ea-d5b4-459a-9960-260db333fce4" target="_blank"> [ PDF/333 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Return Mail </td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">05/13/2024</td><td width="125">Mandate issued</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl03_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=64449577-fa5c-47f5-84f1-29ed38a10907&amp;coa=coa04&amp;DT=MANDATE ISSD&amp;MediaID=cecd64d6-5680-4dcb-8a8b-6db94053a81e" target="_blank"> [ PDF/243 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">02/28/2024</td><td width="125">Motion to dismiss disposed</td><td class="hide-narrow">Filing is Moot</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">02/28/2024</td><td width="125">Memorandum opinion issued</td><td class="hide-narrow">Dismissed-Want of Jurisdiction</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl05_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=5bbf5caa-95b2-4a60-9015-1e7c9b1b1691&amp;coa=coa04&amp;DT=Opinion&amp;MediaID=352fcfa1-afd1-48fb-961f-74cfe34efc2f" target="_blank"> [ PDF/141 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">JUDGMENT 2/28/24 </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=1cb312d0-e75a-42ad-88f8-d16799fa8595&amp;coa=coa04&amp;DT=Opinion&amp;MediaID=5a6643c8-8900-4676-9f7b-12faa42e0ff7" target="_blank"> [ PDF/163 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Memorandum Opinion</td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=138786d6-c913-46f5-a7ed-e0d51f387788&amp;coa=coa04&amp;DT=MEM OPINION ISSD&amp;MediaID=5b081e87-9d6c-4f3c-8c30-51117d470b8d" target="_blank"> [ PDF/97 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">02/28/2024</td><td width="125">Submitted</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">02/28/2024</td><td width="125">Set for submission on briefs</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">02/01/2024</td><td width="125">Response filed</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl08_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=671497af-1788-45af-a5cd-049e514d1e3b&amp;coa=coa04&amp;DT=Response&amp;MediaID=64467bf3-5c3b-4c4f-b848-ede770832d98" target="_blank"> [ PDF/63 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">letter </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=b33b742c-c619-4e00-9637-8c60f001639d&amp;coa=coa04&amp;DT=Response&amp;MediaID=cc9a0153-6b4d-482c-b386-906abd37fdc0" target="_blank"> [ PDF/349 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Response </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=18ec889f-b6b0-4a7b-ab75-fda6ab18f233&amp;coa=coa04&amp;DT=RESP FLD&amp;MediaID=309b3950-ebd5-4448-9060-955d4cae10cd" target="_blank"> [ PDF/83 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">01/08/2024</td><td width="125">Response filed</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl09_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=3b7b1183-18ee-460f-b47a-db203956235a&amp;coa=coa04&amp;DT=Response&amp;MediaID=999e5a65-2ff7-4a67-b4d5-7fee414cb67c" target="_blank"> [ PDF/649 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Affidavit  </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=86b901f0-6fde-4b31-b7db-31130801f904&amp;coa=coa04&amp;DT=Response&amp;MediaID=655d36f3-4952-48b8-9f4e-17448bd39ba0" target="_blank"> [ PDF/1.41 MB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Motion to dismiss  </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=b9086e3f-1d50-4a73-8673-3e53109c47ff&amp;coa=coa04&amp;DT=RESP FLD&amp;MediaID=348f1521-ca15-455c-b5ad-43b1660f48e9" target="_blank"> [ PDF/83 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">01/08/2024</td><td width="125">Waiver</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl10_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=1ede41bd-28a5-4378-a6e1-650571550a6c&amp;coa=coa04&amp;DT=Other&amp;MediaID=7a575ea7-9baf-4f73-a5d9-8cc5154bebf6" target="_blank"> [ PDF/650 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">affidavit  </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=e9abf701-6552-4dd0-b68c-fcdc9fd18048&amp;coa=coa04&amp;DT=WAIVER&amp;MediaID=117edb94-60c5-4b81-938c-689fc631f9c8" target="_blank"> [ PDF/83 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">01/08/2024</td><td width="125">Docketing statement filed</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl11_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=53513d3f-b6b5-44d1-a8f3-559d26c26e13&amp;coa=coa04&amp;DT=Other&amp;MediaID=8bc07cc9-a51d-4cbb-8919-fb28bc7e8894" target="_blank"> [ PDF/1.46 MB ] </a></td><td class="docLink" align="left" nowrap="nowrap">ds </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=094acc9e-d8b3-40db-abf5-3c700db4643d&amp;coa=coa04&amp;DT=DS FLD&amp;MediaID=a0ae1d5a-4b6c-4c27-9bdf-9cd0614f915e" target="_blank"> [ PDF/84 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">01/05/2024</td><td width="125">Motion to dismiss filed</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl12_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=b107c582-ed54-4a90-90b8-548dcf969179&amp;coa=coa04&amp;DT=MT DISM FLD&amp;MediaID=aa9415a8-e685-4fa0-80f2-fb32fec55e80" target="_blank"> [ PDF/84 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">01/05/2024</td><td width="125">Order entered</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl13_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=d2c667f2-39f8-4e5a-bace-461526fccf62&amp;coa=coa04&amp;DT=Order&amp;MediaID=7f472c4c-c588-40d3-a33b-ec49a0660978" target="_blank"> [ PDF/172 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Order </td>
+						</tr><tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=8a4744e8-1de9-401a-ad83-0ef2726b2dd9&amp;coa=coa04&amp;DT=ORDER ENTERED&amp;MediaID=8947c8b6-8481-42fc-a586-d56a9a62d124" target="_blank"> [ PDF/284 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">01/02/2024</td><td width="125">Clerks record filed</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl14_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=c97f4c06-0f71-4e1d-9ed5-47fa41ca1f8d&amp;coa=coa04&amp;DT=CLK RECORD FLD&amp;MediaID=8e1d62b7-0a7b-4c88-832a-f63a1efae8c1" target="_blank"> [ PDF/83 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">12/14/2023</td><td width="125">Notice of appeal filed in court of appeals</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+					<table class="docGrid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdEvents_ctl15_gridDocument" width="100%">
+						<tr>
+							<td class="docLink" align="left" nowrap="nowrap"><a href="SearchMedia.aspx?MediaVersionID=08d8009b-c2ee-4a19-8de8-8467a56b65e0&amp;coa=coa04&amp;DT=NOA FLD/COA&amp;MediaID=bb74c437-5363-4025-98fc-753cabd36940" target="_blank"> [ PDF/116 KB ] </a></td><td class="docLink" align="left" nowrap="nowrap">Notice</td>
+						</tr>
+					</table>
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">12/14/2023</td><td width="125">Case began in court of appeals</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="75">11/27/2023</td><td width="125">Notice of appeal filed in trial court</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
+			</tr><tr>
+				<td width="75">11/09/2023</td><td width="125">Judgment signed by trial court judge</td><td class="hide-narrow">&nbsp;</td><td align="left" width="160">
+                                                    <div>
+
+				</div>
+                                                </td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgRow">
-			<td>03/06/2024</td><td>Motion for en banc reconsideration filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=350644b0-50c4-4b01-b18a-582282053699&amp;coa=coa04&amp;DT=MT%20ENBANC%20FLD&amp;MediaID=78a0f45b-ddd6-414f-b54d-437272104773"> [ PDF/85 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>03/06/2024</td><td>Motion for rehearing filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=6513e407-b44e-4322-874c-21e84d17acca&amp;coa=coa04&amp;DT=MT%20REHEAR%20FLD&amp;MediaID=892bd52b-b015-4fff-b010-2650c69f3941"> [ PDF/85 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>02/28/2024</td><td>Opinion issued</td><td>Reversed and Remanded</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=1832fe85-1d5d-46de-b2c8-885bc8672c0e&amp;coa=coa04&amp;DT=Opinion&amp;MediaID=d8f20330-c779-48d4-be37-4ff0bfab869e"> [ PDF/110 KB ] </a></td><td align="left">JUDGMENT 2/28/24 </td>
-					</tr><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=4df7389b-edc9-4524-8f5d-0116b9416d10&amp;coa=coa04&amp;DT=Opinion&amp;MediaID=35d8989e-90fd-4831-a652-73deba171190"> [ PDF/284 KB ] </a></td><td align="left">Opinion</td>
-					</tr><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=8297e6e0-c5ab-4577-bc46-8920153d1fce&amp;coa=coa04&amp;DT=OPINION%20ISSD&amp;MediaID=3fd2717d-4bfd-491c-b10a-ccf7aee2db75"> [ PDF/96 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>12/19/2023</td><td>Submitted</td><td>&#160;</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>11/28/2023</td><td>Set for submission on briefs</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=aacbc3b7-05e3-4158-864f-0f9aa781fd18&amp;coa=coa04&amp;DT=SUBMISSION/BRIEFS&amp;MediaID=0dccc631-9208-4054-9bf1-369e254e30b3"> [ PDF/109 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>11/07/2023</td><td>Case ready to be set</td><td>&#160;</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>11/07/2023</td><td>Brief filed - oral argument not requested</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=fde259a1-f475-4339-a0ac-aebb4277e738&amp;coa=coa04&amp;DT=BRIEF%20FLD%20NO&amp;MediaID=0a9c2c4e-359c-45c9-ab71-a9d91c29e728"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>10/27/2023</td><td>Motion for extension of time to file brief disposed</td><td>Grant motion</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>10/27/2023</td><td>Order entered</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=20dc456a-98e3-4989-8162-f9efd0f2f430&amp;coa=coa04&amp;DT=Order&amp;MediaID=1060cd1a-8b18-4db0-bb21-de2b425277f4"> [ PDF/205 KB ] </a></td><td align="left">Order </td>
-					</tr><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=cd512479-efca-41a8-9799-64fd0670a26a&amp;coa=coa04&amp;DT=ORDER%20ENTERED&amp;MediaID=9875890f-88a6-41f7-836d-fe6f2035feb2"> [ PDF/270 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>10/24/2023</td><td>Motion for extension of time to file brief filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=c6d8e508-fc57-459f-9ac2-114687046e04&amp;coa=coa04&amp;DT=MT%20EXT%20BRIEF%20FLD&amp;MediaID=0cd45d41-a48b-4c5b-8723-b429c54f9869"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>10/06/2023</td><td>Appearance of counsel</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=1cd3b5f7-658b-4c14-b5f6-bcf9d95a93af&amp;coa=coa04&amp;DT=APPEARANCE&amp;MediaID=43a869ec-b120-4562-8861-41405fdc26dd"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>10/04/2023</td><td>Brief filed - oral argument not requested</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=164fbc7c-371e-4bb2-851b-c8034748146c&amp;coa=coa04&amp;DT=BRIEF%20FLD%20NO&amp;MediaID=0a582f01-61d5-476f-9c7f-007a41bbee5b"> [ PDF/107 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>09/14/2023</td><td>Reporters record filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=84c1edc2-54e1-4352-b095-1d46a2967c4e&amp;coa=coa04&amp;DT=RPT%20RECORD%20FLD&amp;MediaID=193ddcb1-9a0c-42d3-a3da-a3a2dfc77e18"> [ PDF/84 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>09/13/2023</td><td>Clerks record filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=2e2a3542-6325-47e7-a73e-415cd1b4bc29&amp;coa=coa04&amp;DT=CLK%20RECORD%20FLD&amp;MediaID=35604c56-e88b-4c62-90ac-5c97e4fd25af"> [ PDF/83 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>09/13/2023</td><td>Reporters record filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=7d74797a-6fd4-4b15-ac59-ebd69ac0c58c&amp;coa=coa04&amp;DT=RPT%20RECORD%20FLD&amp;MediaID=c1eafec6-0136-4c19-af5e-c8ebf34e1e80"> [ PDF/108 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>09/10/2023</td><td>Docketing statement filed</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=022aa93b-fbcf-46c6-adda-e88db4a9c2c7&amp;coa=coa04&amp;DT=DS%20FLD&amp;MediaID=f81b2a02-3cc2-495b-bff5-596a2562a167"> [ PDF/108 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>09/05/2023</td><td>Notice of appeal filed in trial court</td><td>&#160;</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>09/05/2023</td><td>Notice of appeal filed in court of appeals</td><td>&#160;</td><td align="left">
-                                                    <div>
-				<table class="docGrid">
-					<tbody><tr>
-						<td align="left"><a href="SearchMedia.aspx?MediaVersionID=a198842b-6f3d-4808-8878-d3e10b0f36c3&amp;coa=coa04&amp;DT=NOA%20FLD/COA&amp;MediaID=f810411f-e383-45f6-974a-723d96a83d29"> [ PDF/114 KB ] </a></td><td align="left">Notice</td>
-					</tr>
-				</tbody></table>
-			</div>
-                                                </td>
-		</tr><tr class="rgRow">
-			<td>09/05/2023</td><td>Case began in court of appeals</td><td>&#160;</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr><tr class="rgAltRow">
-			<td>08/11/2023</td><td>Judgment signed by trial court judge</td><td>&#160;</td><td align="left">
-                                                    <div>
-			</div>
-                                                </td>
-		</tr>
-		</tbody>
-	</table><div id="ctl00_ContentPlaceHolder1_grdEvents_SharedCalendarContainer">
-	</div>	</div>
+		</table>
+	</div>
+</div>
+                            
 </div>
                         </div>
                     </div>
@@ -464,34 +716,27 @@
                         </div>
                         <div class="panel-content">
                             <div id="ctl00_ContentPlaceHolder1_Panel2">
-                                <div id="ctl00_ContentPlaceHolder1_grdCalendar" class="RadGrid RadGrid_Default">
-	<table class="rgMasterTable rgClipCells">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+	
+                                <div class="data-grid-frame">
+<div>
+		<table class="data-grid grid-dark" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdCalendar" width="100%">
 			<tr>
-				<th scope="col">Set Date</th><th scope="col">Calendar Type</th><th scope="col">Reason Set</th>
+				<th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdCalendar&#39;,&#39;Sort$SetDate&#39;)">Set Date</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdCalendar&#39;,&#39;Sort$CalendarType&#39;)">Calendar Type</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdCalendar&#39;,&#39;Sort$ReasonSet&#39;)">Reason Set</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th>
+			</tr><tr>
+				<td>05/13/2024</td><td>Case Stored</td><td>Case stored</td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td>05/13/2030</td><td>Retention</td><td>Date civil case will be destroyed (6 yrs after mandate)</td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgRow">
-			<td>03/06/2024</td><td>Motion</td><td>Motion for en banc reconsideration</td>
-		</tr><tr class="rgAltRow">
-			<td>03/06/2024</td><td>Motion</td><td>Motion for rehearing</td>
-		</tr><tr class="rgRow">
-			<td>09/05/2023</td><td>Status</td><td>Pending action of court</td>
-		</tr>
-		</tbody>
-	</table><div id="ctl00_ContentPlaceHolder1_grdCalendar_SharedCalendarContainer">
-	</div>	</div>
+		</table>
+	</div>
+</div>
+                            
 </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row-fluid">
+            <div class="row-fluid" style="display: block">
                 <div class="span12">
                     <div class="panel" id="Div6">
                         <div class="panel-heading panel-heading-content">
@@ -499,47 +744,43 @@
                         </div>
                         <div class="panel-content">
                             <div id="ctl00_ContentPlaceHolder1_Panel1">
-                                <div id="ctl00_ContentPlaceHolder1_grdParty" class="RadGrid RadGrid_Default">
-	<table class="rgMasterTable rgClipCells">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+	
+                                <div class="data-grid-frame">
+<div>
+		<table class="data-grid grid-dark" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdParty" width="100%">
 			<tr>
-				<th scope="col">Party</th><th scope="col">PartyType</th><th scope="col">Representative</th>
+				<th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdParty&#39;,&#39;Sort$Party&#39;)">Party</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdParty&#39;,&#39;Sort$PartyType&#39;)">Party Type</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th><th scope="col"><a href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$grdParty&#39;,&#39;Sort$Attorney&#39;)">Representative</a><span class='sort-arrows'><span class='off'>&#9650;</span><span class='off'>&#9660;</span></span></th>
+			</tr><tr>
+				<td>Roberts, Hannah  </td><td>Appellant</td><td>Hannah  Roberts  <br/></td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td>Burnett, Jason</td><td>Appellee</td><td>David Bell  <br/></td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgRow">
-			<td>Texas Department of Family and Protective Services </td><td>Appellee</td><td>Andrew Warthen &#160; <br>Joe D. Gonzales  <br></td>
-		</tr><tr class="rgAltRow">
-			<td>Garza , Crystal</td><td>Appellant</td><td>John F. Davis  <br></td>
-		</tr><tr class="rgRow">
-			<td>P., R.</td><td>Civil - Ad Litem</td><td>Susan Watts  <br></td>
-		</tr>
-		</tbody>
-	</table><div id="ctl00_ContentPlaceHolder1_grdParty_SharedCalendarContainer">
-	</div>	</div>
+		</table>
+	</div>
+</div>
+                            
 </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row-fluid">
+            <div class="row-fluid" style="display: none">
                 <div class="span12">
                     <div class="panel" id="Div7">
                         <div class="panel-heading panel-heading-content">
                             Case Documents, Opinions, Notices:
                         </div>
                         <div class="panel-content">
+                            
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row-fluid">
+            
+            <div class="row-fluid" style="display: block;">
                 <div class="span12">
                     <div id="ctl00_ContentPlaceHolder1_pnlTrialCourt2">
+	
                         <div class="panel" id="panelTrialCourtInfo">
                             <div class="panel-heading panel-heading-content">
                                 Trial Court Information
@@ -547,81 +788,150 @@
                             <div class="panel-content">
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Court
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        408th Judicial District Court&#160;
+                                        456th District Court&nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             County
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        Bexar&#160;
+                                        Guadalupe&nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Court Judge
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        Honorable Raul Perales&#160;
+                                        Honorable Heather Hines&nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Court Case
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        2022-PA-01371&#160;
+                                        23-0619-CV-E&nbsp;
                                     </div>
                                 </div>
                                 <div class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Reporter
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        David Zarate&#160;
+                                        Shannon  Hurst&nbsp;
                                     </div>
                                 </div>
                                 <div id="ctl00_ContentPlaceHolder1_trPunishment" class="row-fluid">
                                     <div class="span2">
-                                        <label>
+                                        <label class="form1">
                                             Punishment
                                         </label>
                                     </div>
                                     <div class="span4">
-                                        &#160;
+                                        &nbsp;
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    
 </div>
                 </div>
-                <div id="adobeNote">
-                    <hr>
-                    <p>
-                        To view or print PDF files you must have the Adobe Acrobat&#174; reader. This software
-                        may be obtained without charge from Adobe. <a href="http://www.adobe.com/products/acrobat/readstep2.html">Download the reader from the Adobe Web site</a>
-                    </p>
+            </div>
+            <!--End of form-->
+
+            <div id="content-bottom">
+                
+            </div>
+        </div>
+    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+  <footer class="footer no-print">
+        <div class="page">
+            <div class="container-fluid">
+                <div class="row-fluid">
+                   <div class="headpad">
+                        <div class="span1">
+                            <a href="https://www.txcourts.gov/">
+                            <img src="img/brand/tjb-seal-144.png" id="ctl00_seal" alt="Texas Judicial Branch home page" />
+                            </a>
+                            </div>
+                        <div class="span2">
+                            <a href="https://www.texasamerica250.com/" target="_blank">
+                            <img src="/img/brand/texasamerica250-logo.jpg" alt="Texas America250 website"/>
+                            </a>
+                        </div>
+                      
+                        <div class="span7">
+                        </div>
+
+                        <div class="span2 no-print">
+                            <dl>
+                                <dt class="goldText">Resources</dt>
+                                <dd><a target="_blank" href="https://www.txcourts.gov/careers.aspx">Careers</a></dd>
+                                <dd><a href="https://www.txcourts.gov/site-policies.aspx">Site Policies</a></dd>
+                                <dd><a target="_blank" href="http://www.texashomelandsecurity.com/">Texas Homeland Security</a></dd>
+                                <dd><a target="_blank" href="http://www.texas.gov/">Texas.gov</a></dd>
+                                <dd><a target="_blank" href="http://www2.tsl.state.tx.us/trail/">TRAIL</a></dd>
+                                <dd><a href="https://www.txcourts.gov/contact-us.aspx">WebMaster</a></dd>
+                            </dl>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div id="content-bottom">
-            </div>
         </div>
-    </div>
-            </div>
-        </div>
-    </div>
-    </body></html>
+    </footer>
+
+    <!-- like it or not!!!!! -- tidc.js has the main navigation event handlers! --->
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/tidc.js"></script>
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/widgets-ck.js"></script>
+    <script type="text/javascript">
+        $(".panel-heading").click(function () {
+            var self = $(this),
+                arrow = $("i", self);
+
+            if (arrow.is(":visible")) {
+                var sibling = self.next(".nav"),
+                    panel = self.parent();
+                if (sibling.is(":visible")) {
+                    arrow.attr('class', 'icon-caret-right pull-right');
+                    panel.addClass('panel-phone');
+                } else {
+                    arrow.attr('class', 'icon-caret-down pull-right');
+                    panel.removeClass('panel-phone');
+                }
+                sibling.toggle();
+            }
+        });
+    </script>
+
+    <script>
+        var _gaq = [['_setAccount', 'UA-XXXXX-X'], ['_trackPageview']];
+        (function (d, t) {
+            var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            g.src = '//www.google-analytics.com/ga.js';
+            s.parentNode.insertBefore(g, s)
+        }(document, 'script'));
+    </script>
+
+</body>
+</html>

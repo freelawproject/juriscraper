@@ -3,9 +3,16 @@
 <head id="ctl00_Head1"><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><title>
 	Released Opinions
 </title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="shortcut icon" href="/ico/favicon.ico"><link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+
     <link href="css/bootstrap.css" rel="stylesheet"><link href="css/bootstrap-responsive.css" rel="stylesheet">
-    <link href="css/searchoca.css" rel="stylesheet"><link href="/bundles/sitecss.css?v=lYifLenTvIvu0It2jRfwX9GVJY2dFOUn1xlTpgPmwas1" rel="stylesheet">
-<style type="text/css">
+    <script src="../scripts/bootstrap.min.js"></script>
+
+    <link href="css/searchoca.css" rel="stylesheet"><link href="/bundles/sitecss.css?v=w1RgAp9P1-TRSp9_uic2MTh7dSul2uGaoRz7-ez4hlA1" rel="stylesheet">
+<script src="/bundles/sitescripts.js?v=kvElNWWqS6AVvDqCfHD5B3KVcfON8RSpkz1RLGBv4wg1"></script>
+
+
+    <style type="text/css">
         .footer dd {
             color: #96B7D4;
             font-weight: 400;
@@ -21,7 +28,7 @@
     </style>
 
 
-<link href="/WebResource.axd?d=VTVkP81VnFLpPCHJQttOwJ0DcQhxLISyNdO1ixcHjDtqBXWKldDyAvmessdadE1CU75CIihtyPM9OSdky5L94y6N7w2k3yCV6hANLgXc1ks2pclr7PZRZX2Ytyzkv643quxlxVyFAZJyPtXtJIKkmg2&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=hcJkVhMhJg3rsvrFfYe5xd-Wir1mGQS3DqgddCv7FO13yA5mXvjmI4KHa6Qqb9GYwL9Wh70UvH-vu6UoJBpArq4Ahp8q0eVojq679lhXAS1Y8ZyGEOXMRGrRiR2dfZqSYm96lyEipmLCtBmAqUYsckS5SbYkJ5xzwuHR2te_Bjo1&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=qgsN5pbgrFvI5ajqWU_JX9MY5w-P2UYTKdsTMY8R8VUOVRqSzvjI8_AeaMJg0AUX0S2mLrA9E1_GIyytRBKQcAU0TlZoMmX8-MnhjIq_-TW8tf8wPY-HsqMG_7bBBMkG1EeXDowXOU-PsnpYwOjpbg2&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=ewL-UKQXjaSJd5kyuRfxkPdn5_-t5qP-P8R6S75BHNqTtNNB4ZUj3srxalUtrFX4M_U2DCG4oguYDYY2zwnmt1wMIjCfp2GVYiN7mFpMP1yFX-nCtVMIn089tqjRLrHdsSbkXvM6A3s0VAjcZ6euEq1UGsfDIkZrY69AnHwm-Wo1&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"></head>
+</head>
 <body>
     <!--[if lt IE 7]>
 			<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
@@ -216,20 +223,21 @@
             <div class="span2 no-print">
                 <nav class="panel panel-phone no-print"><div class="panel-heading-no-collapse">Case Information<i class="icon-caret-right pull-right"></i></div>
   <ul class="nav nav-list">
-    <li><a href="https://search.txcourts.gov/CaseSearch.aspx?coa=coa12&amp;s=c">Case Search</a></li>
-    <li><a href="https://search.txcourts.gov/CaseSearch.aspx?coa=coa12&amp;s=d&amp;d=1">Document Search</a></li>
-    <li><a href="https://search.txcourts.gov/Events/default.aspx?coa=coa12">Event Reports</a></li>
-    <li><a href="https://search.txcourts.gov/DocketSrch.aspx?coa=coa12&amp;s=c">Released Orders/Opinions</a></li>
-    <li><a href="https://search.txcourts.gov/submission.aspx?coa=coa12">Case Submissions</a></li>
-    <li><a href="https://search.txcourts.gov/submittedCases.aspx?coa=coa12">Submitted Cases</a></li>
+    <li><a href="/CaseSearch.aspx?coa=coa12&amp;s=c">Case Search</a></li>
+    <li><a href="/CaseSearch.aspx?coa=coa12&amp;d=1">Document Search</a></li>
+    <li><a href="/Events/default.aspx?coa=coa12">Event Reports</a></li>
+    <li><a href="/DocketSrch.aspx?coa=coa12&amp;s=c">Released Orders/Opinions</a></li>
+    <li><a href="/submission.aspx?coa=coa12">Case Submissions</a></li>
+    <li><a href="/submittedCases.aspx?coa=coa12">Submitted Cases</a></li>
+    <li><a href="/SubmissionsArchive.aspx?coa=coa12&amp;s=c">Oral Arguments Archive</a></li>
     <li><a href="https://casemail.txcourts.gov/?coa=coa12&amp;s=c">Case Mail</a></li>
   </ul></nav>
 
 
-
+                
                 <nav id="ctl00_adminLinks" class="panel panel-phone no-print">
                     <div class="panel-heading-no-collapse">
-                        Appellate Staff &amp; OCA
+                        Appellate Staff Only
                             <i class="icon-caret-right pull-right"></i>
                     </div>
                     <ul class="nav nav-list">
@@ -243,7 +251,6 @@
                         
                     </ul>
                 </nav>
-
             </div>
 
             <div class="span10" id="MainContent">
@@ -252,6 +259,7 @@
 <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="">
 
 
+<script src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvsPi2TxEcqoaXSo4PqjDh9BzHkGtA7L2fdD6Az2gjN0uFn1e6J_ZN6bOTdfi0FS8k9ff2-3ZufqwUos_NBEEyWXT2hpk6VL22rQyYf_Ty0R7uXsZc1G_jkAhmqm91EyHwi98tQc0AyFWjHo2fZU0SN01&amp;t=ffffffffaac22c18" type="text/javascript"></script>
 <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="153FDA1C">
 
                     
@@ -263,7 +271,7 @@
         <div class="panel-content">
             <div id="ctl00_ContentPlaceHolder1_actions" class="row-fluid span12 no-print">
                 <div class="span3">
-                    <strong><a href="https://search.txcourts.gov/Docket.aspx?coa=coa12&amp;FullDate=10/30/2026&amp;p=1"><i class="fa fa-print"></i>
+                    <strong><a href="/Docket.aspx?coa=coa12&amp;FullDate=10/30/2026&amp;p=1"><i class="fa fa-print"></i>
                         Print-Friendly</a> </strong>
                 </div>
                 <div class="span9">
@@ -279,40 +287,25 @@
                             Civil Causes Decided
                             <span id="ctl00_ContentPlaceHolder1_lblCaseType"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdDocket" class="RadGrid RadGrid_Default outerGrid">
-
-	<!-- 2020.2.512.45 --><table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00__1" bgcolor="WhiteSmoke">
-			<td width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl06_lnkCase" href="txctapp12_subexample_2.html">12-26-00127-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl06_rttlnkCase" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl06_rttlnkCase_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl06_rttlnkCase_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdDocket_ctl03_lnkCase" href="txctapp12_subexample_2.html">12-26-00127-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl06_ddlContainer">
-					<tr>
-						<td>Opinion by Chief Justice Worthen </td><td width="25%" nowrap><a href='SearchMedia.aspx?MediaVersionID=ffed4fee-fa16-4e2d-9e02-e5b72587634c&amp;MediaID=1f706bd4-c3b6-4f46-8427-54c9bab55362&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Opinion' target="_blank"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket_ctl03_ddlContainer">
+						<tr>
+							<td>Opinion by Chief Justice Worthen </td><td width="25%" nowrap><a href="SearchMedia.aspx?MediaVersionID=ffed4fee-fa16-4e2d-9e02-e5b72587634c&amp;MediaID=1f706bd4-c3b6-4f46-8427-54c9bab55362&amp;coa=coa12&amp;DT=Opinion" target="_blank"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">John Tuma v. Morpheus Research, L.L.C.</span><br>Appeal from 369th District Court of Leon County</td><td class="caseDisp" width="20%">REVERSED AND REMANDED</td><td width="20%" nowrap> </td>
-		</tr></tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdDocket_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdDocket_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket_ClientState" type="hidden">	</div>
-	
+			</tr></table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -326,29 +319,19 @@
                             Civil Orders
                             <span id="ctl00_ContentPlaceHolder1_Label2"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdOrders1" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders1" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td colspan="4">
+                                    No records to display.
+                                </td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgNoRecords">
-			<td colspan="4" style="text-align:left;"><div>No records to display.</div></td>
-		</tr>
-		</tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdOrders1_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdOrders1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ClientState" type="hidden">	</div>
-	
+		</table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -362,40 +345,25 @@
                             Criminal Causes Decided
                             <span id="ctl00_ContentPlaceHolder1_Label1"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdDocket2" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket2" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00__1" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl06_lnkCase1" href="txctapp12_subexample_3.html">12-26-00113-CR</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl06_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl06_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl06_rttlnkCase1_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdDocket2_ctl04_lnkCase" href="txctapp12_subexample_3.html">12-26-00113-CR</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl06_ddlContainer">
-					<tr>
-						<td width="80%">Memorandum Opinion Per Curiam</td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=a509fa28-97ad-4d2a-8920-2efb5dba35a2&amp;MediaID=851a82e4-4218-4a73-9e41-fe0fc5326055&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Opinion' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl04_ddlContainer">
+						<tr>
+							<td width="80%">Memorandum Opinion Per Curiam</td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=a509fa28-97ad-4d2a-8920-2efb5dba35a2&amp;MediaID=851a82e4-4218-4a73-9e41-fe0fc5326055&amp;coa=coa12&amp;DT=Opinion" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Olias Bardin Muchow v. The State of Texas</span><br>Appeal from County Court at Law of Navarro County</td><td class="caseDisp" width="20%">AFFIRMED</td><td width="20%" nowrap> </td>
-		</tr></tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdDocket2_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdDocket2_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket2_ClientState" type="hidden">	</div>
-	
+			</tr></table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -409,64 +377,39 @@
                             Criminal Orders
                             <span id="ctl00_ContentPlaceHolder1_Label3"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdOrders2" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders2" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl02_lnkCase" href="Case.aspx?cn=12-26-00125-CR">12-26-00125-CR</a>
+                                            <div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl02_ddlContainer">
+						<tr>
+							<td width="80%">Other </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=ab65ee07-7ef7-4ac3-abba-880700336b6d&amp;MediaID=19f44064-480b-49f2-947e-e2182b52f3de&amp;coa=coa12&amp;DT=Other" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
+                                        </td><td class="caseStyle"><span style="font-weight:bold">Brian Allen Caves v. The State of Texas</span><br>Appeal from County Court at Law of Navarro County</td><td class="caseDisp" width="20%">REMANDED</td><td width="20%" nowrap> </td>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl03_lnkCase" href="Case.aspx?cn=12-26-00126-CR">12-26-00126-CR</a>
+                                            <div>
+
+				</div>
+                                        </td><td class="caseStyle"><span style="font-weight:bold">Brian Allen Caves v. The State of Texas</span><br>Appeal from County Court at Law of Navarro County</td><td class="caseDisp" width="20%">REMANDED</td><td width="20%" nowrap> </td>
 			</tr>
-		</thead><tbody>
-		<tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00__0">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_lnkCase1" href="Case.aspx?cn=12-26-00125-CR">12-26-00125-CR</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1_ClientState" type="hidden">
-			</div>
-                                            <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_ddlContainer">
-					<tr>
-						<td width="80%">Other </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=ab65ee07-7ef7-4ac3-abba-880700336b6d&amp;MediaID=19f44064-480b-49f2-947e-e2182b52f3de&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Other' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
-                                        </td><td class="caseStyle"><span style="font-weight:bold">Brian Allen Caves v. The State of Texas</span><br>Appeal from County Court at Law of Navarro County</td><td class="caseDisp" width="20%">REMANDED</td><td width="20%" nowrap> </td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00__1" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl06_lnkCase1" href="Case.aspx?cn=12-26-00126-CR">12-26-00126-CR</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl06_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl06_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl06_rttlnkCase1_ClientState" type="hidden">
-			</div>
-                                            <div>
-
-			</div>
-                                        </td><td class="caseStyle"><span style="font-weight:bold">Brian Allen Caves v. The State of Texas</span><br>Appeal from County Court at Law of Navarro County</td><td class="caseDisp" width="20%">REMANDED</td><td width="20%" nowrap> </td>
-		</tr>
-		</tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdOrders2_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdOrders2_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders2_ClientState" type="hidden">	</div>
-	
+		</table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
             </div>
             <div id="ctl00_ContentPlaceHolder1_divData">
             </div>
-            <div id="adobeNote">
-                <hr>
-                <p style="font-size: 12px; font-family: Tahoma, Arial, sans-serif;">
-                    To view or print PDF files you must have the Adobe Acrobat® reader. This software
-                    may be obtained without charge from Adobe. <a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank">Download the reader from the Adobe Web site</a>
-                </p>
-            </div>
         </div>
     </div>
 
@@ -474,17 +417,15 @@
     
     
 
-                
-
-</form>
+                </form>
             </div>
         </div>
     </div>
-    <footer class="footer no-print">
+  <footer class="footer no-print">
         <div class="page">
             <div class="container-fluid">
                 <div class="row-fluid">
-                    <div class="headpad">
+                   <div class="headpad">
                         <div class="span1">
                             <a href="https://www.txcourts.gov/">
                             <img src="img/brand/tjb-seal-144.png" id="ctl00_seal" alt="Texas Judicial Branch home page">
@@ -517,5 +458,36 @@
     </footer>
 
     <!-- like it or not!!!!! -- tidc.js has the main navigation event handlers! --->
-    </body>
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/tidc.js"></script>
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/widgets-ck.js"></script>
+    <script type="text/javascript">
+        $(".panel-heading").click(function () {
+            var self = $(this),
+                arrow = $("i", self);
+
+            if (arrow.is(":visible")) {
+                var sibling = self.next(".nav"),
+                    panel = self.parent();
+                if (sibling.is(":visible")) {
+                    arrow.attr('class', 'icon-caret-right pull-right');
+                    panel.addClass('panel-phone');
+                } else {
+                    arrow.attr('class', 'icon-caret-down pull-right');
+                    panel.removeClass('panel-phone');
+                }
+                sibling.toggle();
+            }
+        });
+    </script>
+
+    <script>
+        var _gaq = [['_setAccount', 'UA-XXXXX-X'], ['_trackPageview']];
+        (function (d, t) {
+            var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            g.src = '//www.google-analytics.com/ga.js';
+            s.parentNode.insertBefore(g, s)
+        }(document, 'script'));
+    </script>
+
+</body>
 </html>
