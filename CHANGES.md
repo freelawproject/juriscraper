@@ -24,7 +24,7 @@ Changes:
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
--
+- `ca9_p` and `ca9_u`: read the court's `opinions` and `memoranda` tables instead of the 25 item RSS feeds, and order them by the court's upload timestamp instead of the filing date. Adds backscraping. #2120
 
 ## 4.0.9 - 2026-12-16
 
