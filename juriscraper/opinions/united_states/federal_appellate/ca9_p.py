@@ -305,12 +305,11 @@ class Site(OpinionSiteLinear):
         if per_curiam:
             author = ""
 
-        # Names are "Last, First", so commas can't separate them
-        judges = "; ".join(
-            filter(None, [author, get_attribute(record, "other_judges")])
-        )
-
-        return {"author": author, "per_curiam": per_curiam, "judge": judges}
+        return {
+            "author": author,
+            "per_curiam": per_curiam,
+            "judge": get_attribute(record, "other_judges"),
+        }
 
     def _date_sort(self) -> None:
         """Preserve the upload time ordering applied by `_process_html`
