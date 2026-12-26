@@ -62,9 +62,15 @@ class Site(OpinionSiteLinear):
 
         :return: None
         """
-        for row in self.html.xpath("//div[@data-rowtype]"):
-            docket, name, date = row.xpath(
-                ".//div[@class='col-md-7 font-bold']/text()"
+        for row in self.html.xpath("//*[@data-rowtype]"):
+            # Read each value by its label. The order of the fields and their
+            # column classes changed when the site was updated in 2026
+            docket, name, date = (
+                row.xpath(
+                    f".//div[normalize-space()='{label}']"
+                    "/following-sibling::div[1]"
+                )[0].text_content()
+                for label in ("Docket Number", "Case Name", "Release Date")
             )
             path = row.xpath(".//div/div/a/@href")[0]
             self.cases.append(
