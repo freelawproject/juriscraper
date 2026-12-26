@@ -24,7 +24,8 @@ Changes:
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
--
+- `massappct_u` returned no opinions after 128archive.com changed its results
+  from `div` to `li` and reordered the fields. Values are now read by label.
 
 ## 4.0.9 - 2026-12-16
 
