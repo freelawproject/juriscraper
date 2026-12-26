@@ -85,6 +85,12 @@ class Site(OpinionSiteLinear):
                 url_object = fields["field_document"][0]["fields"][
                     "field_document_file"
                 ]
+            elif fields.get("field_media_file"):
+                # seen on rows posted since October 2026. Ex: 2025-0537,
+                # Appeal of Wakefield School District
+                url_object = fields["field_media_file"][0]["fields"][
+                    "field_media_file"
+                ]
             else:
                 logger.warning(
                     "Skipping row '%s', can't find document link",

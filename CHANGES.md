@@ -24,7 +24,9 @@ Changes:
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 
 Fixes:
--
+- `nh_p` and `nh_u` skipped every document posted since the court started
+  uploading files as media items (October 2026 for orders, November 2026 for
+  opinions). Read the link from `field_media_file` too.
 
 ## 4.0.9 - 2026-12-16
 
