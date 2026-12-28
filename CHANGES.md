@@ -22,6 +22,7 @@ Changes:
   contributors to sign it and email a PDF. The CLA is signed online through
   CLA Assistant, as `CONTRIBUTING.md` describes.
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
+- Update the type of the `court` parameter of `BaseStateScraper.backfill()` from `list` to `Sequence`.
 
 Fixes:
 -
