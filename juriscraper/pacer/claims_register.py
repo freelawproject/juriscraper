@@ -367,7 +367,7 @@ class ClaimsRegister(BaseDocketReport, BaseReport):
         docket_number: str | None,
         date_start: date | None = None,
         date_end: date | None = None,
-    ):
+    ) -> None:
         """Query the claims register and return the results.
 
         :param pacer_case_id: The internal PACER ID for the case

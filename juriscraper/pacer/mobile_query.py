@@ -79,7 +79,7 @@ class MobileQuery(BaseDocketReport, BaseReport):
         self._metadata = data
         return data
 
-    async def query(self, pacer_case_id):
+    async def query(self, pacer_case_id) -> None:
         """Use a district court's PACER mobile query function with a known case id
 
         At the top of every district PACER court, there's a button that says,

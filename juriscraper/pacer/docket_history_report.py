@@ -97,7 +97,7 @@ class DocketHistoryReport(DocketReport):
         query_type: Literal["History", "Documents"] = "History",
         order_by: Literal["asc", "desc"] = "asc",
         show_de_descriptions: bool = False,
-    ):
+    ) -> None:
         """Query the docket history report and return the results. Because of
         the way this works, you have to hit PACER twice. Once to get a nonce,
         and a second time to make your query.

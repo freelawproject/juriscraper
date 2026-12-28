@@ -117,7 +117,7 @@ class ListOfCreditors(BaseDocketReport, BaseReport):
         pacer_case_id: str,
         docket_number: str,
         post_param: str,
-    ):
+    ) -> None:
         """Query the List of creditors report and return the results.
 
         :param pacer_case_id: The internal PACER ID for the case.

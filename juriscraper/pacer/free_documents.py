@@ -60,7 +60,7 @@ class FreeOpinionReport(BaseReport):
         end: date,
         sort: Literal["date_filed", "case_number"] = "date_filed",
         day_span: int = 7,
-    ):
+    ) -> None:
         """Query the Free Opinions report one day at a time.
 
         :param start: a date object representing the date you want to start at.

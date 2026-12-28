@@ -138,7 +138,7 @@ class ACMSAttachmentPage(BaseReport):
             return
         self.is_valid = True
 
-    async def query(self, case_id: str, entry_id: str):
+    async def query(self, case_id: str, entry_id: str) -> None:
         """
         Retrieves details for a specific docket entry and its attachments.
 
