@@ -26,13 +26,21 @@ class Site(guam.Site):
     first_opinion_date = date(2009, 1, 1)
     # Normalize mojibake whitespace before parsing
     mojibake_re = re.compile(r"[\xa0\xc2]+")
-    # One or more dockets (CF0514-19, CF0427-24-01) joined by "&", "and",
-    # "-and-" or a comma, then the case name. A stray ">" can follow the docket
-    _docket = r"[A-Z]{2}\d{3,4}-\d{2}(?:-\d{2})?"
+    # One or more dockets (CF0514-19, CF0427-24-01, cv0748-18) joined by "&",
+    # "and", "-and-", a comma, ";" or "/", then the case name. A stray ">" or
+    # other punctuation can follow the docket
+    _docket = r"[A-Z]{2}-?\d{3,4}-\d{2}(?:-\d{2})?(?!\d)"
     docket_and_name_re = re.compile(
-        rf"^(?P<docket>{_docket}(?:\s*(?:,|&|and|-and-)?\s*{_docket})*)"
-        r"[\s>,]*(?P<name>.*)$"
+        rf"^(?P<docket>{_docket}(?:\s*(?:,|;|/|&|and|-and-)?\s*{_docket})*)"
+        r"[\s>,:;/&\u2013\u2014-]*(?P<name>.*)$",
+        re.IGNORECASE,
     )
+    posted_re = re.compile(
+        r"posted\s*:?\s*(?P<date>\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4})",
+        re.IGNORECASE,
+    )
+    # Matches an anchor href that points to a PDF, whatever its case
+    pdf_xpath = 'contains(translate(@href, "PDF", "pdf"), ".pdf")'
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -74,7 +82,7 @@ class Site(guam.Site):
         """
         paragraphs = self.html.xpath(
             '//div[contains(@class, "field--name-body")]'
-            '//p[.//a[contains(@href, ".pdf")]]'
+            f"//p[.//a[{self.pdf_xpath}]]"
         )
         for paragraph in paragraphs:
             tokens: list[str | HtmlElement] = []
@@ -98,7 +106,10 @@ class Site(guam.Site):
                 pass  # an HTML comment
             elif child.tag == "br":
                 tokens.append("\n")
-            elif child.tag == "a" and ".pdf" in (child.get("href") or ""):
+            elif (
+                child.tag == "a"
+                and ".pdf" in (child.get("href") or "").lower()
+            ):
                 tokens.append(child)
             else:
                 self._flatten(child, tokens)
@@ -115,9 +126,16 @@ class Site(guam.Site):
         :return: None
         """
         header = ""
+        previous = ("", "")
+        # Text after an anchor, up to the next line break, is not part of
+        # the next decision's header
+        after_anchor = False
         for index, token in enumerate(tokens):
             if isinstance(token, str):
-                header += token
+                if token == "\n":
+                    after_anchor = False
+                if not after_anchor:
+                    header += token
                 continue
 
             description = token.text_content()
@@ -125,20 +143,31 @@ class Site(guam.Site):
             tail = tokens[index + 1] if index + 1 < len(tokens) else ""
             if isinstance(tail, str) and re.fullmatch(r"\s*\d{1,2}\s*", tail):
                 description += tail.strip()
-                # keep it out of the next decision's header
                 tokens[index + 1] = ""
 
-            self._add_case(header, description, token.get("href", ""))
+            previous = self._add_case(
+                header, description, token.get("href", ""), previous
+            )
             header = ""
+            after_anchor = True
 
-    def _add_case(self, header: str, description: str, href: str) -> None:
+    def _add_case(
+        self,
+        header: str,
+        description: str,
+        href: str,
+        previous: tuple[str, str],
+    ) -> tuple[str, str]:
         """Append a case from the text around a PDF link
 
         :param header: text before the anchor: the posted date line (if any)
             and then the docket and case name line
         :param description: the anchor's text, ending in the decision date
         :param href: the PDF link
-        :return: None
+        :param previous: the docket and name of the previous decision in the
+            same paragraph, used when a second link follows the first with no
+            text of its own in between
+        :return: the docket and name of this decision
         """
         lines = [self._clean(line) for line in header.split("\n")]
         lines = [line for line in lines if line]
@@ -146,12 +175,17 @@ class Site(guam.Site):
         posted_date = ""
         other_lines = []
         for line in lines:
-            if posted := re.match(r"Posted:?\s*(\d{1,2}/\d{1,2}/\d{4})", line):
-                posted_date = posted.group(1)
-            else:
+            if posted := self.posted_re.match(line):
+                posted_date = re.sub(r"\s+", "", posted.group("date"))
+                # the docket and name can share the line with the date
+                line = line[posted.end() :].strip()
+            if line:
                 other_lines.append(line)
 
-        docket, name = self._split_docket_and_name(" ".join(other_lines))
+        if other_lines:
+            docket, name = self._split_docket_and_name(" ".join(other_lines))
+        else:
+            docket, name = previous
         description = self._clean(description)
         if not (docket and name):
             logger.warning(
@@ -175,6 +209,7 @@ class Site(guam.Site):
                 "date_filed_is_approximate": not row_date,
             }
         )
+        return docket, name
 
     def _clean(self, text: str) -> str:
         """Normalize mojibake and runs of whitespace"""
@@ -192,9 +227,24 @@ class Site(guam.Site):
         """
         match = self.docket_and_name_re.match(text)
         if not match:
+            # An unfamiliar docket format, like "1C0068197" or "CF-399-17":
+            # take whatever short, digit-bearing text comes before the comma
+            head, _, tail = text.partition(",")
+            if (
+                tail
+                and re.fullmatch(r"[\w\- ]{3,30}", head)
+                and re.search(r"\d", head)
+                and not re.search(r"\bvs?\.", head)
+            ):
+                return head.strip(), tail.strip(" ,>")
             return "", text.strip(" ,>")
 
-        docket = re.sub(r"\s*(?:-and-|&)\s*", " & ", match.group("docket"))
+        docket = re.sub(
+            r"\s*(?:-and-|&|\sand\s)\s*",
+            " & ",
+            match.group("docket"),
+            flags=re.IGNORECASE,
+        )
         return docket, match.group("name").strip(" ,>")
 
     def _process_legacy_html(self) -> None:
