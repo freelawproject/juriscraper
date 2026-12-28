@@ -23,7 +23,7 @@ Changes:
   CLA Assistant, as `CONTRIBUTING.md` describes.
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
 - Update the type of the `court` parameter of `BaseStateScraper.backfill()` from `list` to `Sequence`.
-- Add models for the NY CoA docket data
+- Add models for California appellate courts docket data
 
 Fixes:
 -

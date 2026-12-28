@@ -6,10 +6,6 @@ so a member compares and serializes as that string. ``None`` -- never a member
 something no member covers; the verbatim text is always kept in the field's
 ``*_raw`` sibling, so nothing is lost either way.
 
-Codes 0 and 999 are reserved and never belong to a member, so a consumer
-storing codes can tell "the court stated nothing" from "the court stated
-something this vocabulary does not cover".
-
 Adding to these is expected. A value no member covers is reported as
 unrecognized rather than guessed at, which is the signal that the site has
 started publishing something new.
@@ -17,41 +13,13 @@ started publishing something new.
 
 from __future__ import annotations
 
-from enum import StrEnum
 from typing import Annotated
 
 from pydantic import BeforeValidator
 
-__all__ = ["CaPublicationStatus", "CodedPublicationStatus", "CourtVocabulary"]
+from juriscraper.state.common_models import CourtVocabulary
 
-
-class CourtVocabulary(StrEnum):
-    """Base for the vocabularies below.
-
-    A member is the string the site prints, plus ``code`` -- a small integer
-    that never changes or gets reused -- and ``label``, its display form.
-    """
-
-    code: int
-    label: str
-
-    def __new__(cls, value: str, code: int, label: str) -> CourtVocabulary:
-        member = str.__new__(cls, value)
-        member._value_ = value
-        member.code = code
-        member.label = label
-        return member
-
-    @classmethod
-    def parse(cls, value: str | None) -> CourtVocabulary | None:
-        """Return the member for ``value``, or None when nothing covers it.
-
-        Matching is case-insensitive: the site is consistent about casing in
-        this field, but a vocabulary that silently drops a value on a
-        capitalisation change is worse than one that tolerates it.
-        """
-        folded = (value or "").strip().casefold()
-        return next((m for m in cls if m.value.casefold() == folded), None)
+__all__ = ["CaPublicationStatus", "CodedPublicationStatus"]
 
 
 class CaPublicationStatus(CourtVocabulary):
