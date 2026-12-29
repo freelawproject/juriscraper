@@ -147,10 +147,41 @@ class Site(guam.Site):
                 tokens[next_index] = ""
                 next_index += 1
 
+            link_name = ""
+            if self._is_old_layout(header):
+                # The docket sits right before the link, which holds the case
+                # name; the description and date are on the next line
+                link_name = self._clean(description)
+                description = ""
+                if next_index < len(tokens) and tokens[next_index] == "\n":
+                    next_index += 1
+                    while next_index < len(tokens):
+                        following = tokens[next_index]
+                        if not isinstance(following, str) or following == "\n":
+                            break
+                        description += following
+                        tokens[next_index] = ""
+                        next_index += 1
+
             previous = self._add_case(
-                header, description, token.get("href", ""), previous
+                header, description, token.get("href", ""), previous, link_name
             )
             header = ""
+
+    def _is_old_layout(self, header: str) -> bool:
+        """Tell if a link is laid out like the page before August 2026
+
+        Then: ``<span>CM0341-25</span>, <a>People v. Tapar</a><br>D&O ...``.
+        Now the docket and name are on their own line, before the link.
+
+        :param header: the text before the link
+        :return: True if the link follows a docket on the same line
+        """
+        last_line = self._clean(header.rsplit("\n", 1)[-1])
+        if posted := self.posted_re.match(last_line):
+            last_line = last_line[posted.end() :].strip()
+        match = self.docket_and_name_re.match(last_line)
+        return bool(match and not match.group("name"))
 
     def _add_case(
         self,
@@ -158,6 +189,7 @@ class Site(guam.Site):
         description: str,
         href: str,
         previous: tuple[str, str, str],
+        link_name: str = "",
     ) -> tuple[str, str, str]:
         """Append a case from the text around a PDF link
 
@@ -168,6 +200,8 @@ class Site(guam.Site):
         :param previous: the docket, name and posted date of the previous
             decision in the same paragraph, used when a second link follows
             the first with no text of its own in between
+        :param link_name: the case name, when the link holds it (the layout
+            before August 2026) instead of the description
         :return: the docket, name and posted date of this decision
         """
         lines = [self._clean(line) for line in header.split("\n")]
@@ -188,6 +222,7 @@ class Site(guam.Site):
             docket, name, posted_date = previous
         else:
             docket, name = self._split_docket_and_name(" ".join(other_lines))
+            name = link_name or name
 
         description = self._clean(description)
         if not (docket and name):
