@@ -138,6 +138,19 @@ class ScraperSpotTest(unittest.TestCase):
             name, docket, _, date = m.groups()
             self.assertEqual([name, docket], s[1])
 
+    def test_massappct_u_missing_rows(self):
+        from lxml.html import fromstring
+
+        from juriscraper.opinions.united_states.state import massappct_u
+
+        site = massappct_u.Site()
+        site.html = fromstring(
+            "<main><h2><span>SHOWING RESULTS: 56 of 56</span></h2>"
+            "<ol><li>Unrecognized result layout</li></ol></main>"
+        )
+        with self.assertRaisesRegex(ParsingException, "no rows"):
+            site._process_html()
+
     def test_nytrial_build_url(self):
         from juriscraper.opinions.united_states.state import (
             nysupct,

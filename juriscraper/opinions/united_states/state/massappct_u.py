@@ -8,11 +8,13 @@ Reviewer:
 Date: 2020-02-27
 """
 
+import re
 from datetime import date, timedelta
 from urllib.parse import urlencode
 
 from typing_extensions import override
 
+from juriscraper.lib.exceptions import ParsingException
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
@@ -62,6 +64,9 @@ class Site(OpinionSiteLinear):
 
         :return: None
         """
+        if self.html is None:
+            raise ParsingException(f"{self.court_id}: missing results page")
+
         for row in self.html.xpath("//div[@data-rowtype]"):
             docket, name, date = row.xpath(
                 ".//div[@class='col-md-7 font-bold']/text()"
@@ -75,4 +80,11 @@ class Site(OpinionSiteLinear):
                     "url": path,
                     "status": "Unpublished",
                 }
+            )
+
+        if not self.cases and re.search(
+            r"SHOWING RESULTS:\s*[1-9]\d*\s+of\b", self.html.text_content()
+        ):
+            raise ParsingException(
+                f"{self.court_id}: 128archive lists results but no rows were parsed"
             )
