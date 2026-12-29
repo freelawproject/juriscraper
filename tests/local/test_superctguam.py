@@ -124,3 +124,55 @@ class SuperctguamRowsTest(unittest.TestCase):
             f"<p>CV0380-26, A v. B<br>{link}</p>", "CV0380-26", "A v. B"
         )
         self.assertEqual(case["date"], "12-17-2026")
+
+    def test_impossible_date_does_not_reach_the_case(self):
+        link = '<a href="/x/a.pdf">D&amp;O Re Mot., 11-31-2026</a>'
+        site = Site()
+        site.url = site.base_url
+        site.html = lxml_html.fromstring(
+            '<div class="field--name-body">'
+            f"<p>Posted: 12/18/2026<br>CV0380-26, A v. B<br>{link}</p>"
+            f"<p>Posted: 13/45/2026<br>CV0381-26, C v. D<br>{link}</p>"
+            "</div>"
+        )
+        site.cases = []
+        site._year = 2026
+        site._process_html()
+        self.assertEqual(
+            [(c["date"], c["date_filed_is_approximate"]) for c in site.cases],
+            [("12/18/2026", False), ("2026/07/13", True)],
+        )
+        # Would raise ParserError, and stop the whole scrape, on a bad date
+        self.assertEqual(len(list(site._get_case_dates())), 2)
+
+    def test_date_in_a_span_after_the_link(self):
+        link = '<a href="/x/a.pdf">Decision and Order</a><span>, 12-17-2026</span>'
+        case = self.check(
+            f"<p>Posted: 12/18/2026<br>CV0380-26, A v. B<br>{link}</p>",
+            "CV0380-26",
+            "A v. B",
+        )
+        self.assertEqual(case["date"], "12-17-2026")
+
+    def test_missing_docket_or_name_is_logged_as_an_error(self):
+        for header in ["Posted: 12/18/2026", "CV0380-26", "Smith v. Jones"]:
+            with self.subTest(header=header):
+                with self.assertLogs(
+                    "juriscraper.lib.log_tools", level="ERROR"
+                ) as logs:
+                    parse(f"<p>{header}<br>{LINK}</p>")
+                self.assertIn("superctguam", logs.output[0])
+
+    def test_second_link_keeps_the_posted_date_of_its_row(self):
+        second = '<a href="/x/b.pdf">Amended Order</a>'
+        cases = parse(
+            f"<p>Posted: 12/18/2026<br>CV0380-26, A v. B<br>{LINK} {second}</p>"
+        )
+        self.assertEqual(cases[1]["date"], "12/18/2026")
+
+    def test_new_posted_line_without_a_case_is_not_the_previous_case(self):
+        cases = parse(
+            f"<p>CV0380-26, A v. B<br>{LINK}<br><br>"
+            f"Posted: 12/19/2026<br>{LINK}</p>"
+        )
+        self.assertEqual((cases[1]["docket"], cases[1]["name"]), ("", ""))

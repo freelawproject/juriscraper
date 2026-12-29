@@ -11,6 +11,8 @@ import re
 from datetime import date
 from urllib.parse import urljoin
 
+from dateutil import parser
+from dateutil.parser import ParserError
 from lxml.html import HtmlElement
 from typing_extensions import override
 
@@ -126,48 +128,47 @@ class Site(guam.Site):
         :return: None
         """
         header = ""
-        previous = ("", "")
-        # Text after an anchor, up to the next line break, is not part of
-        # the next decision's header
-        after_anchor = False
+        previous = ("", "", "")
         for index, token in enumerate(tokens):
             if isinstance(token, str):
-                if token == "\n":
-                    after_anchor = False
-                if not after_anchor:
-                    header += token
+                header += token
                 continue
 
             description = token.text_content()
-            # Sometimes the last digit of the date is left outside the anchor
-            tail = tokens[index + 1] if index + 1 < len(tokens) else ""
-            if isinstance(tail, str) and re.fullmatch(r"\s*\d{1,2}\s*", tail):
-                description += tail.strip()
-                tokens[index + 1] = ""
+            # Text after the link, up to the next line break or link, is part
+            # of the description: the date can sit in a span after the link,
+            # or lose its last digit to the text after it
+            next_index = index + 1
+            while next_index < len(tokens):
+                following = tokens[next_index]
+                if not isinstance(following, str) or following == "\n":
+                    break
+                description += following
+                tokens[next_index] = ""
+                next_index += 1
 
             previous = self._add_case(
                 header, description, token.get("href", ""), previous
             )
             header = ""
-            after_anchor = True
 
     def _add_case(
         self,
         header: str,
         description: str,
         href: str,
-        previous: tuple[str, str],
-    ) -> tuple[str, str]:
+        previous: tuple[str, str, str],
+    ) -> tuple[str, str, str]:
         """Append a case from the text around a PDF link
 
         :param header: text before the anchor: the posted date line (if any)
             and then the docket and case name line
         :param description: the anchor's text, ending in the decision date
         :param href: the PDF link
-        :param previous: the docket and name of the previous decision in the
-            same paragraph, used when a second link follows the first with no
-            text of its own in between
-        :return: the docket and name of this decision
+        :param previous: the docket, name and posted date of the previous
+            decision in the same paragraph, used when a second link follows
+            the first with no text of its own in between
+        :return: the docket, name and posted date of this decision
         """
         lines = [self._clean(line) for line in header.split("\n")]
         lines = [line for line in lines if line]
@@ -182,21 +183,31 @@ class Site(guam.Site):
             if line:
                 other_lines.append(line)
 
-        if other_lines:
-            docket, name = self._split_docket_and_name(" ".join(other_lines))
+        if not lines:
+            # Another link in the same row: same case, same posted date
+            docket, name, posted_date = previous
         else:
-            docket, name = previous
+            docket, name = self._split_docket_and_name(" ".join(other_lines))
+
         description = self._clean(description)
         if not (docket and name):
-            logger.warning(
-                "superctguam: no docket or case name for '%s'", description
+            # An error, not a warning, so that the next layout change reaches
+            # Sentry instead of going unnoticed again (#2509)
+            logger.error(
+                "superctguam: no %s for '%s'",
+                "docket" if not docket else "case name",
+                description,
             )
 
-        # The decision date closes the description: "..., 12-17-2026"
-        row_date = None
-        if date_match := re.search(r"\d{1,2}-\d{1,2}-\d{4}$", description):
-            row_date = date_match.group(0)
-        row_date = row_date or self.find_date(description) or posted_date
+        # The decision date closes the description: "..., 12-17-2026". Dates
+        # that do not exist, like 11-31-2026, must not reach the case
+        row_date = (
+            self._first_valid_date(
+                re.findall(r"\d{1,2}-\d{1,2}-\d{4}", description)[::-1]
+            )
+            or self.find_date(description)
+            or self._first_valid_date([posted_date])
+        )
         if not row_date:
             logger.warning("superctguam: no date found for '%s'", name)
 
@@ -209,7 +220,18 @@ class Site(guam.Site):
                 "date_filed_is_approximate": not row_date,
             }
         )
-        return docket, name
+        return docket, name, posted_date
+
+    @staticmethod
+    def _first_valid_date(candidates: list[str]) -> str:
+        """Return the first candidate that is a real date, or ''"""
+        for candidate in candidates:
+            try:
+                parser.parse(candidate)
+            except (ParserError, OverflowError, ValueError):
+                continue
+            return candidate
+        return ""
 
     def _clean(self, text: str) -> str:
         """Normalize mojibake and runs of whitespace"""
