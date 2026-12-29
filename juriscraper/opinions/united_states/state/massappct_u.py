@@ -60,23 +60,26 @@ class Site(OpinionSiteLinear):
 
     @override
     def _process_html(self) -> None:
-        """Process the data
-
-        :return: None
-        """
+        """Read labeled fields from both legacy div and current li results."""
         if self.html is None:
             raise ParsingException(f"{self.court_id}: missing results page")
 
-        for row in self.html.xpath("//div[@data-rowtype]"):
-            docket, name, date = row.xpath(
-                ".//div[@class='col-md-7 font-bold']/text()"
-            )
-            path = row.xpath(".//div/div/a/@href")[0]
+        for row in self.html.xpath("//*[@data-rowtype]"):
+            # The old layout has a third, empty column after each value.
+            fields = {
+                label.text_content().strip(): value.text_content().strip()
+                for label, value, *_ in row.xpath(
+                    "./div[div[2] and not(.//a)]"
+                )
+            }
+            path = row.xpath(
+                ".//a[contains(@href, '/DownloadDisposition/')]/@href"
+            )[0]
             self.cases.append(
                 {
-                    "date": date.strip(),
-                    "docket": docket.strip(),
-                    "name": titlecase(name.strip()),
+                    "date": fields["Release Date"],
+                    "docket": fields["Docket Number"],
+                    "name": titlecase(fields["Case Name"]),
                     "url": path,
                     "status": "Unpublished",
                 }
