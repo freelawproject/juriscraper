@@ -38,7 +38,7 @@ class Site(guam.Site):
         re.IGNORECASE,
     )
     posted_re = re.compile(
-        r"posted\s*:?\s*(?P<date>\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4})",
+        r"posted\s*:?\s*(?P<date>\d{1,2}\s*[/-]\s*\d{1,2}\s*[/-]\s*\d{2,4})",
         re.IGNORECASE,
     )
     # Matches an anchor href that points to a PDF, whatever its case
@@ -86,10 +86,30 @@ class Site(guam.Site):
             '//div[contains(@class, "field--name-body")]'
             f"//p[.//a[{self.pdf_xpath}]]"
         )
+        html = self.html
+        num_links = (
+            len(
+                html.xpath(
+                    '//div[contains(@class, "field--name-body")]'
+                    f"//a[{self.pdf_xpath}]"
+                )
+            )
+            if html is not None
+            else 0
+        )
         for paragraph in paragraphs:
             tokens: list[str | HtmlElement] = []
             self._flatten(paragraph, tokens)
             self._process_tokens(tokens)
+
+        # Every PDF link is a decision. Links the parser did not see, like
+        # rows that are no longer in a <p>, must not go unnoticed (#2509)
+        if num_links != len(self.cases):
+            logger.error(
+                "superctguam: found %s PDF links but parsed %s decisions",
+                num_links,
+                len(self.cases),
+            )
 
     def _flatten(
         self, node: HtmlElement, tokens: list[str | HtmlElement]
@@ -221,6 +241,12 @@ class Site(guam.Site):
             # Another link in the same row: same case, same posted date
             docket, name, posted_date = previous
         else:
+            # Stray text on a line of its own before the docket is not part
+            # of the case
+            for position, line in enumerate(other_lines):
+                if self.docket_and_name_re.match(line):
+                    other_lines = other_lines[position:]
+                    break
             docket, name = self._split_docket_and_name(" ".join(other_lines))
             name = link_name or name
 

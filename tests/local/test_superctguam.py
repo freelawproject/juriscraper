@@ -176,3 +176,43 @@ class SuperctguamRowsTest(unittest.TestCase):
             f"Posted: 12/19/2026<br>{LINK}</p>"
         )
         self.assertEqual((cases[1]["docket"], cases[1]["name"]), ("", ""))
+
+    def test_stray_line_before_the_docket(self):
+        cases = parse(
+            f"<p>CV0380-26, A v. B<br>{LINK}<br>(sealed)<br><br>"
+            f"CV0381-26, C v. D<br>{LINK}</p>"
+        )
+        self.assertEqual(
+            [(c["docket"], c["name"]) for c in cases],
+            [("CV0380-26", "A v. B"), ("CV0381-26", "C v. D")],
+        )
+
+    def test_links_that_are_not_in_a_paragraph_are_reported(self):
+        with self.assertLogs(
+            "juriscraper.lib.log_tools", level="ERROR"
+        ) as logs:
+            cases = parse(f"<div>CV0380-26, A v. B<br>{LINK}</div>")
+        self.assertEqual(cases, [])
+        self.assertIn("PDF links", logs.output[0])
+
+    def test_old_layout(self):
+        cases = parse(
+            '<p><span class="postedDate">Posted: </span>'
+            '<span class="juryNote">6/25/2026</span><br>'
+            '<span class="CaseNumber">CM0341-25</span>, '
+            '<a href="/x/a.pdf">People v. Tapar</a><br>'
+            "D&amp;O Den. Mot., 05-29-2026</p>"
+        )
+        self.assertEqual(
+            [(c["docket"], c["name"], c["date"]) for c in cases],
+            [("CM0341-25", "People v. Tapar", "05-29-2026")],
+        )
+
+    def test_posted_date_with_dashes(self):
+        link = '<a href="/x/a.pdf">Decision and Order</a>'
+        cases = parse(
+            f"<p>Posted: 12-18-2026<br>CV0380-26, A v. B<br>{link}</p>"
+        )
+        self.assertEqual(
+            (cases[0]["docket"], cases[0]["date"]), ("CV0380-26", "12-18-2026")
+        )
