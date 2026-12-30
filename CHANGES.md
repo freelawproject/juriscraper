@@ -25,7 +25,8 @@ Changes:
 - Update the type of the `court` parameter of `BaseStateScraper.backfill()` from `list` to `Sequence`.
 
 Fixes:
--
+- Fix `fisc` and `fiscr`: handle filings without a docket, collect only
+  opinions, and don't stop the backscrapers on pages without opinions. #2521
 
 ## 4.0.9 - 2026-12-16
 

@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urljoin
 
 from typing_extensions import override
@@ -7,6 +8,27 @@ from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
 class Site(OpinionSiteLinear):
+    # Match how the title starts, since party filings and orders may mention an
+    # opinion later on: "Government's Response to the [...] Opinion and Order"
+    opinion_title_regex = re.compile(
+        r"^"
+        # Any number of docket numbers: "Misc. 13-08 Opinion", "FISCR Misc. 20-02
+        # Opinion", "BR 15-77, BR 15-78 Opinion"
+        r"(?:(?:(?:FISCR?|Misc\.?|BR|No\.)\s*)*[\d-]+[\s,&]+)*"
+        # Any number of qualifiers: "Amended Memorandum Opinion"
+        r"(?:(?:amended|corrected|memorandum|redacted|declassified|supplemental"
+        r"|en\s+banc)\s+)*"
+        # Document type
+        r"(?:"
+        # "Opinion", "Opinion and Order"; but not "Opinions"
+        r"opinion\b"
+        r"|"
+        # "Memorandum and Order", "Memorandum and Primary Order"
+        r"memorandum\s+and\s+(?:\w+\s+)?order\b"
+        r")",
+        re.IGNORECASE,
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.court_id = self.__module__
@@ -14,7 +36,8 @@ class Site(OpinionSiteLinear):
         self.status = "Published"
         self.back_scrape_iterable = ["placeholder"]
         self.do_backscrape = False
-        self.should_have_results = True
+        # Opinions are rare; the first page usually has none
+        self.should_have_results = False
 
     @override
     async def _process_html(self) -> None:
@@ -29,7 +52,13 @@ class Site(OpinionSiteLinear):
 
         for row in self.html.xpath("//tr[td/a]"):
             filing_name = row.xpath("string(td[3])").strip()
-            if "opinion" not in filing_name.lower():
+            if not self.opinion_title_regex.search(filing_name):
+                if "opinion" in filing_name.lower():
+                    logger.info(
+                        "%s: skipping non-opinion filing: %s",
+                        self.court_id,
+                        filing_name,
+                    )
                 continue
 
             # The docket cell is empty for filings that were never docketed:
