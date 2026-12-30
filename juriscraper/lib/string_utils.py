@@ -815,3 +815,53 @@ def clean_url(url: str) -> str:
     query_dict = parse_qs(query)
     clean_query = urlencode(query_dict, doseq=True, quote_via=quote_plus)
     return urlunparse((scheme, netloc, path, params, clean_query, fragment))
+
+
+_ORDINAL_MAP: dict[str, int] = {
+    "first": 1,
+    "1st": 1,
+    "second": 2,
+    "2nd": 2,
+    "third": 3,
+    "3rd": 3,
+    "fourth": 4,
+    "4th": 4,
+    "fifth": 5,
+    "5th": 5,
+    "sixth": 6,
+    "6th": 6,
+    "seventh": 7,
+    "7th": 7,
+    "eighth": 8,
+    "8th": 8,
+    "ninth": 9,
+    "9th": 9,
+    "tenth": 10,
+    "10th": 10,
+    "eleventh": 11,
+    "11th": 11,
+    "twelfth": 12,
+    "12th": 12,
+    "thirteenth": 13,
+    "13th": 13,
+    "fourteenth": 14,
+    "14th": 14,
+    "fifteenth": 15,
+    "15th": 15,
+    "sixteenth": 16,
+    "16th": 16,
+    "seventeenth": 17,
+    "17th": 17,
+    "eighteenth": 18,
+    "18th": 18,
+    "nineteenth": 19,
+    "19th": 19,
+    "twentieth": 20,
+    "20th": 20,
+}
+
+
+def ordinal_to_int(text: str) -> int:
+    """Converts ordinals up to and including 20 to integers."""
+
+    return _ORDINAL_MAP[text.lower()]

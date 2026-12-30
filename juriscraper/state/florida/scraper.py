@@ -37,31 +37,28 @@ from pydantic_core import PydanticCustomError
 
 from juriscraper.lib.exceptions import InsanityException
 from juriscraper.lib.log_tools import make_default_logger
+from juriscraper.state.common.acis import (
+    ACISCourt,
+    ACISCourtsParser,
+    CaseCategory,
+    CasePartySubType,
+    DocketEntrySubType,
+)
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+    PaginatedResultsParser,
+)
 from juriscraper.state.florida import FloridaCaseListParser
 from juriscraper.state.florida.arguments import FloridaCaseArgumentsParser
 from juriscraper.state.florida.cases import (
     FloridaCase,
     FloridaCaseInfoParser,
 )
-from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
-)
-from juriscraper.state.florida.courts import (
-    FLORIDA_COURT_EXTERNAL_ID_MAP,
-    FloridaCourt,
-    FloridaCourtID,
-    FloridaCourtsParser,
-)
+from juriscraper.state.florida.courts import FloridaCourtID
 from juriscraper.state.florida.docket_entries import (
     FloridaDocketEntryListParser,
 )
 from juriscraper.state.florida.documents import FloridaDocumentAccessParser
-from juriscraper.state.florida.metadata import (
-    CaseCategory,
-    CasePartySubType,
-    DocketEntrySubType,
-)
 from juriscraper.state.florida.parties import FloridaPartyListParser
 from juriscraper.state.RequestManager import (
     ExponentialBackoff,
@@ -105,7 +102,7 @@ class CourtMetadata:
         docket_entry_subtypes: Parsed body of ``/courts/{court}/cms/docketentrysubtypes``.
     """
 
-    court: FloridaCourt
+    court: ACISCourt
     case_party_subtypes: list[CasePartySubType]
     case_categories: list[CaseCategory]
     docket_entry_subtypes: list[DocketEntrySubType]
@@ -207,7 +204,7 @@ class FloridaScraper:
         # The courts endpoint is paginated like everything else, but the
         # current size of the result set (well under 50) lets us request a
         # single page.
-        courts_parser = FloridaCourtsParser(court_id="fl")
+        courts_parser = ACISCourtsParser(court_id="fl")
         raw = (
             await self.manager.get(
                 courts_parser.endpoint,
@@ -228,14 +225,14 @@ class FloridaScraper:
 
         for court in court_results:
             e_id = str(court.external_identifier)
-            if e_id not in FLORIDA_COURT_EXTERNAL_ID_MAP:
+            if e_id not in FloridaCase.EXTERNAL_ID_MAP:
                 logger.error(
                     "Found unknown court %r with unknown external id %s",
                     court,
                     e_id,
                 )
                 continue
-            court_id = FLORIDA_COURT_EXTERNAL_ID_MAP[e_id]
+            court_id = FloridaCase.EXTERNAL_ID_MAP[e_id]
             logger.info("Fetching metadata for %s", court_id)
             case_categories = (
                 RootModel[list[CaseCategory]]
@@ -272,11 +269,9 @@ class FloridaScraper:
     async def _enumerate_pages(
         self,
         endpoint: str,
-        parser: FloridaPaginatedResultsParser[ResultType],
+        parser: PaginatedResultsParser[ResultType],
         params: Mapping[str, PrimitiveData] | None = None,
-    ) -> AsyncGenerator[
-        FloridaPaginatedResults[ResultType] | PaginationFailed
-    ]:
+    ) -> AsyncGenerator[PaginatedResultsPage[ResultType] | PaginationFailed]:
         """Walk every page of a paginated endpoint and yield results.
 
         Args:
@@ -427,7 +422,7 @@ class FloridaScraper:
                         end,
                     )
                     continue
-                case FloridaPaginatedResults(page=page):
+                case PaginatedResultsPage(page=page):
                     if page.total_elements >= MAX_RESULTS:
                         if start < end:
                             # Split the range in half and re-queue.
@@ -455,13 +450,13 @@ class FloridaScraper:
             i = 0
             total = max(initial_response.page.total_elements, 1)
             response: (
-                FloridaPaginatedResults[FloridaCase] | PaginationFailed | None
+                PaginatedResultsPage[FloridaCase] | PaginationFailed | None
             ) = initial_response
             while response is not None:
                 match response:
                     case PaginationFailed():
                         yield response
-                    case FloridaPaginatedResults(results=results):
+                    case PaginatedResultsPage(results=results):
                         for entry in results:
                             yield entry
                             i += 1
@@ -480,7 +475,7 @@ class FloridaScraper:
     async def _flatten_enumerate_pages(
         self,
         endpoint: str,
-        parser: FloridaPaginatedResultsParser[ResultType],
+        parser: PaginatedResultsParser[ResultType],
         params: Mapping[str, PrimitiveData] | None = None,
     ) -> tuple[list[ResultType], list[PaginationFailed]]:
         """Helper for :meth:`_enumerate_pages` that flattens the results and partitions out :class:`PaginationFailed`
@@ -497,7 +492,7 @@ class FloridaScraper:
             match page:
                 case PaginationFailed():
                     errors.append(page)
-                case FloridaPaginatedResults():
+                case PaginatedResultsPage():
                     results.extend(page.results)
         return results, errors
 

@@ -1,0 +1,784 @@
+{
+    "_embedded": {
+        "results": [
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Case Status Update - Transferred to Court of Appeals. (SC)",
+                    "docketEntryName": "Case Status Update - Transferred to Court of Appeals",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Transferred to Court of Appeals",
+                    "docketEntrySubTypeID": "1000086",
+                    "docketEntryType": "Case Status Update",
+                    "docketEntryTypeID": "1000004",
+                    "docketEntryUUID": "4f3ccdbe-36be-49f6-9e1a-3568f330a663",
+                    "filedDate": "2026-12-16T22:03:22.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "26",
+                    "submittedDate": "2026-12-16T22:03:22.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Transfer Case to Court of Appeals. (SC)",
+                    "docketEntryName": "Notice/Outgoing - Notice of Transfer Case to Court of Appeals",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Transfer Case to Court of Appeals",
+                    "docketEntrySubTypeID": "1000527",
+                    "docketEntryType": "Notice/Outgoing",
+                    "docketEntryTypeID": "1000013",
+                    "docketEntryUUID": "ca2c1645-bee2-4c01-b73b-d9acf0c191c0",
+                    "documentCount": "1",
+                    "filedDate": "2026-12-16T22:02:38.000Z",
+                    "official": true,
+                    "outcomeStatus": "Mailed",
+                    "outcomeStatusID": "1000006",
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "25",
+                    "submittedDate": "2026-12-16T22:02:38.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Case Status Update - Briefing Completed/To Screening. (SC)",
+                    "docketEntryName": "Case Status Update - Briefing Completed/To Screening",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Briefing Completed/To Screening",
+                    "docketEntrySubTypeID": "1000061",
+                    "docketEntryType": "Case Status Update",
+                    "docketEntryTypeID": "1000004",
+                    "docketEntryUUID": "37c2ab5b-410f-4485-aa44-9d74255835b9",
+                    "filedDate": "2026-12-02T16:34:22.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "23",
+                    "submittedDate": "2026-12-02T16:34:22.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's Reply Brief. (SC)",
+                    "docketEntryName": "Brief - Reply Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Reply Brief",
+                    "docketEntrySubTypeID": "1000051",
+                    "docketEntryType": "Brief",
+                    "docketEntryTypeID": "1000003",
+                    "docketEntryUUID": "a6b20ac9-45b9-4514-801d-78dbb95bc4d9",
+                    "documentCount": "1",
+                    "filedDate": "2026-12-02T07:29:11.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "22",
+                    "submittedDate": "2026-12-02T07:29:11.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Respondent's Answering Brief. (SC)",
+                    "docketEntryName": "Brief - Answering Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Answering Brief",
+                    "docketEntrySubTypeID": "1000044",
+                    "docketEntryType": "Brief",
+                    "docketEntryTypeID": "1000003",
+                    "docketEntryUUID": "04621b94-c31e-499b-9cfb-5c08ddfbc560",
+                    "documentCount": "1",
+                    "filedDate": "2026-11-17T22:23:33.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "21",
+                    "submittedDate": "2026-11-17T22:23:33.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Afshar, John T."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The State of Nevada"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Notice of Appearance of John Afshar, as Counsel for Respondent. (Counsel Updated) (SC)",
+                    "docketEntryName": "Notice/Incoming - Notice of Appearance",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Appearance",
+                    "docketEntrySubTypeID": "1000150",
+                    "docketEntryType": "Notice/Incoming",
+                    "docketEntryTypeID": "1000012",
+                    "docketEntryUUID": "f4ac4b4f-8a5e-45ae-805d-c9730e46975b",
+                    "documentCount": "1",
+                    "filedDate": "2026-11-17T22:21:53.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "20",
+                    "submittedDate": "2026-11-17T22:21:53.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's - Appendix Volume III. (SC)",
+                    "docketEntryName": "Appendix - Appendix to Opening Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Appendix to Opening Brief",
+                    "docketEntrySubTypeID": "1000023",
+                    "docketEntryType": "Appendix",
+                    "docketEntryTypeID": "1000001",
+                    "docketEntryUUID": "6195b947-c992-461e-a24f-2a3dff426bdf",
+                    "documentCount": "1",
+                    "filedDate": "2026-10-20T07:44:39.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "19",
+                    "submittedDate": "2026-10-20T07:44:39.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's - Appendix Volume II. (SC)",
+                    "docketEntryName": "Appendix - Appendix to Opening Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Appendix to Opening Brief",
+                    "docketEntrySubTypeID": "1000023",
+                    "docketEntryType": "Appendix",
+                    "docketEntryTypeID": "1000001",
+                    "docketEntryUUID": "57889b40-282f-435a-ab1f-7a34bd96452c",
+                    "documentCount": "1",
+                    "filedDate": "2026-10-20T07:37:39.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "18",
+                    "submittedDate": "2026-10-20T07:37:39.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's Appendix Alphabetical and Chronological Indexes. (SC)",
+                    "docketEntryName": "Appendix - Appendix",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Appendix",
+                    "docketEntrySubTypeID": "1000018",
+                    "docketEntryType": "Appendix",
+                    "docketEntryTypeID": "1000001",
+                    "docketEntryUUID": "dfaee972-c257-4288-a81f-cb574f0a0b55",
+                    "documentCount": "1",
+                    "filedDate": "2026-10-20T07:29:09.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "17",
+                    "submittedDate": "2026-10-20T07:29:09.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's - Appendix Volume I. (SC)",
+                    "docketEntryName": "Appendix - Appendix to Opening Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Appendix to Opening Brief",
+                    "docketEntrySubTypeID": "1000023",
+                    "docketEntryType": "Appendix",
+                    "docketEntryTypeID": "1000001",
+                    "docketEntryUUID": "e6aa323d-34e5-4e13-a4bc-90572c0ec44e",
+                    "documentCount": "1",
+                    "filedDate": "2026-10-20T07:23:39.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "16",
+                    "submittedDate": "2026-10-20T07:23:39.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filed Appellant's Opening Brief. (SC)",
+                    "docketEntryName": "Brief - Opening Brief",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Opening Brief",
+                    "docketEntrySubTypeID": "1000048",
+                    "docketEntryType": "Brief",
+                    "docketEntryTypeID": "1000003",
+                    "docketEntryUUID": "aab8bb69-1c72-4129-8462-7822c7f3ba47",
+                    "documentCount": "1",
+                    "filedDate": "2026-10-20T07:03:28.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "15",
+                    "submittedDate": "2026-10-20T07:03:28.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice from Court Reporter Angie Calvillo, Certificate of Service for Transcript 04/09/2026. (SC)",
+                    "docketEntryName": "Transcript - Notice from Court Reporter",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice from Court Reporter",
+                    "docketEntrySubTypeID": "1000411",
+                    "docketEntryType": "Transcript",
+                    "docketEntryTypeID": "1000038",
+                    "docketEntryUUID": "c52229e1-6b6f-4f44-9cb2-00b162f94264",
+                    "documentCount": "1",
+                    "filedDate": "2026-09-08T22:26:08.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "14",
+                    "submittedDate": "2026-09-08T22:26:08.000Z"
+                },
+                "otherSubmitter": "Angie Calvillo"
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Issued Receipt For Documents (SC)",
+                    "docketEntryName": "Notice/Outgoing - Receipt For Documents",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Receipt For Documents",
+                    "docketEntrySubTypeID": "1000506",
+                    "docketEntryType": "Notice/Outgoing",
+                    "docketEntryTypeID": "1000013",
+                    "docketEntryUUID": "c37229cd-04b7-496d-a8e9-722a3bac178c",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-30T16:56:38.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "13",
+                    "submittedDate": "2026-06-30T16:56:38.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Appeal/Amended/Supplemental - 3rd Appeal. A858514 (SC)",
+                    "docketEntryName": "Notice of Appeal Documents - Notice of Appeal/Amended/Supplemental",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Appeal/Amended/Supplemental",
+                    "docketEntrySubTypeID": "1000134",
+                    "docketEntryType": "Notice of Appeal Documents",
+                    "docketEntryTypeID": "1000011",
+                    "docketEntryUUID": "cc51226e-9114-47be-bab9-1b07c1906922",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-30T16:54:58.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "12",
+                    "submittedDate": "2026-06-23T16:29:08.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The Eighth Judicial District Court of the State of Nevada, in and for the County of Clark"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Appellant's Docketing Statement. (SC)",
+                    "docketEntryName": "Docketing Statement - Docketing Statement",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Docketing Statement",
+                    "docketEntrySubTypeID": "1000088",
+                    "docketEntryType": "Docketing Statement",
+                    "docketEntryTypeID": "1000005",
+                    "docketEntryUUID": "745bac05-8f38-45be-ac73-f95f11533041",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-24T23:18:45.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "10",
+                    "submittedDate": "2026-06-24T23:18:45.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Request for Transcript of Proceedings (Court Reporter: Angie Calvillo  4/9/26). (SC)",
+                    "docketEntryName": "Transcript Request - Request for Transcript of Proceedings",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Request for Transcript of Proceedings",
+                    "docketEntrySubTypeID": "1000417",
+                    "docketEntryType": "Transcript Request",
+                    "docketEntryTypeID": "1000039",
+                    "docketEntryUUID": "63203f5c-d721-492f-9163-6a285314bbab",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-24T05:04:31.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "9",
+                    "submittedDate": "2026-06-24T05:04:31.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "attorney": {
+                            "partyActorInstance": {
+                                "sortName": "Ewing, Willard N."
+                            }
+                        },
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "Byrd, Marsha Stewart"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Issued Receipt For Documents (SC)",
+                    "docketEntryName": "Notice/Outgoing - Receipt For Documents",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Receipt For Documents",
+                    "docketEntrySubTypeID": "1000506",
+                    "docketEntryType": "Notice/Outgoing",
+                    "docketEntryTypeID": "1000013",
+                    "docketEntryUUID": "fe9914a2-6bee-456d-81a4-26994797dbbb",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-22T14:55:18.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "8",
+                    "submittedDate": "2026-06-22T14:55:18.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Issued notice of docketing of appeal and setting briefing schedule. Transcript request due: 14 days; Docketing statement due: 21 days; Opening brief and appendix due: 120 days.(SC)",
+                    "docketEntryName": "Notice/Outgoing - Notice Appeal Docketed",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice Appeal Docketed",
+                    "docketEntrySubTypeID": "1000423",
+                    "docketEntryType": "Notice/Outgoing",
+                    "docketEntryTypeID": "1000013",
+                    "docketEntryUUID": "2d4483e3-5df4-4f91-87f8-c288499b17f7",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-22T14:47:19.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "7",
+                    "submittedDate": "2026-06-22T14:47:19.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Appeal Filing fee waived. Criminal. (SC)",
+                    "docketEntryName": "Filing Fee - Filing Fee Waived",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Filing Fee Waived",
+                    "docketEntrySubTypeID": "1000098",
+                    "docketEntryType": "Filing Fee",
+                    "docketEntryTypeID": "1000008",
+                    "docketEntryUUID": "3fc327a1-7045-47f9-9fab-272af8dcde6a",
+                    "filedDate": "2026-06-22T14:35:35.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "6",
+                    "submittedDate": "2026-06-10T15:12:49.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The Eighth Judicial District Court of the State of Nevada, in and for the County of Clark"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Appeal  - A858514 (SC)",
+                    "docketEntryName": "Notice of Appeal Documents - Notice of Appeal",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Appeal",
+                    "docketEntrySubTypeID": "1000132",
+                    "docketEntryType": "Notice of Appeal Documents",
+                    "docketEntryTypeID": "1000011",
+                    "docketEntryUUID": "e5ac10ae-8512-4093-8835-2647cb27a606",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-22T14:35:35.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "5",
+                    "submittedDate": "2026-06-10T15:12:49.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The Eighth Judicial District Court of the State of Nevada, in and for the County of Clark"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Issued Receipt For Documents. (SC)",
+                    "docketEntryName": "Notice/Outgoing - Receipt For Documents",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Receipt For Documents",
+                    "docketEntrySubTypeID": "1000506",
+                    "docketEntryType": "Notice/Outgoing",
+                    "docketEntryTypeID": "1000013",
+                    "docketEntryUUID": "ffab67a9-e1f3-4a86-bd4e-131a45277492",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-11T21:15:23.000Z",
+                    "official": true,
+                    "outcomeStatus": "Mailed",
+                    "outcomeStatusID": "1000006",
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "4",
+                    "submittedDate": "2026-06-11T21:15:23.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Filing Fee Waived. Criminal. (SC)",
+                    "docketEntryName": "Filing Fee - Filing Fee Waived",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Filing Fee Waived",
+                    "docketEntrySubTypeID": "1000098",
+                    "docketEntryType": "Filing Fee",
+                    "docketEntryTypeID": "1000008",
+                    "docketEntryUUID": "4e1c0bb6-d23c-41de-b6b0-d635b830340a",
+                    "filedDate": "2026-06-11T21:10:51.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "3",
+                    "submittedDate": "2026-06-11T21:10:51.000Z"
+                }
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Appeal/Amended/Supplemental Second NOA (SC)",
+                    "docketEntryName": "Notice of Appeal Documents - Notice of Appeal/Amended/Supplemental",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Appeal/Amended/Supplemental",
+                    "docketEntrySubTypeID": "1000134",
+                    "docketEntryType": "Notice of Appeal Documents",
+                    "docketEntryTypeID": "1000011",
+                    "docketEntryUUID": "e725c1dc-006a-40a0-9719-e506ef2b49ab",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-11T19:54:26.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "2",
+                    "submittedDate": "2026-06-08T20:16:35.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The Eighth Judicial District Court of the State of Nevada, in and for the County of Clark"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "docketEntryHeader": {
+                    "compositeSecurity": false,
+                    "docketEntryDescription": "Notice of Appeal/Proper Person (A858514) (SC)",
+                    "docketEntryName": "Notice of Appeal Documents - Notice of Appeal/Proper Person",
+                    "docketEntryStatus": "Filed",
+                    "docketEntryStatusID": "10000",
+                    "docketEntrySubType": "Notice of Appeal/Proper Person",
+                    "docketEntrySubTypeID": "1000137",
+                    "docketEntryType": "Notice of Appeal Documents",
+                    "docketEntryTypeID": "1000011",
+                    "docketEntryUUID": "be0a5b5e-021b-4f88-8740-b629df290018",
+                    "documentCount": "1",
+                    "filedDate": "2026-06-11T19:53:17.000Z",
+                    "official": true,
+                    "securedDocument": false,
+                    "security1": false,
+                    "security2": false,
+                    "security3": false,
+                    "security4": false,
+                    "security5": false,
+                    "sequenceNumber": "1",
+                    "submittedDate": "2026-06-08T20:15:05.000Z"
+                },
+                "submittedBy": [
+                    {
+                        "party": {
+                            "partyActorInstance": {
+                                "sortName": "The Eighth Judicial District Court of the State of Nevada, in and for the County of Clark"
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "page": {
+        "number": 0,
+        "size": 25,
+        "totalElements": 24,
+        "totalPages": 1
+    }
+}

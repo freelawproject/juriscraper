@@ -1,0 +1,1110 @@
+[
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BYRD (MARSHA) v. STATE (CRIMINAL)",
+    "case_name_full": "BYRD (MARSHA) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "c97b385c-0a71-4389-9794-220915b827df",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-16",
+    "datetime_filed": "2026-12-16T22:08:00Z",
+    "docket_number": "92795-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Other",
+      "Post-Conviction"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A858514",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      },
+      {
+        "case_number": "C349392",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A858514",
+        "reason": "appeal"
+      },
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C349392",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BIRD v. DIST. CT. (BINDRUP) (CIVIL)",
+    "case_name_full": "BIRD v. DIST. CT. (BINDRUP) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "909a0238-8c3c-4cb1-bde5-f52b3b32f91b",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-14",
+    "datetime_filed": "2026-12-14T17:27:00Z",
+    "docket_number": "93771-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Mandamus/Prohibition"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CV36724",
+        "court_id": "nevdistct5",
+        "court_name": "Fifth Judicial District Court, Nye County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct5",
+        "direction": "inbound",
+        "docket_number": "CV36724",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "URFF v. MUZICANT HOLDING GMBH (CIVIL)",
+    "case_name_full": "URFF v. MUZICANT HOLDING GMBH (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "a0c26cfb-4acf-4127-be14-05d1f8002589",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:57:00Z",
+    "docket_number": "92586-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A934131",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A934131",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HE v. ON YOUR MARKS, LLC (CIVIL)",
+    "case_name_full": "HE v. ON YOUR MARKS, LLC (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "fc1d8eb4-4b8c-4fac-aec9-abc2e684b1a1",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:52:00Z",
+    "docket_number": "92571-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A891466",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A891466",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "DESERT PALACE v. PALEY (CIVIL)",
+    "case_name_full": "DESERT PALACE v. PALEY (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "eb2217a5-a086-47b8-a690-0d974d98e511",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:46:00Z",
+    "docket_number": "92185-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Other"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A768756",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A768756",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "PARKS v. SCHREIBER (CIVIL)",
+    "case_name_full": "PARKS v. SCHREIBER (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "ec1db6a4-6bbf-4cb3-afec-fa8a5ffcaad8",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:39:00Z",
+    "docket_number": "92605-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Other"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A921543",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A921543",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "MEEKS v. BALAAM (CIVIL)",
+    "case_name_full": "MEEKS v. BALAAM (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "66ae6a8d-c419-4147-90cb-cb058eab2c77",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:31:00Z",
+    "docket_number": "92778-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CV2501375",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CV2501375",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "LUDIAN v. HARRISON LANDSCAPE CO., LLC (CIVIL)",
+    "case_name_full": "LUDIAN v. HARRISON LANDSCAPE CO., LLC (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "41b9df78-5910-411d-a4b9-044c2c84109b",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:25:00Z",
+    "docket_number": "92391-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Other"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A492623",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A492623",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "CAPPUCCI v. MAUPIN, COX & LEGOY, LLP (CIVIL)",
+    "case_name_full": "CAPPUCCI v. MAUPIN, COX & LEGOY, LLP (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "c0d95e91-63df-4640-b1fb-a0ea8628625c",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:18:00Z",
+    "docket_number": "91914-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CV2502309",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CV2502309",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "WOODS (VIRGIL) v. WARDEN (CRIMINAL)",
+    "case_name_full": "WOODS (VIRGIL) v. WARDEN (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "a72c3cd9-6fb6-4c13-9fee-eb7515f15f7f",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-12",
+    "datetime_filed": "2026-12-12T00:11:00Z",
+    "docket_number": "92477-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Post-Conviction"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C302951",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      },
+      {
+        "case_number": "A858406",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C302951",
+        "reason": "appeal"
+      },
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A858406",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "RAIFF v. RAIFF (CHILD CUSTODY)",
+    "case_name_full": "RAIFF v. RAIFF (CHILD CUSTODY)",
+    "case_name_short": "",
+    "case_uuid": "47edaa8c-d094-457f-b398-4d4c5f1dea1e",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T23:58:00Z",
+    "docket_number": "92654-COA",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Fast Track Child Custody/Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D662373",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D662373",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HUDSPETH v. HUDSPETH (FAMILY)",
+    "case_name_full": "HUDSPETH v. HUDSPETH (FAMILY)",
+    "case_name_short": "",
+    "case_uuid": "92327e15-f36e-4677-833f-1a5ec84d9572",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T23:49:00Z",
+    "docket_number": "92585-COA",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D667212",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D667212",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "KING v. STATE, EMP'T SEC. DIV. (CIVIL)",
+    "case_name_full": "KING v. STATE, EMP'T SEC. DIV. (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "6823ff60-a95b-4efb-b1ab-acbf872d6bf7",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T23:40:00Z",
+    "docket_number": "92599-COA",
+    "docket_type": "administrative",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Administrative Agency",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A840672",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A840672",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "OVERHOLSER (MICHAEL) v. STATE (CRIMINAL)",
+    "case_name_full": "OVERHOLSER (MICHAEL) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "12662dcc-d3d3-4f72-932b-886e00e1ff86",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T23:32:00Z",
+    "docket_number": "92510-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Direct"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR24232",
+        "court_id": "nevdistct4",
+        "court_name": "Fourth Judicial District Court, Elko County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct4",
+        "direction": "inbound",
+        "docket_number": "CR24232",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "LEWIS v. NELSON (CIVIL)",
+    "case_name_full": "LEWIS v. NELSON (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "ab3305b0-3ede-4d0b-bb57-dffd901894e7",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T22:57:00Z",
+    "docket_number": "92659-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A936319",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A936319",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BALL (DUANE) v. STATE (CRIMINAL)",
+    "case_name_full": "BALL (DUANE) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "406b99aa-5e4b-4919-a399-a5b6d52a5e74",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T22:49:00Z",
+    "docket_number": "92531-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Other",
+      "Post-Conviction/Proper Person"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR203025",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR203025",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "ABBOTT (JEFFREY) v. STATE (CRIMINAL)",
+    "case_name_full": "ABBOTT (JEFFREY) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "904048e6-737e-4600-95a8-a16e4f21ac82",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T22:41:00Z",
+    "docket_number": "93313-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR260437",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR260437",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BEDROSIAN (EDWARD) v. WARDEN (CRIMINAL)",
+    "case_name_full": "BEDROSIAN (EDWARD) v. WARDEN (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "5278836e-1551-4421-bb2a-039623a29f92",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-11",
+    "datetime_filed": "2026-12-11T22:29:00Z",
+    "docket_number": "90980-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Post-Conviction"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C324176",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      },
+      {
+        "case_number": "A846544",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C324176",
+        "reason": "appeal"
+      },
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A846544",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "DTZIP, LLC v. DIST. CT. (BRENNAN) (CIVIL)",
+    "case_name_full": "DTZIP, LLC v. DIST. CT. (BRENNAN) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "d061f6d4-daf5-4e25-af85-ddf7165632d5",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-10",
+    "datetime_filed": "2026-12-10T19:23:00Z",
+    "docket_number": "93759-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Mandamus"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A908753",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A908753",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "THE ROUTE STORE v. DIST. CT. (BEAR LOGISTICS, LLC) (CIVIL)",
+    "case_name_full": "THE ROUTE STORE v. DIST. CT. (BEAR LOGISTICS, LLC) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "f88f469e-4b17-480a-b8f7-4314203a17cd",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-10",
+    "datetime_filed": "2026-12-10T17:42:00Z",
+    "docket_number": "93762-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Certiorari/Mandamus"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A874287",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A874287",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BROOKS (SOLOMON) v. DIST. CT. (CRIMINAL)",
+    "case_name_full": "BROOKS (SOLOMON) v. DIST. CT. (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "11755fa8-f2bc-46ae-b388-838f7b02b0fa",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-10",
+    "datetime_filed": "2026-12-10T16:52:00Z",
+    "docket_number": "93763-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Criminal",
+      "Proper Person Writ Petition"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C380654",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C380654",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HARRIS v. DIST. CT. (FIGUEROA) (CIVIL)",
+    "case_name_full": "HARRIS v. DIST. CT. (FIGUEROA) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "d206733b-caab-446e-9296-1dc2d65239f6",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-09",
+    "datetime_filed": "2026-12-09T22:02:00Z",
+    "docket_number": "93332-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Proper Person Writ Petition"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D606828",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D606828",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "SALDANA (CHRISTIAN) v. STATE (CRIMINAL)",
+    "case_name_full": "SALDANA (CHRISTIAN) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "550bcf5f-855b-48b6-beb8-49d704946096",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-07",
+    "datetime_filed": "2026-12-07T20:49:00Z",
+    "docket_number": "93226-COA",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR241387",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR241387",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "ACCELERATED LEARNING ACADEMY v. DIST. CT. (K.M.) (CIVIL)",
+    "case_name_full": "ACCELERATED LEARNING ACADEMY v. DIST. CT. (K.M.) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "15f4918b-d5ce-48e7-a84b-be8c94826c7a",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-05",
+    "datetime_filed": "2026-12-05T00:19:00Z",
+    "docket_number": "93694-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Mandamus/Prohibition"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A910678",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A910678",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BELFORT v. DIST. CT. (WILCOX RANCH PROPERTY OWNERS ASSOCIATION) (CIVIL)",
+    "case_name_full": "BELFORT v. DIST. CT. (WILCOX RANCH PROPERTY OWNERS ASSOCIATION) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "b305015c-1c32-4870-a382-b2815eb79494",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Court of Appeals",
+    "court_id": "nevapp",
+    "date_filed": "2026-12-05",
+    "datetime_filed": "2026-12-05T00:04:00Z",
+    "docket_number": "93710-COA",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Mandamus"
+    ],
+    "entries": [],
+    "location": "Nevada Court of Appeals",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CV2502453",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CV2502453",
+        "reason": "appeal"
+      }
+    ]
+  }
+]

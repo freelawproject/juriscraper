@@ -1,47 +1,32 @@
-import itertools
-from datetime import date, datetime
+from collections.abc import Mapping
 from typing import Annotated, ClassVar
 
 from pydantic import (
-    UUID4,
-    AfterValidator,
     AliasPath,
-    BaseModel,
-    BeforeValidator,
     Field,
 )
-from pydantic_core import PydanticCustomError
+from pydantic.functional_validators import BeforeValidator
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
-from juriscraper.abstract_parser import LegacyParser
 from juriscraper.lib.log_tools import make_default_logger
-from juriscraper.lib.string_utils import CaseNameTweaker, harmonize
+from juriscraper.state.common.acis import ACISCase, CaseListParser
+from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
+from juriscraper.state.common.acis.common import (
+    PaginatedResultsPage,
+)
 from juriscraper.state.docket import (
     DeserializableContext,
-    Docket,
-    DocketTransfer,
     DocketType,
-    TransferDirection,
-    TransferReason,
 )
 from juriscraper.state.florida.arguments import FloridaArgument
-from juriscraper.state.florida.common import (
-    FloridaPaginatedResults,
-    FloridaPaginatedResultsParser,
-    datetime_str_to_date_validator,
-    florida_docket_number_validator,
-)
-from juriscraper.state.florida.courts import (
-    FLORIDA_COURT_EXTERNAL_ID_MAP,
-    FloridaCourtID,
-)
+from juriscraper.state.florida.common import FloridaDocketNumber
+from juriscraper.state.florida.courts import FloridaCourtID
 from juriscraper.state.florida.docket_entries import FloridaDocketEntry
 from juriscraper.state.florida.parties import FloridaParty
 
 logger = make_default_logger()
 
-cnt = CaseNameTweaker()
 
 # Values retrieved 2026-03-05
 FLORIDA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
@@ -75,83 +60,7 @@ FLORIDA_DOCKET_TYPE_MAP: dict[str, DocketType] = {
 }
 
 
-def florida_docket_type_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> DocketType:
-    """
-    Validates and converts a Florida case classification string to a
-    DocketType enum value.
-
-    The classification string is expected in the format
-    "Category - Type - SubType", where the type component is looked up in
-    FLORIDA_DOCKET_TYPE_MAP.
-
-    :param value: Florida case classification string.
-    :param info: Pydantic validation info.
-
-    :return: The corresponding DocketType enum value.
-    """
-    if isinstance(info.context, DeserializableContext):
-        return DocketType(value)
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected string, but got {type(value).__name__}.")
-    # None of the middle components in classification strings contained dashes
-    # when this scraper was created.
-    parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
-    if len(parts) < 3:
-        logger.error("Invalid Florida docket type format: %s", value)
-        return DocketType.UNASSIGNED
-
-    _case_category, case_type, _case_sub_type = parts[:3]
-
-    if case_type not in FLORIDA_DOCKET_TYPE_MAP:
-        logger.error("Unrecognized Florida docket type: %s", case_type)
-        return DocketType.UNASSIGNED
-
-    return FLORIDA_DOCKET_TYPE_MAP[case_type]
-
-
-def florida_docket_type_raw_validator(
-    value: object, info: ValidationInfo[object | None]
-) -> tuple[str, str, str]:
-    """
-    Splits a Florida "caseClassification" string into a category, type, sub type
-    tuple. Missing components will be filled with empty strings.
-
-    :param value: Florida "caseClassification" string.
-    :param info: Pydantic validation info.
-
-    :return: The split tuple.
-    """
-    if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, list):
-            raise ValueError(f"expected list, but got {type(value).__name__}.")
-        entries: list[object] = [*value]
-        if not all(isinstance(e, str) for e in entries):
-            types = {type(e).__name__ for e in entries}
-            raise ValueError(
-                f"expected list[str], but got list[{' | '.join(types)}]."
-            )
-        if len(value) < 3:
-            logger.error("Invalid Florida docket type format: %s", value)
-
-        parts = list(
-            itertools.islice(itertools.chain(value, itertools.repeat("")), 3)
-        )
-        return parts[0], parts[1], parts[2]
-
-    if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    parts = value.split(" - ", maxsplit=2)
-    # No need to log error here because `florida_docket_type_validator` already
-    # does.
-    while len(parts) < 3:
-        parts.append("")
-    return parts[0], parts[1], parts[2]
-
-
-def florida_originating_court_id_validator(
+def originating_court_id_validator(
     value: object, info: ValidationInfo[object | None]
 ) -> FloridaCourtID:
     """
@@ -205,224 +114,98 @@ def florida_originating_court_id_validator(
             return FloridaCourtID.UNASSIGNED
 
 
-class FloridaOriginatingCase(BaseModel):
-    """
-    A lower court case from which a Florida appellate case originated.
-
-    :ivar court_name: The name of the originating court.
-    :ivar court_id: Juriscraper court identifier. Will be aggregated in most
-        cases due to the impracticality of creating an enum entry for every
-        circuit and county court.
-    :ivar case_number: The case number in the originating court.
-    """
-
-    court_name: str = Field(validation_alias="originatingCourtName")
-    court_id: Annotated[
-        FloridaCourtID,
-        BeforeValidator(
-            florida_originating_court_id_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias="originatingCourtName")
-    case_number: str = Field(
-        validation_alias="originatingCaseNumber", default=""
-    )
+OriginatingFloridaCourtID = Annotated[
+    FloridaCourtID,
+    BeforeValidator(
+        originating_court_id_validator, json_schema_input_type=str
+    ),
+]
 
 
-def florida_external_id_to_js_id_validator(
+class FloridaOriginatingCase(OriginatingCase[OriginatingFloridaCourtID]):
+    """A lower court case from which a Florida appellate case originated."""
+
+
+def docket_type_validator(
     value: object, info: ValidationInfo[object | None]
-) -> str:
+) -> DocketType:
     """
-    Maps Florida's external court ID to a value on the FloridaCourtID enum.
+    Validates and converts a Florida case classification string to a
+    DocketType enum value.
 
-    :param value: Florida external court ID as a string.
+    The classification string is expected in the format
+    "Category - Type - SubType", where the type component is looked up in
+    FLORIDA_DOCKET_TYPE_MAP.
+
+    :param value: Florida case classification string.
     :param info: Pydantic validation info.
 
-    :return: Value on the FloridaCourtID enum.
+    :return: The corresponding DocketType enum value.
     """
     if isinstance(info.context, DeserializableContext):
-        if not isinstance(value, str):
-            raise ValueError(f"expected str, but got {type(value).__name__}.")
-        return value
+        return DocketType(value)
 
     if not isinstance(value, str):
-        raise ValueError(f"expected str, but got {type(value).__name__}.")
-    i = value
-    if i not in FLORIDA_COURT_EXTERNAL_ID_MAP:
-        raise PydanticCustomError(
-            "florida_court_id",
-            "Unrecognized Florida court ID: {id}",
-            {"id": i},
-        )
-    return FLORIDA_COURT_EXTERNAL_ID_MAP[i].value
+        raise ValueError(f"expected string, but got {type(value).__name__}.")
+    # None of the middle components in classification strings contained dashes
+    # when this scraper was created.
+    parts = [p.strip().lower() for p in value.split(" - ", maxsplit=2)]
+    if len(parts) < 3:
+        logger.error("Invalid Florida docket type format: %s", value)
+        return DocketType.UNASSIGNED
+
+    _case_category, case_type, _case_sub_type = parts[:3]
+
+    if case_type not in FLORIDA_DOCKET_TYPE_MAP:
+        logger.error("Unrecognized Florida docket type: %s", case_type)
+        return DocketType.UNASSIGNED
+
+    return FLORIDA_DOCKET_TYPE_MAP[case_type]
 
 
-class FloridaCase(Docket[DocketTransfer, FloridaDocketEntry, FloridaParty]):
-    """
-    Extension of the Docket data structure with Florida-specific fields.
+ValidatedFloridaDocketType = Annotated[
+    DocketType,
+    BeforeValidator(docket_type_validator, json_schema_input_type=str),
+]
 
-    :ivar case_uuid: The UUID of this case for use in API requests.
-    :ivar docket_number: The case number assigned by the court.
-    :ivar case_name: The case title, cleaned and harmonized.
-    :ivar case_name_full: The case title derived from "caseCaption".
-    :ivar closed_flag: Whether this case is closed.
-    :ivar class_group_type: The case class group type name.
-    :ivar class_group_type_id: Florida internal integer ID of the case class
-        group type.
-    :ivar docket_type: The DocketType derived from the case classification.
-    :ivar docket_type_raw: The docket type string as it appears in the
-        "caseHeader.caseClassification" field, split into three parts (category,
-        type, subtype) on the first two occurrences of " - ".
-    :ivar classification_id: Florida internal integer ID of the case
-        classification.
-    :ivar court_id: Juriscraper court ID.
-    :ivar court_abbreviation: The Florida abbreviation for the court (e.g.
-        "1DCA").
-    :ivar location: The location name within the court.
-    :ivar location_id: Florida internal integer ID of the location.
-    :ivar date_filed: The date this case was filed.
-    :ivar datetime_filed: The date and time this case was filed according to
-        the API.
-    :ivar case_group_flag: Whether this case is part of a case group. ``None``
-        if the API did not return a value.
-    :ivar panel_flag: Whether a panel has been assigned to this case. ``None``
-        if the API did not return a value.
-    :ivar originating_cases: Lower court cases from which this case originated.
-    :ivar transfers: Transfers of this case between courts.
-    :ivar entries: Docket entries filed in this case.
-    :ivar parties: Parties in this case.
-    :ivar arguments: Oral arguments associated with this case.
-    """
 
-    case_uuid: UUID4 = Field(
-        validation_alias=AliasPath("caseHeader", "caseInstanceUUID")
-    )
-    docket_number: Annotated[
-        str, AfterValidator(florida_docket_number_validator)
-    ] = Field(validation_alias=AliasPath("caseHeader", "caseNumber"))
-    # Florida API omits empty values from results, so we have to include a default here
-    case_name: Annotated[str, AfterValidator(harmonize)] = Field(
-        validation_alias=AliasPath("caseHeader", "caseTitle"), default=""
-    )
-    case_name_full: Annotated[str, AfterValidator(harmonize)] = Field(
-        validation_alias=AliasPath("caseHeader", "caseCaption"),
-        default_factory=lambda d: d["case_name"],
-    )
-    case_name_short: Annotated[
-        str, AfterValidator(lambda s: cnt.make_case_name_short(s))
-    ] = Field(
-        validation_alias=AliasPath("caseHeader", "caseTitle"), default=""
-    )
-    closed_flag: bool = Field(
-        validation_alias=AliasPath("caseHeader", "closedFlag")
-    )
-    class_group_type: str = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassGroupType"),
-        default="",
-    )
-    class_group_type_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassGroupTypeID"),
-        default=0,
-    )
-    docket_type: Annotated[
-        DocketType,
-        BeforeValidator(
-            florida_docket_type_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("caseHeader", "caseClassification"))
-    docket_type_raw: Annotated[
-        tuple[str, str, str],
-        BeforeValidator(
-            florida_docket_type_raw_validator, json_schema_input_type=str
-        ),
-    ] = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassification"),
-        default=("", "", ""),
-    )
+class FloridaCase(
+    ACISCase[
+        FloridaOriginatingCase,
+        FloridaDocketEntry,
+        FloridaParty,
+        FloridaArgument,
+        FloridaDocketNumber,
+        ValidatedFloridaDocketType,
+    ]
+):
+    """Extension of the Docket data structure with Florida-specific fields and validation."""
+
+    CourtID: ClassVar[type[FloridaCourtID]] = FloridaCourtID
+    EXTERNAL_ID_MAP: ClassVar[Mapping[str, FloridaCourtID]] = {
+        "1": FloridaCourtID.SUPREME_COURT,
+        "2": FloridaCourtID.FIRST_COA,
+        "3": FloridaCourtID.SECOND_COA,
+        "4": FloridaCourtID.THIRD_COA,
+        "5": FloridaCourtID.FOURTH_COA,
+        "6": FloridaCourtID.FIFTH_COA,
+        "7": FloridaCourtID.SIXTH_COA,
+    }
+
     classification_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "caseClassificationID")
+        validation_alias=AliasPath("caseHeader", "caseClassificationID"),
     )
-    court_id: Annotated[
-        str,
-        BeforeValidator(
-            florida_external_id_to_js_id_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("caseHeader", "courtID"))
-    court_abbreviation: str = Field(
-        validation_alias=AliasPath("caseHeader", "courtAbbreviation"),
-        default="",
-    )
-    location: str = Field(
-        validation_alias=AliasPath("caseHeader", "location"), default=""
-    )
-    location_id: int = Field(
-        validation_alias=AliasPath("caseHeader", "locationID"), default=0
-    )
-    date_filed: Annotated[
-        date,
-        BeforeValidator(
-            datetime_str_to_date_validator, json_schema_input_type=str
-        ),
-    ] = Field(validation_alias=AliasPath("caseHeader", "filedDate"))
-    datetime_filed: datetime = Field(
-        validation_alias=AliasPath("caseHeader", "filedDate")
-    )
-    case_group_flag: bool | None = Field(
-        validation_alias=AliasPath("caseHeader", "caseGroupFlag"),
-        default=None,
-    )
-    panel_flag: bool | None = Field(
-        validation_alias=AliasPath("caseHeader", "panelFlag"), default=None
-    )
-    originating_cases: list[FloridaOriginatingCase] = Field(
-        validation_alias=AliasPath("caseHeader", "originatingCourtCases"),
-        default_factory=list,
-    )
-    transfers: list[DocketTransfer] = []
-    entries: list[FloridaDocketEntry] = []
-    parties: list[FloridaParty] = []
-    arguments: list[FloridaArgument] = []
 
 
-class FloridaCaseListParser(FloridaPaginatedResultsParser[FloridaCase]):
-    """
-    Parser for Florida case list API results.
-
-    :cvar endpoint: The API endpoint for fetching cases from a given court.
-    """
-
-    endpoint: ClassVar[str] = "/courts/cms/cases/"
+class FloridaCaseListParser(CaseListParser[FloridaCase]):
+    """Parser for Florida case list API results."""
 
     @override
-    def parse_full(self, i: str) -> FloridaPaginatedResults[FloridaCase]:
-        return FloridaPaginatedResults[FloridaCase].model_validate_json(i)
+    def parse_full(self, i: str) -> PaginatedResultsPage[FloridaCase]:
+        return PaginatedResultsPage[FloridaCase].model_validate_json(i)
 
 
-class FloridaCaseInfoParser(LegacyParser[FloridaCase]):
-    """
-    Parser for Florida case info API results.
+class FloridaCaseInfoParser(CaseInfoParser[FloridaCase]):
+    """Parser for Florida case info API results."""
 
-    :cvar endpoint: The API endpoint for fetching info about a specific case.
-    """
-
-    endpoint: ClassVar[str] = "/courts/{court}/cms/cases/{case}"
-
-    @staticmethod
-    def populate_transfers(case: FloridaCase) -> None:
-        """Populates the ``transfers`` field of a case inplace."""
-        case.transfers = [
-            DocketTransfer(
-                direction=TransferDirection.INBOUND,
-                reason=TransferReason.APPEAL,
-                court_id=oc.court_id.value,
-                docket_number=oc.case_number,
-            )
-            for oc in case.originating_cases
-        ]
-
-    @override
-    def _parse(self, i: str) -> FloridaCase:
-        flc = FloridaCase.model_validate_json(i)
-        # I would prefer to use Pydantic's computed_field decorator for this,
-        # but type checkers complain if I do so alas.
-        self.populate_transfers(flc)
-        return flc
+    Model: ClassVar[type[FloridaCase]] = FloridaCase

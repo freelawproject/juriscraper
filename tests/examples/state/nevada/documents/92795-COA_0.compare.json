@@ -1,0 +1,31 @@
+{
+    "_embedded": {
+        "results": [
+            {
+                "caseHeader": {
+                    "caseInstanceUUID": "c97b385c-0a71-4389-9794-220915b827df",
+                    "caseNumber": "92795-COA",
+                    "caseTitle": "BYRD (MARSHA) VS. STATE (CRIMINAL)",
+                    "courtID": "2"
+                },
+                "docketEntryUUID": "ca2c1645-bee2-4c01-b73b-d9acf0c191c0",
+                "documentInfo": {
+                    "contentType": "application/pdf",
+                    "documentType": "Docket Entry",
+                    "fileExtension": "pdf",
+                    "fileSize": 23453,
+                    "pageCount": 1
+                },
+                "documentLinkUUID": "ac9c2e9c-dfe7-4649-80b0-a0b4200c1146",
+                "documentName": "Notice - Notice",
+                "userDocumentState": "b64d1d1e-f926-4c87-ab6b-df5c96d3b186"
+            }
+        ]
+    },
+    "page": {
+        "number": 0,
+        "size": 10,
+        "totalElements": 1,
+        "totalPages": 1
+    }
+}

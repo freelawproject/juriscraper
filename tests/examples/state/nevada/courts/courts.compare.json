@@ -1,0 +1,1038 @@
+{
+    "_embedded": {
+        "results": [
+            {
+                "_links": {
+                    "self": {
+                        "href": "https://acis-api.nvcourts.gov/courts/dc01122c-a19d-4eb7-bfe9-5b96e93c26fd"
+                    },
+                    "modifiedUser": {
+                        "href": "https://acis-api.nvcourts.gov/users/61ce960d-9810-48b1-8a6c-e7c74b4e7f1e"
+                    }
+                },
+                "active": true,
+                "displayName": "Supreme Court",
+                "externalIdentifier": "1",
+                "locations": [
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Adelson Educational Campus",
+                        "locationID": 1000011,
+                        "locationName": "Adelson Educational Campus",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Advanced Technologies Academy",
+                        "locationID": 1000028,
+                        "locationName": "Advanced Technologies Academy"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Albert M. Lowry High School",
+                        "locationID": 1000005,
+                        "locationName": "Albert M. Lowry High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "A-Tech",
+                        "locationID": 1000018,
+                        "locationName": "A-Tech",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Bishop Gorman High School",
+                        "locationID": 1000008,
+                        "locationName": "Bishop Gorman High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Bishop Manogue",
+                        "locationID": 1000020,
+                        "locationName": "Bishop Manogue",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Canyon Springs High School",
+                        "locationID": 1000027,
+                        "locationName": "Canyon Springs High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Carson City",
+                        "locationID": 1000032,
+                        "locationName": "Carson City"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Carson City",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Carson City Courtroom",
+                        "locationID": 1000024,
+                        "locationName": "Carson City Courtroom",
+                        "region": {
+                            "regionID": 1000043
+                        },
+                        "zip": "89701"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Churchill County High School",
+                        "locationID": 1000009,
+                        "locationName": "Churchill County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Douglas County High School",
+                        "locationID": 1000017,
+                        "locationName": "Douglas County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Elko High School",
+                        "locationID": 1000006,
+                        "locationName": "Elko High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Faith Lutheran Academy",
+                        "locationID": 1000026,
+                        "locationName": "Faith Lutheran Academy"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Hyde Park Middle School",
+                        "locationID": 1000031,
+                        "locationName": "Hyde Park Middle School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas",
+                        "locationID": 1000023,
+                        "locationName": "Las Vegas",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas Courtroom",
+                        "locationID": 1000025,
+                        "locationName": "Las Vegas Courtroom",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas Office",
+                        "locationID": 1000001,
+                        "locationName": "Las Vegas Office",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Liberty High School",
+                        "locationID": 1000029,
+                        "locationName": "Liberty High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Lincoln County High School",
+                        "locationID": 1000015,
+                        "locationName": "Lincoln County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Pahrump Valley High School",
+                        "locationID": 1000013,
+                        "locationName": "Pahrump Valley High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Palo Verde High School",
+                        "locationID": 1000037,
+                        "locationName": "Palo Verde High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Reed High School",
+                        "locationID": 1000022,
+                        "locationName": "Reed High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": false,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000034,
+                        "locationName": "Regional Justice Center"
+                    },
+                    {
+                        "calendarEventFlag": false,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000016,
+                        "locationName": "Regional Justice Center",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000002,
+                        "locationName": "Regional Justice Center",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Reno High School",
+                        "locationID": 1000012,
+                        "locationName": "Reno High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Sparks High School",
+                        "locationID": 1000007,
+                        "locationName": "Sparks High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Spring Creek High School",
+                        "locationID": 1000004,
+                        "locationName": "Spring Creek High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)",
+                        "locationID": 1000030,
+                        "locationName": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "The National Judicial College",
+                        "locationID": 1000003,
+                        "locationName": "The National Judicial College",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Tonopah",
+                        "locationID": 1000014,
+                        "locationName": "Tonopah",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "locationComment": "Unknown",
+                        "locationID": 1000036,
+                        "locationName": "Unknown"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Valley High School",
+                        "locationID": 1000021,
+                        "locationName": "Valley High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Videoconference",
+                        "locationID": 1000039,
+                        "locationName": "Videoconference",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "West Wendover",
+                        "locationID": 1000010,
+                        "locationName": "West Wendover",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "White Pine County High School",
+                        "locationID": 1000033,
+                        "locationName": "White Pine County High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "William S. Boyd School of Law - UNLV",
+                        "locationID": 1000035,
+                        "locationName": "William S. Boyd School of Law - UNLV"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Yerington",
+                        "locationID": 1000019,
+                        "locationName": "Yerington",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "addressLine1": "201 S Carson St",
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": true,
+                        "city": "Carson City",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Nevada Supreme Court",
+                        "locationID": 1000000,
+                        "locationName": "Nevada Supreme Court",
+                        "orderBy": 1,
+                        "region": {
+                            "regionID": 1000043
+                        },
+                        "zip": "89701"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": true,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Nevada Court of Appeals",
+                        "locationID": 1000038,
+                        "locationName": "Nevada Court of Appeals",
+                        "orderBy": 2,
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    }
+                ],
+                "modifiedDate": "2026-06-06T05:38:15.608051Z",
+                "modifiedUserID": "61ce960d-9810-48b1-8a6c-e7c74b4e7f1e",
+                "note": "Supreme Court",
+                "resourceID": "dc01122c-a19d-4eb7-bfe9-5b96e93c26fd"
+            },
+            {
+                "_links": {
+                    "self": {
+                        "href": "https://acis-api.nvcourts.gov/courts/74764f58-a87f-4ec5-8233-7a1255e410b3"
+                    },
+                    "modifiedUser": {
+                        "href": "https://acis-api.nvcourts.gov/users/61ce960d-9810-48b1-8a6c-e7c74b4e7f1e"
+                    }
+                },
+                "active": true,
+                "displayName": "Court of Appeals",
+                "externalIdentifier": "2",
+                "locations": [
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Adelson Educational Campus",
+                        "locationID": 1000011,
+                        "locationName": "Adelson Educational Campus",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Advanced Technologies Academy",
+                        "locationID": 1000028,
+                        "locationName": "Advanced Technologies Academy"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Albert M. Lowry High School",
+                        "locationID": 1000005,
+                        "locationName": "Albert M. Lowry High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "A-Tech",
+                        "locationID": 1000018,
+                        "locationName": "A-Tech",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Bishop Gorman High School",
+                        "locationID": 1000008,
+                        "locationName": "Bishop Gorman High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Bishop Manogue",
+                        "locationID": 1000020,
+                        "locationName": "Bishop Manogue",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Canyon Springs High School",
+                        "locationID": 1000027,
+                        "locationName": "Canyon Springs High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Carson City",
+                        "locationID": 1000032,
+                        "locationName": "Carson City"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Carson City",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Carson City Courtroom",
+                        "locationID": 1000024,
+                        "locationName": "Carson City Courtroom",
+                        "region": {
+                            "regionID": 1000043
+                        },
+                        "zip": "89701"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Churchill County High School",
+                        "locationID": 1000009,
+                        "locationName": "Churchill County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Douglas County High School",
+                        "locationID": 1000017,
+                        "locationName": "Douglas County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Elko High School",
+                        "locationID": 1000006,
+                        "locationName": "Elko High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Faith Lutheran Academy",
+                        "locationID": 1000026,
+                        "locationName": "Faith Lutheran Academy"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Hyde Park Middle School",
+                        "locationID": 1000031,
+                        "locationName": "Hyde Park Middle School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas",
+                        "locationID": 1000023,
+                        "locationName": "Las Vegas",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas Courtroom",
+                        "locationID": 1000025,
+                        "locationName": "Las Vegas Courtroom",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "city": "Las Vegas",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Las Vegas Office",
+                        "locationID": 1000001,
+                        "locationName": "Las Vegas Office",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Liberty High School",
+                        "locationID": 1000029,
+                        "locationName": "Liberty High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Lincoln County High School",
+                        "locationID": 1000015,
+                        "locationName": "Lincoln County High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Pahrump Valley High School",
+                        "locationID": 1000013,
+                        "locationName": "Pahrump Valley High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Palo Verde High School",
+                        "locationID": 1000037,
+                        "locationName": "Palo Verde High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Reed High School",
+                        "locationID": 1000022,
+                        "locationName": "Reed High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": false,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000034,
+                        "locationName": "Regional Justice Center"
+                    },
+                    {
+                        "calendarEventFlag": false,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000016,
+                        "locationName": "Regional Justice Center",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Regional Justice Center",
+                        "locationID": 1000002,
+                        "locationName": "Regional Justice Center",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Reno High School",
+                        "locationID": 1000012,
+                        "locationName": "Reno High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Sparks High School",
+                        "locationID": 1000007,
+                        "locationName": "Sparks High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Spring Creek High School",
+                        "locationID": 1000004,
+                        "locationName": "Spring Creek High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)",
+                        "locationID": 1000030,
+                        "locationName": "Supreme Court of Nevada | Nevada Court of Appeals (Migrated)"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "The National Judicial College",
+                        "locationID": 1000003,
+                        "locationName": "The National Judicial College",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Tonopah",
+                        "locationID": 1000014,
+                        "locationName": "Tonopah",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "locationComment": "Unknown",
+                        "locationID": 1000036,
+                        "locationName": "Unknown"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Valley High School",
+                        "locationID": 1000021,
+                        "locationName": "Valley High School",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Videoconference",
+                        "locationID": 1000039,
+                        "locationName": "Videoconference",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "West Wendover",
+                        "locationID": 1000010,
+                        "locationName": "West Wendover",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "White Pine County High School",
+                        "locationID": 1000033,
+                        "locationName": "White Pine County High School"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "William S. Boyd School of Law - UNLV",
+                        "locationID": 1000035,
+                        "locationName": "William S. Boyd School of Law - UNLV"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": false,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Yerington",
+                        "locationID": 1000019,
+                        "locationName": "Yerington",
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    },
+                    {
+                        "addressLine1": "201 S Carson St",
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": true,
+                        "city": "Carson City",
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Nevada Supreme Court",
+                        "locationID": 1000000,
+                        "locationName": "Nevada Supreme Court",
+                        "orderBy": 1,
+                        "region": {
+                            "regionID": 1000043
+                        },
+                        "zip": "89701"
+                    },
+                    {
+                        "calendarEventFlag": true,
+                        "caseLocationFlag": true,
+                        "country": {
+                            "countryID": 561
+                        },
+                        "locationComment": "Nevada Court of Appeals",
+                        "locationID": 1000038,
+                        "locationName": "Nevada Court of Appeals",
+                        "orderBy": 2,
+                        "region": {
+                            "regionID": 1000043
+                        }
+                    }
+                ],
+                "modifiedDate": "2026-06-06T05:38:15.6661799Z",
+                "modifiedUserID": "61ce960d-9810-48b1-8a6c-e7c74b4e7f1e",
+                "note": "Court of Appeals",
+                "resourceID": "74764f58-a87f-4ec5-8233-7a1255e410b3"
+            }
+        ]
+    },
+    "page": {
+        "number": 0,
+        "size": 500,
+        "totalElements": 2,
+        "totalPages": 1
+    }
+}
