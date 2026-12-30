@@ -2,10 +2,8 @@ from __future__ import annotations
 
 from datetime import date
 from enum import StrEnum
-from typing import Annotated
 
 from jkent.common.data_models import ScrapedData
-from pydantic import BeforeValidator
 from typing_extensions import override
 
 from juriscraper.state.common_models import CleanHTMLString, HarmonizedCaseName
@@ -14,7 +12,11 @@ from .vocabularies import CodedPublicationStatus
 
 
 class CaCourtID(StrEnum):
-    """Standardized IDs for the California appellate courts."""
+    """Standardized IDs for the California appellate courts.
+
+    Retired underscored juriscraper ids (e.g., 'calctapp_1st') are accepted as
+    input and become the current member. Any other value is an error.
+    """
 
     SUPREME_COURT = "cal"
     """California Supreme Court"""
@@ -35,47 +37,24 @@ class CaCourtID(StrEnum):
     SIXTH_COA = "calctapp6d"
     """California Court of Appeal, Sixth Appellate District"""
 
+    @classmethod
+    @override
+    def _missing_(cls, value: object) -> CaCourtID | None:
+        """Map a retired id to its current member; None makes the enum raise."""
+        return _RETIRED_COURT_IDS.get(value)
 
-# Every accepted court id -> the CourtListener id we emit. Covers the retired
-# underscored juriscraper ids, and maps each current id to itself.
-CL_COURT_IDS: dict[str, CaCourtID] = {
-    CaCourtID.SUPREME_COURT: CaCourtID.SUPREME_COURT,
+
+# Retired juriscraper court ids that ``CaCourtID`` still accepts as input.
+_RETIRED_COURT_IDS: dict[object, CaCourtID] = {
     "calctapp_1st": CaCourtID.FIRST_COA,
-    CaCourtID.FIRST_COA: CaCourtID.FIRST_COA,
     "calctapp_2nd": CaCourtID.SECOND_COA,
-    CaCourtID.SECOND_COA: CaCourtID.SECOND_COA,
     "calctapp_3rd": CaCourtID.THIRD_COA,
-    CaCourtID.THIRD_COA: CaCourtID.THIRD_COA,
     "calctapp_4th_div1": CaCourtID.FOURTH_COA_DIV_1,
-    CaCourtID.FOURTH_COA_DIV_1: CaCourtID.FOURTH_COA_DIV_1,
     "calctapp_4th_div2": CaCourtID.FOURTH_COA_DIV_2,
-    CaCourtID.FOURTH_COA_DIV_2: CaCourtID.FOURTH_COA_DIV_2,
     "calctapp_4th_div3": CaCourtID.FOURTH_COA_DIV_3,
-    CaCourtID.FOURTH_COA_DIV_3: CaCourtID.FOURTH_COA_DIV_3,
     "calctapp_5th": CaCourtID.FIFTH_COA,
-    CaCourtID.FIFTH_COA: CaCourtID.FIFTH_COA,
     "calctapp_6th": CaCourtID.SIXTH_COA,
-    CaCourtID.SIXTH_COA: CaCourtID.SIXTH_COA,
 }
-
-
-def _normalize_court_id(value: object) -> object:
-    """Map a retired juriscraper court id to its CourtListener id.
-
-    Anything ``CL_COURT_IDS`` does not cover passes through unchanged.
-    """
-    if isinstance(value, str):
-        return CL_COURT_IDS.get(value, value)
-    return value
-
-
-CaCourtIdString = Annotated[str, BeforeValidator(_normalize_court_id)]
-"""A string expected to hold a California court id. Not validated as one.
-
-A key of ``CL_COURT_IDS`` is replaced by the ``CaCourtID`` it maps to. Any
-other string is accepted unchanged, so a value of this type is not guaranteed
-to be a known court id.
-"""
 
 
 class CaAppCaseUnavailable(ScrapedData):
@@ -88,8 +67,8 @@ class CaAppCaseUnavailable(ScrapedData):
     docket_number: str
     """The case number that was searched (e.g., 'H000001')."""
 
-    court: CaCourtIdString
-    """Court id string (e.g., 'calctapp6d'); see ``CaCourtIdString``."""
+    court: CaCourtID
+    """Court id (e.g., 'calctapp6d')."""
 
 
 class CaAppDocketEntry(ScrapedData):
@@ -405,8 +384,8 @@ class CaDocument(ScrapedData):
     docket_number: str
     """Case number (e.g., 'A081492'), matches CaAppDocket.docket_number."""
 
-    court: CaCourtIdString
-    """Court id string, matches CaAppDocket.court."""
+    court: CaCourtID
+    """Court id, matches CaAppDocket.court."""
 
     document_type: CaDocumentType
     """What kind of document this is (opinion or order)."""
@@ -456,8 +435,8 @@ class CaUnavailableOpinion(ScrapedData):
     docket_number: str
     """Case number, matches CaAppDocket.docket_number."""
 
-    court: CaCourtIdString
-    """Court id string, matches CaAppDocket.court."""
+    court: CaCourtID
+    """Court id, matches CaAppDocket.court."""
 
     evidence: CaOpinionEvidence
     """Which signal showed a published opinion exists."""
@@ -516,8 +495,8 @@ class CaAppDocket(ScrapedData):
     docket_number: str
     """Case number (e.g., 'S295804', 'A170000')."""
 
-    court: CaCourtIdString
-    """Court id string (e.g., 'cal', 'calctapp1d'); see ``CaCourtIdString``."""
+    court: CaCourtID
+    """Court id (e.g., 'cal', 'calctapp1d')."""
 
     # Case metadata
     case_name: HarmonizedCaseName
