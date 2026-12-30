@@ -6,8 +6,8 @@ class Site(FiscSite):
         """Skips a record that belongs to FISC
 
         :param docket: docket number
-        :param filename: opinion title
+        :param filename: name of the linked file
 
-        :return: True if record should skipped
+        :return: True if record should be skipped
         """
         return "FISCR" not in docket and "FISCR" not in filename
