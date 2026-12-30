@@ -54,13 +54,13 @@ class Site(OpinionSiteLinear):
         """Check if a record belongs to 'FISCR'
 
         :param docket: docket number
-        :param filename: opinion title
+        :param filename: name of the linked file
 
-        :return: True if record should skipped
+        :return: True if record should be skipped
         """
         return "FISCR" in docket or "FISCR" in filename
 
-    async def _download_backwards(self, _) -> None:
+    async def _download_backwards(self, d) -> None:
         """Start from second page up to last page
 
         :return None
