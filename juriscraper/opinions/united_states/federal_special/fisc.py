@@ -66,13 +66,13 @@ class Site(OpinionSiteLinear):
                 }
             )
 
-            next_page = self.html.xpath("//a[@title='Go to next page']/@href")
-            if self.do_backscrape and next_page:
-                # Perform download since we are not yielding a site for each
-                # element in the backscrape iterable
-                self.url = urljoin(self.url, next_page[0])
-                self.html = await self._download()
-                await self._process_html()
+        next_page = self.html.xpath("//a[@title='Go to next page']/@href")
+        if self.do_backscrape and next_page:
+            # Perform download since we are not yielding a site for each
+            # element in the backscrape iterable
+            self.url = urljoin(self.url, next_page[0])
+            self.html = await self._download()
+            await self._process_html()
 
     def skip_record(self, docket: str, filename: str) -> bool:
         """Check if a record belongs to 'FISCR'
