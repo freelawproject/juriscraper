@@ -49,6 +49,7 @@ dependencies = [
   "pydantic>=2.13.5",
   "python-dateutil>=2.8.2",
   "httpx[http2]>=0.28.1",
+  "jkent>=0.1.0",
 ]
 
 [dependency-groups]
