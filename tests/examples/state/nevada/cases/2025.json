@@ -1,0 +1,1689 @@
+[
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "VALDEZ v. SERMERSHEIM (CHILD CUSTODY)",
+    "case_name_full": "VALDEZ v. SERMERSHEIM (CHILD CUSTODY)",
+    "case_name_short": "",
+    "case_uuid": "1979b551-ef98-4dc1-b090-66e39a7cbc05",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-31",
+    "datetime_filed": "2025-12-31T08:00:00Z",
+    "docket_number": "91866",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Fast Track Child Custody/Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D700840",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D700840",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "SMITH v. DIST. CT. (QUIRIMIT) (CIVIL)",
+    "case_name_full": "SMITH v. DIST. CT. (QUIRIMIT) (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "6ad5aaa0-94be-4832-b97d-efb258da0dc4",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-31",
+    "datetime_filed": "2025-12-31T08:00:00Z",
+    "docket_number": "91869",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Proper Person Writ Petition"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "",
+        "issue_id": 49682,
+        "subtypes": [
+          {
+            "id": 1000294,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "NRCP - General"
+          }
+        ]
+      },
+      {
+        "comments": "Is writ relief warranted to address a number of alleged procedural errors and a vexatious litigant order that petition claims was made without notice and prevents him from filing a notice of appeal?",
+        "issue_id": 50016,
+        "subtypes": [
+          {
+            "id": 1000284,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Local Rules - General"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D-24-698424-P",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D-24-698424-P",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "MARTIN v. MARTIN (FAMILY)",
+    "case_name_full": "MARTIN v. MARTIN (FAMILY)",
+    "case_name_short": "",
+    "case_uuid": "a33d9d30-6758-4527-8f17-bf9e8dc449f0",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-31",
+    "datetime_filed": "2025-12-31T08:00:00Z",
+    "docket_number": "91865",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Proper Person"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Whether the district court erred when it denied appellant's motions for reconsideration as well as his requests concerning child support, child custody and attorney fees.",
+        "issue_id": 151001,
+        "subtypes": [
+          {
+            "id": 1000082,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Constitutional Law - Due Process"
+          },
+          {
+            "id": 1000083,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Constitutional Law - Due Process\\Notice & Hearing"
+          },
+          {
+            "id": 1000195,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Noncustody - Attorney Fees"
+          },
+          {
+            "id": 1000199,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Noncustody - Child Support\\Modification"
+          },
+          {
+            "id": 1000185,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Custody - General"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D541430",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D541430",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "IN RE: PARENTAL RIGHTS AS TO C.I.L. (FAMILY)",
+    "case_name_full": "IN RE: PARENTAL RIGHTS AS TO C.I.L. (FAMILY)",
+    "case_name_short": "",
+    "case_uuid": "4d1e2c45-f961-499e-8405-ea22ca68507e",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-31",
+    "datetime_filed": "2025-12-31T08:00:00Z",
+    "docket_number": "91868",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Parental Termination"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "J346558",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "J346558",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "PERREIRA v. EISENBERG (CHILD CUSTODY)",
+    "case_name_full": "PERREIRA v. EISENBERG (CHILD CUSTODY)",
+    "case_name_short": "",
+    "case_uuid": "bb07a718-88ce-4ac1-92d9-9202317f6f44",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-31",
+    "datetime_filed": "2025-12-31T08:00:00Z",
+    "docket_number": "91867",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Fast Track Child Custody/Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D598410",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D598410",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "EGU v. MARK-TAYLOR RESIDENTIAL, INC. (CIVIL)",
+    "case_name_full": "EGU v. MARK-TAYLOR RESIDENTIAL, INC. (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "c0ff1ce8-8d38-493d-b723-8a2505188517",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91846",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A913877",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A913877",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91856/91858",
+    "case_name_full": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91856/91858",
+    "case_name_short": "",
+    "case_uuid": "f6e00702-c03c-48c7-9397-4e3bf5139e67",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91854",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "",
+        "issue_id": 27675,
+        "subtypes": [
+          {
+            "id": 1000619,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Evidence"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court abuse its discretion by straying from the plea negotiations and deviating upward from the sentencing recommendations of the parties?  Appellant claims that the district court failed to meaningfully consider the mitigation evidence he presented.",
+        "issue_id": 27678,
+        "subtypes": [
+          {
+            "id": 1000614,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Abuse of Discretion"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR251374",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR251374",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91854/91858",
+    "case_name_full": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91854/91858",
+    "case_name_short": "",
+    "case_uuid": "22664fea-01d1-4927-811e-efd682c11c63",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91856",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR252122",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR252122",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "JENKINS v. KEYBANK, NA. (CIVIL)",
+    "case_name_full": "JENKINS v. KEYBANK, NA. (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "78a4fd8c-5950-4a9d-95e4-2039fc6f1ad6",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91853",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "ARB2402846",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "ARB2402846",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "VALLEY HEALTH SYS., LLC v. MURRAY (CIVIL)",
+    "case_name_full": "VALLEY HEALTH SYS., LLC v. MURRAY (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "2b725544-e766-43a1-831b-c1c9a0f2e9a6",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91855",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Other"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A699586",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A699586",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "JEFFERSON (ISAIAH) v. STATE (CRIMINAL)",
+    "case_name_full": "JEFFERSON (ISAIAH) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "75b4f368-0071-4f97-8835-2ea3a395c939",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91852",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the district court abuse its discretion by denying appellant's motion to withdraw his guilty plea?  Appellant claims that counsel had a conflict and did not properly advise him.  The State claims that appellant improperly raises this argument for the first time on appeal.",
+        "issue_id": 26827,
+        "subtypes": [
+          {
+            "id": 1000512,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Counsel - Ineffective Assistance"
+          }
+        ]
+      },
+      {
+        "comments": "",
+        "issue_id": 28102,
+        "subtypes": [
+          {
+            "id": 1000564,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Guilty Plea - Motion to Withdraw"
+          }
+        ]
+      },
+      {
+        "comments": "",
+        "issue_id": 28185,
+        "subtypes": [
+          {
+            "id": 1000565,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Guilty Plea - Validity"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR210731",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR210731",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "CASTELLANOS-BACILIO (JAVIER) v. STATE (CRIMINAL)",
+    "case_name_full": "CASTELLANOS-BACILIO (JAVIER) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "3281ec58-52d1-4996-a75d-a5041a8056aa",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91860",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the State present sufficient evidence to convict appellant on both counts III (lewdness with a child under the age of 14 years) and IV (sexual assault against a child under 14 years)?  Appellant claims that the acts alleged \"were part and parcel of the sexual penetration charge\" and there was no evidence of a separate act of lewdness.  Appellant did not object below to the charging document.",
+        "issue_id": 151156,
+        "subtypes": [
+          {
+            "id": 1000631,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Verdict - Sufficiency of Evidence"
+          },
+          {
+            "id": 1000583,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Offenses - Statutory Interpretation"
+          },
+          {
+            "id": 1000490,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Double Jeopardy"
+          },
+          {
+            "id": 1000485,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Plain Error"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court err by overruling appellant's objection and violating his due process rights by allowing for the use of a facility dog and human attendant during the victim's trial testimony?  Appellant claims that (1) the State sabotaged the defense by its untimely request and failure to file a pretrial motion, (2) the district court failed to provide the jury with an instruction on how to interpret the presence of the dog, and (3) the presence of the dog and attendant garnered sympathy for the victim.  The State claims that appellant withdrew his objection to the use of the facility dog and therefore the issue should be reviewed for plain error.",
+        "issue_id": 151157,
+        "subtypes": [
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          },
+          {
+            "id": 1000636,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Witnesses - Examination of Witnesses"
+          },
+          {
+            "id": 1000485,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Plain Error"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court violate appellant's due process right to present his theory of defense by overruling his objection and excluding his proffered expert witness on DNA? Appellant claims that the expert would have testified that there were other possible explanations for his DNA being found on the victim and her clothes.",
+        "issue_id": 151161,
+        "subtypes": [
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          },
+          {
+            "id": 1000549,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Evidence - Expert"
+          }
+        ]
+      },
+      {
+        "comments": "Did the State commit prosecutorial misconduct?  Appellant claims that (1) the prosecutor improperly argued at sentencing that his lack of remorse required more prison time, (2) he had a constitutional right to remain silent at the sentencing hearing, (3) the district court abused its discretion by considering impalpable or highly suspect evidence, (4) the prosecutor improperly vouched for the victim, (5) the prosecutor asked hundreds of leading questions, (6) the prosecutor elicited hearsay testimony, and (7) the State failed to file a pretrial motion pertaining to the facility dog.  The State notes that appellant failed to object below to most of the alleged instances of prosecutorial misconduct.",
+        "issue_id": 151163,
+        "subtypes": [
+          {
+            "id": 1000497,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Fifth Amendment Silence"
+          },
+          {
+            "id": 1000613,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Prosecutors - Misconduct"
+          },
+          {
+            "id": 1000614,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Abuse of Discretion"
+          },
+          {
+            "id": 1000619,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Evidence"
+          },
+          {
+            "id": 1000485,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Plain Error"
+          },
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court abuse its discretion by imposing a sentence constituting cruel and unusual punishment?  Appellant claims that (1) Mariscal-Ochoa should be overturned because a statutorily mandated prison term of 35 years to life for sexual assault conviction is excessive, and (2) accordingly, NRS 200.366(3)(c) is unconstitutional.",
+        "issue_id": 151164,
+        "subtypes": [
+          {
+            "id": 1000493,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Eighth Amendment"
+          },
+          {
+            "id": 1000614,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Abuse of Discretion"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court abuse its discretion by allowing for the admission of \"grooming\" evidence through the testimony of the State's expert witness?  Appellant claims that (1) the testimony incited the passions of the jury against him, and (2) the record did not show that the witness was an expert on the subject.  There were no objections below to the witness's qualifications or during his testimony.",
+        "issue_id": 151165,
+        "subtypes": [
+          {
+            "id": 1000485,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Plain Error"
+          },
+          {
+            "id": 1000542,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Evidence - Admissibility Generally"
+          },
+          {
+            "id": 1000549,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Evidence - Expert"
+          }
+        ]
+      },
+      {
+        "comments": "Did the cumulative effect of errors below violate appellant's due process right to a fair trial and require the reversal of his conviction?",
+        "issue_id": 151166,
+        "subtypes": [
+          {
+            "id": 1000482,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Cumulative Error"
+          },
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR233355",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR233355",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HOWARD (SAMUEL) v. STATE (CRIMINAL)",
+    "case_name_full": "HOWARD (SAMUEL) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "7adec502-ad72-449b-89af-bc6dcb1a4045",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91861",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Other",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the State commit prosecutorial misconduct at the sentencing hearing?  Appellant claims that the prosecutor improperly (1) discussed the facts of an earlier New York case that was vacated and dismissed, (2) referred to the original trial prosecutor's sentencing argument that this court found to be misconduct, and (3) injected racial dynamics into the closing arguments.  There were no objections below.",
+        "issue_id": 151586,
+        "subtypes": [
+          {
+            "id": 1000613,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Prosecutors - Misconduct"
+          },
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          },
+          {
+            "id": 1000619,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Evidence"
+          },
+          {
+            "id": 1000485,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Appeal - Plain Error"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court abuse its discretion by imposing a sentence that is grossly disproportionate to the crime?  Appellant claims that the district court (1) committed a procedural error by failing to explain the imposition of the LWOP sentence thus denying him the opportunity for a meaningful appellate review, and (2) considered facts supported only by impalpable or highly suspect evidence.",
+        "issue_id": 151587,
+        "subtypes": [
+          {
+            "id": 1000493,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Eighth Amendment"
+          },
+          {
+            "id": 1000614,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Abuse of Discretion"
+          },
+          {
+            "id": 1000619,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Sentencing - Evidence"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C053867",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C053867",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HURDSAMUELS (ANTHONY) v. STATE (CRIMINAL)",
+    "case_name_full": "HURDSAMUELS (ANTHONY) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "32f4816c-ef1c-4255-9c89-9b54de660089",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91847",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Post-Conviction/Proper Person"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the district court err by denying appellant's petition?  Appellant claims that (1) he should not be required to register as a sex offender, (2) there was no child involved in his offense, (3) the State breached the plea agreement, (4) his sentence amounts to cruel and unusual punishment, and (5) he is entitled to a hearing on his petition.",
+        "issue_id": 150966,
+        "subtypes": [
+          {
+            "id": 1000642,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Writ Appeal - Mandamus"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C138117",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C138117",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "CLARK CNTY. v. NEV. SERV. EMP. UNION (CIVIL)",
+    "case_name_full": "CLARK CNTY. v. NEV. SERV. EMP. UNION (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "8702ec76-5f02-43ba-8a19-ad35208d8675",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91851",
+    "docket_type": "administrative",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Administrative Agency",
+      "General"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Whether the district court correctly dismissed Clark County's action and denied its motion to stay a public-sector labor arbitration because the requested relief required resolution of NRS Chapter 288 issues and arguments that had not first been presented to the EMRB and had not reached the district court through a petition for judicial review.",
+        "issue_id": 151558,
+        "subtypes": [
+          {
+            "id": 1000017,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Administrative - APA\\Judicial Review"
+          },
+          {
+            "id": 1000046,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Arbitration - General"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A927108",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A927108",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "HINTON (DAMIEN) v. STATE (CRIMINAL)",
+    "case_name_full": "HINTON (DAMIEN) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "b3c86004-3bfa-4dc0-9fe0-0d48c54b91d6",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91864",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C388458",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C388458",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "BAHRAMI (CHEYENNE) v. STATE (CRIMINAL)",
+    "case_name_full": "BAHRAMI (CHEYENNE) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "ad8c77e9-6f25-408c-b30d-465b173fd68b",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91848",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Other",
+      "Other/Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C383672",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      },
+      {
+        "case_number": "A925675",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C383672",
+        "reason": "appeal"
+      },
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A925675",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "FURLOW v. DIST. CT. (STATE) (CRIMINAL)",
+    "case_name_full": "FURLOW v. DIST. CT. (STATE) (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "8dc2e18b-4a56-4911-9d6c-2fc4605e8f8f",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91859",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Criminal",
+      "Mandamus"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "",
+        "issue_id": 26920,
+        "subtypes": [
+          {
+            "id": 1000525,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Criminal Procedure - Statutory Speedy Trial"
+          }
+        ]
+      },
+      {
+        "comments": "Is petitioner entitled to this court's intervention by way of an extraordinary writ?  Petitioner claims that the six-and-a-half year delay between the filing of charges and his arrest violated his statutory and constitutional right to a speedy trial and requires the dismissal of the case against him.",
+        "issue_id": 27813,
+        "subtypes": [
+          {
+            "id": 1000508,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Speedy Trial"
+          }
+        ]
+      },
+      {
+        "comments": "",
+        "issue_id": 28088,
+        "subtypes": [
+          {
+            "id": 1000587,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Original Proceedings - Mandamus"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C-25-394180-1",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C-25-394180-1",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "GAVIN v. GAVIN (CIVIL)",
+    "case_name_full": "GAVIN v. GAVIN (CIVIL)",
+    "case_name_short": "",
+    "case_uuid": "098513a0-b880-4193-a071-21883b6bdafb",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91863",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "General",
+      "Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "A926603",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "A926603",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "O'LEARY v. O'LEARY (CHILD CUSTODY)",
+    "case_name_full": "O'LEARY v. O'LEARY (CHILD CUSTODY)",
+    "case_name_short": "",
+    "case_uuid": "5ed9f819-0a5e-450f-88aa-20c0ee123302",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91857",
+    "docket_type": "family",
+    "docket_type_raw": [
+      "Civil Appeal",
+      "Family Law",
+      "Proper Person"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Whether the district court erred when it (1) declined to set aside the stipulated decree of divorce when appellant stipulated to the decree after testimony and canvassing and executed a quitclaim deed conveying the property to respondent; (2) determined any premarital interest, including a life estate, was extinguished by the quitclaim deed;  and (3) denied appellant NRCP 60(b)(6) relief based on the fact appellant stipulated to the decree with knowledge of his federal case.",
+        "issue_id": 151106,
+        "subtypes": [
+          {
+            "id": 1000202,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Noncustody - Divorce Decree"
+          },
+          {
+            "id": 1000201,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Noncustody - Community Property"
+          },
+          {
+            "id": 1000204,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Family/Noncustody - Gifts & Other Transfers"
+          },
+          {
+            "id": 1000300,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "NRCP - Post-Trial\\NRCP 60"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "D647878",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "D647878",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "ALEXANDER (MELVIN) v. STATE (CRIMINAL)",
+    "case_name_full": "ALEXANDER (MELVIN) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "c33b2950-5c5b-4b37-b8d0-516eb0b1b8ae",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91850",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Other",
+      "Other/Proper Person"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C386188",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C386188",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "LANIGAN (ROSEMARY) v. STATE (CRIMINAL)",
+    "case_name_full": "LANIGAN (ROSEMARY) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "8111f75e-65fb-4790-b1d7-0f431750620d",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91849",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Other"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the district court err by not appointing new counsel for appellant prior to the revocation of her probation?  Appellant claims that there was not an adequate inquiry into whether there was an irreconcilable conflict with her appointed counsel.",
+        "issue_id": 27294,
+        "subtypes": [
+          {
+            "id": 1000511,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Counsel - General"
+          }
+        ]
+      },
+      {
+        "comments": "",
+        "issue_id": 27489,
+        "subtypes": [
+          {
+            "id": 1000512,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Counsel - Ineffective Assistance"
+          }
+        ]
+      },
+      {
+        "comments": "",
+        "issue_id": 28028,
+        "subtypes": [
+          {
+            "id": 1000610,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Probation - Revocation"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court err by revoking appellant's probation?  Appellant claims that (1) graduated sanctions were not exhausted after her technical violations, (2) the nontechnical nature of the violations were not established, and (3) it is not clear that termination from drug court is a nontechnical violation.",
+        "issue_id": 28035,
+        "subtypes": [
+          {
+            "id": 1000608,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Probation - Conditions"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR1004024",
+        "court_id": "nevdistct7",
+        "court_name": "Seventh Judicial District Court, Lincoln County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct7",
+        "direction": "inbound",
+        "docket_number": "CR1004024",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "WOOD-JIMENEZ v. DIST. CT. (STATE, DEPT. OF MOTOR VEHICLES)",
+    "case_name_full": "WOOD-JIMENEZ v. DIST. CT. (STATE, DEPT. OF MOTOR VEHICLES)",
+    "case_name_short": "",
+    "case_uuid": "f04074b1-eeef-4381-a38e-0e1c7160a27b",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91845",
+    "docket_type": "civil",
+    "docket_type_raw": [
+      "Original Proceeding",
+      "Civil",
+      "Proper Person Writ Petition"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Whether petitioner's due process rights were violated when real party in interest DMV refused to change the name on petitioner's driver's license and/or refuses to let petitioner remove a breathylizer device installed on her car.",
+        "issue_id": 55568,
+        "subtypes": [
+          {
+            "id": 1000076,
+            "issue_type_id": 1000001,
+            "issue_type_name": "Civil",
+            "name": "Constitutional Law - Civil Rights\\Discrimination"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR11-1191",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR11-1191",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "MKHITARYAN (SERGEY) v. STATE (CRIMINAL)",
+    "case_name_full": "MKHITARYAN (SERGEY) v. STATE (CRIMINAL)",
+    "case_name_short": "",
+    "case_uuid": "b38da958-61b8-4ec0-bd89-3b40b1542589",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": false,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91862",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Life",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [
+      {
+        "comments": "Did the State present sufficient evidence to convict appellant of first-degree murder beyond a reasonable doubt?  Appellant claims that (1) the State failed to establish that he acted willfully or with premeditation and deliberation; and (2) at most, the evidence established voluntary manslaughter.",
+        "issue_id": 151704,
+        "subtypes": [
+          {
+            "id": 1000491,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Constitutional Law - Due Process General"
+          },
+          {
+            "id": 1000631,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Verdict - Sufficiency of Evidence"
+          },
+          {
+            "id": 1000583,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Offenses - Statutory Interpretation"
+          }
+        ]
+      },
+      {
+        "comments": "Did the district court abuse its discretion by denying appellant's motion to dismiss the indictment?  Appellant claims that (1) the State failed to present exculpatory evidence during the grand jury proceedings, and (2) a testifying detective committed perjury.",
+        "issue_id": 151705,
+        "subtypes": [
+          {
+            "id": 1000558,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Grand Jury - Indictment"
+          },
+          {
+            "id": 1000560,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Grand Jury - Sufficiency of Evidence"
+          },
+          {
+            "id": 1000556,
+            "issue_type_id": 1000002,
+            "issue_type_name": "Criminal",
+            "name": "Grand Jury - Exculpatory Evidence"
+          }
+        ]
+      }
+    ],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "C312718",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      },
+      {
+        "case_number": "C312769",
+        "court_id": "nevdistct8",
+        "court_name": "Eighth Judicial District Court, Clark County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C312718",
+        "reason": "appeal"
+      },
+      {
+        "court_id": "nevdistct8",
+        "direction": "inbound",
+        "docket_number": "C312769",
+        "reason": "appeal"
+      }
+    ]
+  },
+  {
+    "arguments": [],
+    "case_group_flag": null,
+    "case_name": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91854/91856",
+    "case_name_full": "GUILLEN (VICTOR) v. STATE (CRIMINAL) C/W 91854/91856",
+    "case_name_short": "",
+    "case_uuid": "4b625efe-12cb-42d2-bf27-219cee130aac",
+    "class_group_type": "",
+    "class_group_type_id": 0,
+    "classification_id": null,
+    "closed_flag": true,
+    "court_abbreviation": "Supreme Court",
+    "court_id": "nev",
+    "date_filed": "2025-12-30",
+    "datetime_filed": "2025-12-30T08:00:00Z",
+    "docket_number": "91858",
+    "docket_type": "criminal",
+    "docket_type_raw": [
+      "Criminal Appeal",
+      "Fast Track",
+      "Direct"
+    ],
+    "entries": [],
+    "issues": [],
+    "location": "Nevada Supreme Court",
+    "location_id": 0,
+    "originating_cases": [
+      {
+        "case_number": "CR242162",
+        "court_id": "nevdistct2",
+        "court_name": "Second Judicial District Court, Washoe County"
+      }
+    ],
+    "panel_flag": null,
+    "parties": [],
+    "transfers": [
+      {
+        "court_id": "nevdistct2",
+        "direction": "inbound",
+        "docket_number": "CR242162",
+        "reason": "appeal"
+      }
+    ]
+  }
+]

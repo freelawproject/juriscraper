@@ -3,14 +3,21 @@ from collections.abc import Mapping
 from re import Pattern
 from typing import Annotated, ClassVar
 
-from pydantic import BeforeValidator
+from pydantic import AliasPath, BeforeValidator, Field
 from pydantic_core.core_schema import ValidationInfo
 from typing_extensions import override
 
 from juriscraper.lib.log_tools import make_default_logger
 from juriscraper.lib.string_utils import ordinal_to_int
-from juriscraper.state.common.acis import ACISCase, ACISHearing, CaseListParser
-from juriscraper.state.common.acis.cases import CaseInfoParser, OriginatingCase
+from juriscraper.state.common.acis import (
+    ACISCase,
+    ACISCaseListParser,
+    ACISHearing,
+)
+from juriscraper.state.common.acis.cases import (
+    ACISCaseInfoParser,
+    OriginatingCase,
+)
 from juriscraper.state.common.acis.common import (
     PaginatedResultsPage,
 )
@@ -23,6 +30,7 @@ from juriscraper.state.nevada.courts import (
     NevadaCourtID,
 )
 from juriscraper.state.nevada.docket_entries import NevadaDocketEntry
+from juriscraper.state.nevada.issues import NevadaCaseIssue
 from juriscraper.state.nevada.parties import NevadaParty
 
 logger = make_default_logger()
@@ -75,7 +83,7 @@ def originating_court_id_validator(
         raise ValueError(f"expected str, but got {type(value).__name__}.")
     court_name = value.lower().strip()
 
-    if "judicial district court" in court_name:
+    if "district court" in court_name:
         ordinal = ordinal_to_int(court_name.split()[0])
 
         match ordinal:
@@ -103,7 +111,7 @@ def originating_court_id_validator(
                 return NevadaCourtID.DISTRICT_11
             case _:
                 raise ValueError(
-                    f"Unrecognized Nevada district court (district {ordinal}"
+                    f"Unrecognized Nevada district court (district {ordinal})"
                 )
 
     # Check these before the place name, since they may also name a county.
@@ -230,9 +238,13 @@ class NevadaCase(
         "1": NevadaCourtID.SUPREME_COURT,
         "2": NevadaCourtID.COA,
     }
+    issues: list[NevadaCaseIssue] = Field(
+        validation_alias=AliasPath("caseHeader", "caseIssues"),
+        default_factory=list,
+    )
 
 
-class NevadaCaseListParser(CaseListParser[NevadaCase]):
+class NevadaCaseListParser(ACISCaseListParser[NevadaCase]):
     """Parser for Nevada case list API results."""
 
     @override
@@ -240,7 +252,7 @@ class NevadaCaseListParser(CaseListParser[NevadaCase]):
         return PaginatedResultsPage[NevadaCase].model_validate_json(i)
 
 
-class NevadaCaseInfoParser(CaseInfoParser[NevadaCase]):
+class NevadaCaseInfoParser(ACISCaseInfoParser[NevadaCase]):
     """Parser for Nevada case info API results."""
 
     Model: ClassVar[type[NevadaCase]] = NevadaCase

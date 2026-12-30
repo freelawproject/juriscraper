@@ -16,14 +16,11 @@ from typing import Any
 import httpx
 
 from juriscraper.lib.exceptions import InsanityException
+from juriscraper.state.common.acis import CourtMetadata
+from juriscraper.state.common.acis.scraper import MAX_RESULTS, PAGE_SIZE
 from juriscraper.state.florida.cases import FloridaCase
 from juriscraper.state.florida.courts import FloridaCourtID
-from juriscraper.state.florida.scraper import (
-    MAX_RESULTS,
-    PAGE_SIZE,
-    CourtMetadata,
-    FloridaScraper,
-)
+from juriscraper.state.florida.scraper import FloridaScraper
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -481,7 +478,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -551,7 +548,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -586,7 +583,7 @@ class EnumerateCasesTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_handler,
         )
 
@@ -745,7 +742,7 @@ class BackfillTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_listing_handler,
         )
 
@@ -788,7 +785,7 @@ class BackfillTest(unittest.IsolatedAsyncioTestCase):
             )
 
         recorder.register(
-            lambda r: r.url.path == "/courts/cms/cases/",
+            lambda r: r.url.path == "/courts/cms/cases",
             case_listing_handler,
         )
         # Loud failures if we hit per-case endpoints.

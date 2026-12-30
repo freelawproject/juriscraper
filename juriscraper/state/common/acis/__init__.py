@@ -1,4 +1,9 @@
-from .cases import ACISCase, CaseListParser, OriginatingCase
+from .cases import (
+    ACISCase,
+    ACISCaseInfoParser,
+    ACISCaseListParser,
+    OriginatingCase,
+)
 from .common import PaginatedResultsPage, PaginatedResultsParser
 from .courts import ACISCourt, ACISCourtLocation, ACISCourtsParser
 from .docket_entries import (
@@ -16,12 +21,23 @@ from .metadata import (
     ParticipantType,
 )
 from .parties import ACISParty, ACISPartyListParser, ACISPartyRepresentative
+from .scraper import (
+    ACISScraper,
+    CourtMetadata,
+    PaginationFailed,
+    run_scraper_cli,
+)
 
 __all__ = [
+    "ACISScraper",
+    "CourtMetadata",
+    "PaginationFailed",
     "PaginatedResultsPage",
     "PaginatedResultsParser",
+    "run_scraper_cli",
     "ACISCase",
-    "CaseListParser",
+    "ACISCaseListParser",
+    "ACISCaseInfoParser",
     "OriginatingCase",
     "ACISDocketEntry",
     "ACISDocketEntryListParser",
