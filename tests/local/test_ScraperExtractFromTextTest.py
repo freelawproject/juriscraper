@@ -2391,6 +2391,107 @@ class ScraperExtractFromText(unittest.TestCase):
                 },
             ),
         ],
+        "juriscraper.opinions.united_states.federal_special.fisc": [
+            (
+                # Caption closed with ')'
+                # https://www.fisc.uscourts.gov/sites/default/files/Misc%2013-01%20Opinion-1.pdf
+                """IN RE MOTION FOR CONSENT TO DISCLOSURE   )
+OF COURT RECORDS OR, IN THE ALTERNATIVE, )                      Docket No.: Misc. 13-01
+A DETERMINATION OF THE EFFECT OF THE     )
+COURT'S RULES ON STATUTORY ACCESS RIGHTS )
+~~~~~~~~~~~~~~~~~~~-)
+                                   OPINION AND ORDER""",
+                {
+                    "Docket": {
+                        "case_name": "In re Motion for Consent to Disclosure of Court Records Or, in the Alternative, a Determination of the Effect of the Court's Rules on Statutory Access Rights",
+                        "case_name_short": "",
+                    },
+                    "OpinionCluster": {
+                        "case_name": "In re Motion for Consent to Disclosure of Court Records Or, in the Alternative, a Determination of the Effect of the Court's Rules on Statutory Access Rights",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                # Docket number to the right; two captions, keep the first
+                # https://www.fisc.uscourts.gov/sites/default/files/BR%2015-75%20Misc%2015-01%20Opinion%20and%20Order_0.pdf
+                """IN RE APPLICATION OF THE FEDERAL
+BUREAU OF INVESTIGATION FOR AN                                Docket No. BR 15-75
+ORDER REQUIRING THE PRODUCTION
+OF TANGIBLE THINGS
+IN RE MOTION IN OPPOSITION TO
+GOVERNMENT'S REQUEST TO RESUME                                Docket No. Misc. 15-01
+BULK DA TA COLLECTION UNDER
+PATRIOT ACT SECTION 215
+                                      OPINION AND ORDER""",
+                {
+                    "Docket": {
+                        "case_name": "In re Application of the Federal Bureau of Investigation for an Order Requiring the Production of Tangible Things",
+                        "case_name_short": "",
+                    },
+                    "OpinionCluster": {
+                        "case_name": "In re Application of the Federal Bureau of Investigation for an Order Requiring the Production of Tangible Things",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                # Scan without text, read by doctor's OCR
+                # https://www.fisc.uscourts.gov/sites/default/files/FISC%20Misc%2016%2001%20PJ%20JEB%20Opinion%20and%20Order%20September%2015%202020%20200915.pdf
+                """WASHINGTON, D.C.
+IN RE OPINIONS AND ORDERS OF THIS
+COURT CONTAINING NOVEL OR Docket No. Misc. 16-01
+SIGNIFICANT INTERPRETATIONS OF LAW
+OPINION AND ORDER
+Pending before the Court is a motion for the release of court records that the American""",
+                {
+                    "Docket": {
+                        "case_name": "In re Opinions and Orders of This Court Containing Novel or Significant Interpretations of Law",
+                        "case_name_short": "",
+                    },
+                    "OpinionCluster": {
+                        "case_name": "In re Opinions and Orders of This Court Containing Novel or Significant Interpretations of Law",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+            (
+                # Unreadable "IN RE", keep the document title
+                # https://www.fisc.uscourts.gov/sites/default/files/BR%2014-01%20Opinion%20and%20Order-1.pdf
+                """IN l{E APPLICATION OF THE FEDERAL                                    Undef fu!fil
+BUHEAU OF JNVESTJGATION FOR AN
+ORDER REQUIRING THE PRODUCTION OF                                Docket No. BR 14-01
+TANGIBLE THINGS
+                                 OPINION AND ORDER""",
+                {},
+            ),
+        ],
+        "juriscraper.opinions.united_states.federal_special.fiscr": [
+            (
+                # Centered, docket number below; the clerk stamp also has an "In re"
+                # https://www.fisc.uscourts.gov/sites/default/files/FISCR%2020%2001%20Opinion%20200424.pdf
+                """FISCR 20-01                                                Foreign Intelligence Surveillance
+In re Opinions & Orders by the FISC                                Court of Review
+                                                                    APR 2 4 2020 f>t-.{ 1.'0 ~
+                                      3J n tbe            LeeAnn Flynn Hall, Cieri< of Court
+         Wniteb ~tates jforeign Jlntelligence
+           ~urbeillance QC:ourt of l\\ebietu
+     IN RE OPINIONS & ORDERS BY THE FISC ADQRESSING
+           BULK COLLECTION OF DATA UNDER THE
+         FOREIGN INTELLIGENCE SURVEILLANCE ,ACT
+                              Docket No. FISCR 20-01""",
+                {
+                    "Docket": {
+                        "case_name": "In re Opinions & Orders by the FISC Adqressing Bulk Collection of Data Under the Foreign Intelligence Surveillance ,Act",
+                        "case_name_short": "",
+                    },
+                    "OpinionCluster": {
+                        "case_name": "In re Opinions & Orders by the FISC Adqressing Bulk Collection of Data Under the Foreign Intelligence Surveillance ,Act",
+                        "case_name_short": "",
+                    },
+                },
+            ),
+        ],
     }
 
     def test_extract_from_text(self):

@@ -4,6 +4,8 @@ from urllib.parse import urljoin
 from typing_extensions import override
 
 from juriscraper.AbstractSite import logger
+from juriscraper.lib.string_utils import titlecase
+from juriscraper.OpinionSite import ExtractedMetaData
 from juriscraper.OpinionSiteLinear import OpinionSiteLinear
 
 
@@ -27,6 +29,27 @@ class Site(OpinionSiteLinear):
         r"memorandum\s+and\s+(?:\w+\s+)?order\b"
         r")",
         re.IGNORECASE,
+    )
+
+    # What follows a caption line to its right: the docket number or a ")" border
+    docket_column_regex = re.compile(r"(?<=\S)(?:\s{3,}|\s+\)|\s+Docket No).*")
+
+    # Case-sensitive, to ignore clerk stamps: "In re Opinions & Orders [...]"
+    caption_regex = re.compile(
+        # The PDF text may lose spaces: "IN REAPPLICATION OF [...]"
+        r"^\s*IN\s?RE:?\s*(?P<name>[A-Z].{,300}?)"
+        # The caption ends at the first line that is...
+        r"^(?:"
+        # a heading: "OPINION AND ORDER", "MEMORANDUM OPINION", "ORDER"
+        r"\W*(?:[A-Z]+ )?(?:OPINION\b|MEMORANDUM\b|ORDER$)"
+        r"|"
+        # the caption of another docket
+        r"\s*IN RE\b"
+        r"|"
+        # normal text, since captions are uppercase
+        r"[^\n]*[a-z]{3}"
+        r")",
+        re.MULTILINE | re.DOTALL,
     )
 
     def __init__(self, *args, **kwargs):
@@ -120,3 +143,33 @@ class Site(OpinionSiteLinear):
         """
         self.do_backscrape = True
         self.url = "https://www.fisc.uscourts.gov/public-filings?page=1"
+
+    @override
+    def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:
+        """Extract the case name from the caption
+
+        The listing page only has document titles, like "Opinion and Order"
+
+        :param scraped_text: Text of scraped content
+        :return: Dict in the format expected by courtlistener, containing the
+            case name; empty if there is no readable caption
+        """
+        text = "\n".join(
+            self.docket_column_regex.sub("", line)
+            for line in scraped_text.splitlines()
+        )
+        match = self.caption_regex.search(text)
+        if not match:
+            return {}
+
+        raw_name = re.sub(r"\s+", " ", match["name"]).strip(" .,~-)")
+        case_name = f"In re {titlecase(raw_name.lower())}"
+        case_name = re.sub(r"\bFbi\b", "FBI", case_name)
+        case_name = re.sub(r"\bFisc\b", "FISC", case_name)
+
+        # Also replace the short name, which was built from the document title
+        names = {
+            "case_name": case_name,
+            "case_name_short": self.cnt.make_case_name_short(case_name),
+        }
+        return {"Docket": names, "OpinionCluster": dict(names)}
