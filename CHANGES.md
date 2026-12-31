@@ -37,7 +37,9 @@ Changes:
 - Add models for California appellate courts docket data
 
 Fixes:
--
+- Restore parsing of unpublished Massachusetts Appeals Court decisions on
+  128archive and raise an error if the page lists results but `massappct_u`
+  extracts no rows.
 
 ## 4.0.9 - 2026-12-16
 
