@@ -33,7 +33,6 @@ from juriscraper.lib.type_utils import OpinionType
 
 
 class Site(ClusterSite):
-    param_date_format = "%-m/%-d/%Y"
     first_opinion_date = datetime(2002, 1, 24, 0, 0, 0)
     # Interval for default scrape and backscrape iterable generation
     days_interval = 15
@@ -56,9 +55,7 @@ class Site(ClusterSite):
         ## Extra available fields: "Punishment", "County"
     }
 
-    rows_xpath = (
-        "//table[@class='rgMasterTable']/tbody/tr[not(@class='rgNoRecords')]"
-    )
+    rows_xpath = "//table[contains(@class, 'sv2-table')]//tr[contains(@class, 'sv2-doc-row')]"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -96,12 +93,6 @@ class Site(ClusterSite):
 
         :return: None
         """
-        start_date_str = self.start_date.strftime(self.param_date_format)
-        end_date_str = self.end_date.strftime(self.param_date_format)
-
-        from_date_param = self.make_date_param(self.start_date, start_date_str)
-        to_date_param = self.make_date_param(self.end_date, end_date_str)
-
         self.parameters = {}
         for hidden in self.html.xpath("//input[@type='hidden']"):
             value = hidden.xpath("@value")[0] if hidden.xpath("@value") else ""
@@ -110,31 +101,29 @@ class Site(ClusterSite):
         self.parameters.update(
             {
                 "ctl00$ContentPlaceHolder1$SearchType": "rbSearchByDocument",  # "Document Search" radio button
-                "ctl00$ContentPlaceHolder1$dtDocumentFrom": str(
+                f"ctl00$ContentPlaceHolder1$chkListCourts${self.checkbox}": "on",  # Court checkbox
+                "ctl00$ContentPlaceHolder1$docSearch$txtQuery": "",
+                "ctl00$ContentPlaceHolder1$docSearch$txtFrom": str(
                     self.start_date
                 ),
-                "ctl00$ContentPlaceHolder1$dtDocumentFrom$dateInput": start_date_str,
-                "ctl00$ContentPlaceHolder1$dtDocumentTo": str(self.end_date),
-                "ctl00$ContentPlaceHolder1$dtDocumentTo$dateInput": end_date_str,
-                "ctl00_ContentPlaceHolder1_dtDocumentFrom_dateInput_ClientState": from_date_param,
-                "ctl00_ContentPlaceHolder1_dtDocumentTo_dateInput_ClientState": to_date_param,
-                "ctl00$ContentPlaceHolder1$btnSearchText": "Search",
-                "ctl00$ContentPlaceHolder1$chkListDocTypes$0": "on",  # "Opinion" checkbox
-                f"ctl00$ContentPlaceHolder1$chkListCourts${self.checkbox}": "on",  # Court checkbox
-                "ctl00$ContentPlaceHolder1$txtSearchText": "",
-                "ctl00_ContentPlaceHolder1_dtDocumentFrom_ClientState": '{"minDateStr":"1900-01-01-00-00-00","maxDateStr":"2099-12-31-00-00-00"}',
-                "ctl00_ContentPlaceHolder1_dtDocumentTo_ClientState": '{"minDateStr":"1900-01-01-00-00-00","maxDateStr":"2099-12-31-00-00-00"}',
-                "ctl00$ContentPlaceHolder1$Stemming": "on",
-                "ctl00$ContentPlaceHolder1$Fuzziness": "0",
+                "ctl00$ContentPlaceHolder1$docSearch$txtTo": str(
+                    self.end_date
+                ),
+                "ctl00$ContentPlaceHolder1$docSearch$ddlCategory": "Opinion",
             }
         )
 
-        # "Next page" arrow button has a name like
-        # "ctl00$ContentPlaceHolder1$grdDocuments$ctl00$ctl02$ctl00$ctl18"
-        # Couldn't get pagination working when using the numbered page anchors,
-        # whose id goes into __EVENTTARGET
+        # The source only returns the next page when the search fields are
+        # sent again; sending the search button too restarts at page 1
         if self.next_page:
-            self.parameters[self.next_page[0].xpath("@name")[0]] = ""
+            self.parameters["__EVENTTARGET"] = (
+                "ctl00$ContentPlaceHolder1$lnkNext"
+            )
+            self.parameters["__EVENTARGUMENT"] = ""
+        else:
+            self.parameters[
+                "ctl00$ContentPlaceHolder1$docSearch$btnSearch"
+            ] = "Search"
 
     @override
     async def _process_html(self) -> None:
@@ -149,16 +138,15 @@ class Site(ClusterSite):
             self.html = await super()._download()
 
         for row in self.html.xpath(self.rows_xpath):
+            case_link = row.xpath("td[1]/a")[0]
             await self.add_case(
-                row.xpath(".//a")[2].get("href"),
-                row.xpath("td[2]")[0].text_content(),
-                row.xpath("td[5]")[0].text_content().strip(),
+                case_link.get("href"),
+                row.xpath("string(td[2])").strip(),
+                case_link.text_content().strip(),
             )
 
-        # pagination
-        next_page_xpath = (
-            "//input[@title='Next Page' and not(@onclick='return false;')]"
-        )
+        # pagination; the disabled "Next" link has no href
+        next_page_xpath = "//a[@id='ctl00_ContentPlaceHolder1_lnkNext'][@href]"
         self.next_page = self.html.xpath(next_page_xpath)
         if self.next_page and not self.test_mode_enabled():
             self.current_page += 1
@@ -470,23 +458,4 @@ class Site(ClusterSite):
         self.end_date = end.date() if not isinstance(end, date) else end
         logger.info(
             "Backscraping for range %s %s", self.start_date, self.end_date
-        )
-
-    @staticmethod
-    def make_date_param(date_obj: date, date_str: str) -> str:
-        """Make JSON encoded string with dates as expected by formdata
-
-        :param date_obj: a date object
-        :param date_str: string representation of the date in expected format
-
-        :return: JSON encoded string
-        """
-        return (
-            '{"enabled":true,"emptyMessage":"",'
-            f'"validationText":"{date_obj}-00-00-00",'
-            f'"valueAsString":"{date_obj}-00-00-00",'
-            '"minDateStr":"1900-01-01-00-00-00",'
-            '"maxDateStr":"2099-12-31-00-00-00",'
-            f'"lastSetTextBoxValue":"{date_str}"'
-            "}"
         )

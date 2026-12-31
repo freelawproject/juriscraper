@@ -22,10 +22,11 @@ class Site(texapp.Site):
     release_dates_xpath = (
         "//table[contains(@id, 'grdDocketDates')]//a[normalize-space()]"
     )
+    # Civil and criminal "Causes Decided" tables. Rows without a case link
+    # are the header and the "No records to display." placeholder
     decided_rows_xpath = (
-        "//table[contains(@class, 'rgMasterTable')]"
-        "[contains(@id, '_grdDocket_') or contains(@id, '_grdDocket2_')]"
-        "/tbody/tr[not(@class='rgNoRecords')]"
+        "//table[@id='ctl00_ContentPlaceHolder1_grdDocket'"
+        " or @id='ctl00_ContentPlaceHolder1_grdDocket2']/tr[td[1]/a]"
     )
 
     @override

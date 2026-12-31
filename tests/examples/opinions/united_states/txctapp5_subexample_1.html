@@ -3,9 +3,16 @@
 <head id="ctl00_Head1"><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><title>
 	Released Opinions
 </title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="shortcut icon" href="/ico/favicon.ico"><link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+
     <link href="css/bootstrap.css" rel="stylesheet"><link href="css/bootstrap-responsive.css" rel="stylesheet">
-    <link href="css/searchoca.css" rel="stylesheet"><link href="/bundles/sitecss.css?v=lYifLenTvIvu0It2jRfwX9GVJY2dFOUn1xlTpgPmwas1" rel="stylesheet">
-<style type="text/css">
+    <script src="../scripts/bootstrap.min.js"></script>
+
+    <link href="css/searchoca.css" rel="stylesheet"><link href="/bundles/sitecss.css?v=w1RgAp9P1-TRSp9_uic2MTh7dSul2uGaoRz7-ez4hlA1" rel="stylesheet">
+<script src="/bundles/sitescripts.js?v=kvElNWWqS6AVvDqCfHD5B3KVcfON8RSpkz1RLGBv4wg1"></script>
+
+
+    <style type="text/css">
         .footer dd {
             color: #96B7D4;
             font-weight: 400;
@@ -21,7 +28,7 @@
     </style>
 
 
-<link href="/WebResource.axd?d=VTVkP81VnFLpPCHJQttOwJ0DcQhxLISyNdO1ixcHjDtqBXWKldDyAvmessdadE1CU75CIihtyPM9OSdky5L94y6N7w2k3yCV6hANLgXc1ks2pclr7PZRZX2Ytyzkv643quxlxVyFAZJyPtXtJIKkmg2&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=hcJkVhMhJg3rsvrFfYe5xd-Wir1mGQS3DqgddCv7FO13yA5mXvjmI4KHa6Qqb9GYwL9Wh70UvH-vu6UoJBpArq4Ahp8q0eVojq679lhXAS1Y8ZyGEOXMRGrRiR2dfZqSYm96lyEipmLCtBmAqUYsckS5SbYkJ5xzwuHR2te_Bjo1&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=qgsN5pbgrFvI5ajqWU_JX9MY5w-P2UYTKdsTMY8R8VUOVRqSzvjI8_AeaMJg0AUX0S2mLrA9E1_GIyytRBKQcAU0TlZoMmX8-MnhjIq_-TW8tf8wPY-HsqMG_7bBBMkG1EeXDowXOU-PsnpYwOjpbg2&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?d=ewL-UKQXjaSJd5kyuRfxkPdn5_-t5qP-P8R6S75BHNqTtNNB4ZUj3srxalUtrFX4M_U2DCG4oguYDYY2zwnmt1wMIjCfp2GVYiN7mFpMP1yFX-nCtVMIn089tqjRLrHdsSbkXvM6A3s0VAjcZ6euEq1UGsfDIkZrY69AnHwm-Wo1&amp;t=637269762200000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet"></head>
+</head>
 <body>
     <!--[if lt IE 7]>
 			<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
@@ -216,20 +223,21 @@
             <div class="span2 no-print">
                 <nav class="panel panel-phone no-print"><div class="panel-heading-no-collapse">Case Information<i class="icon-caret-right pull-right"></i></div>
   <ul class="nav nav-list">
-    <li><a href="https://search.txcourts.gov/CaseSearch.aspx?coa=coa05&amp;s=c">Case Search</a></li>
-    <li><a href="https://search.txcourts.gov/CaseSearch.aspx?coa=coa05&amp;s=d&amp;d=1">Document Search</a></li>
-    <li><a href="https://search.txcourts.gov/Events/default.aspx?coa=coa05">Event Reports</a></li>
-    <li><a href="https://search.txcourts.gov/DocketSrch.aspx?coa=coa05">Released Orders/Opinions</a></li>
-    <li><a href="https://search.txcourts.gov/submission.aspx?coa=coa05">Case Submissions</a></li>
-    <li><a href="https://search.txcourts.gov/submittedCases.aspx?coa=coa05">Submitted Cases</a></li>
+    <li><a href="/CaseSearch.aspx?coa=coa05&amp;s=c">Case Search</a></li>
+    <li><a href="/CaseSearch.aspx?coa=coa05&amp;d=1">Document Search</a></li>
+    <li><a href="/Events/default.aspx?coa=coa05">Event Reports</a></li>
+    <li><a href="/DocketSrch.aspx?coa=coa05">Released Orders/Opinions</a></li>
+    <li><a href="/submission.aspx?coa=coa05">Case Submissions</a></li>
+    <li><a href="/submittedCases.aspx?coa=coa05">Submitted Cases</a></li>
+    <li><a href="/SubmissionsArchive.aspx?coa=coa05&amp;s=c">Oral Arguments Archive</a></li>
     <li><a href="https://casemail.txcourts.gov/?coa=coa05">Case Mail</a></li>
   </ul></nav>
 
 
-
+                
                 <nav id="ctl00_adminLinks" class="panel panel-phone no-print">
                     <div class="panel-heading-no-collapse">
-                        Appellate Staff &amp; OCA
+                        Appellate Staff Only
                             <i class="icon-caret-right pull-right"></i>
                     </div>
                     <ul class="nav nav-list">
@@ -243,7 +251,6 @@
                         
                     </ul>
                 </nav>
-
             </div>
 
             <div class="span10" id="MainContent">
@@ -252,6 +259,7 @@
 <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="">
 
 
+<script src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvsPi2TxEcqoaXSo4PqjDh9BzHkGtA7L2fdD6Az2gjN0uFn1e6J_ZN6bOTdfi0FS8k9ff2-3ZufqwUos_NBEEyWXT2hpk6VL22rQyYf_Ty0R7uXsZc1G_jkAhmqm91EyHwi98tQc0AyFWjHo2fZU0SN01&amp;t=ffffffffaac22c18" type="text/javascript"></script>
 <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="153FDA1C">
 
                     
@@ -263,7 +271,7 @@
         <div class="panel-content">
             <div id="ctl00_ContentPlaceHolder1_actions" class="row-fluid span12 no-print">
                 <div class="span3">
-                    <strong><a href="https://search.txcourts.gov/Docket.aspx?coa=coa05&amp;FullDate=10/30/2026&amp;p=1"><i class="fa fa-print"></i>
+                    <strong><a href="/Docket.aspx?coa=coa05&amp;FullDate=10/30/2026&amp;p=1"><i class="fa fa-print"></i>
                         Print-Friendly</a> </strong>
                 </div>
                 <div class="span9">
@@ -279,40 +287,25 @@
                             Civil Causes Decided
                             <span id="ctl00_ContentPlaceHolder1_lblCaseType"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdDocket" class="RadGrid RadGrid_Default outerGrid">
-
-	<!-- 2020.2.512.45 --><table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00__0">
-			<td width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl04_lnkCase" href="txctapp5_subexample_2.html">05-26-00117-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl04_rttlnkCase" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl04_rttlnkCase_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl04_rttlnkCase_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdDocket_ctl02_lnkCase" href="txctapp5_subexample_2.html">05-26-00117-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket_ctl00_ctl04_ddlContainer">
-					<tr>
-						<td>Memorandum Opinion by Justice Garcia </td><td width="25%" nowrap><a href='SearchMedia.aspx?MediaVersionID=6ce33352-ad64-4556-8e3a-a99277b3741e&amp;MediaID=05f510d5-dab6-44dd-98a9-266c49fe650c&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Opinion' target="_blank"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket_ctl02_ddlContainer">
+						<tr>
+							<td>Memorandum Opinion by Justice Garcia </td><td width="25%" nowrap><a href="SearchMedia.aspx?MediaVersionID=6ce33352-ad64-4556-8e3a-a99277b3741e&amp;MediaID=05f510d5-dab6-44dd-98a9-266c49fe650c&amp;coa=coa05&amp;DT=Opinion" target="_blank"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Carl D. Stafford v. Golden Rule Charter School and Jimmy W. Wright II</span><br>Appeal from 134th Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">AFFIRMED</td><td width="20%" nowrap>Justice Goldstein <br>Justice Garcia <br>Justice Barbare <br></td>
-		</tr></tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdDocket_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdDocket_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket_ClientState" type="hidden">	</div>
-	
+			</tr></table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -326,195 +319,147 @@
                             Civil Orders
                             <span id="ctl00_ContentPlaceHolder1_Label2"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdOrders1" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders1" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__0">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl04_lnkCase1" href="Case.aspx?cn=05-26-00523-CV">05-26-00523-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl04_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl04_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl04_rttlnkCase1_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl02_lnkCase" href="Case.aspx?cn=05-26-00523-CV">05-26-00523-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl04_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting Appellees Third Motion for Extension to file Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=283c7400-965d-4e1b-8304-4108ad1e3aca&amp;MediaID=48d0c6f4-51c3-416d-9a66-2c053d645494&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl02_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting Appellees Third Motion for Extension to file Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=283c7400-965d-4e1b-8304-4108ad1e3aca&amp;MediaID=48d0c6f4-51c3-416d-9a66-2c053d645494&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Eugenia Katsigris and Costas Katsigris v. UT Southwestern Medical Center and Drs. Sanah Ladhani and Meron Kiros Weldeab</span><br>Appeal from 95th District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__1" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl06_lnkCase1" href="Case.aspx?cn=05-26-00614-CV">05-26-00614-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl06_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl06_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl06_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl03_lnkCase" href="Case.aspx?cn=05-26-00614-CV">05-26-00614-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl06_ddlContainer">
-					<tr>
-						<td width="80%">Order reinstate, grant withdraw appellee counsel, and abate </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=0e6b0a5d-0b2d-4f7e-b61f-4e352663527e&amp;MediaID=d5e9b564-c745-47cc-a72c-83e2eaa7cccf&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl03_ddlContainer">
+						<tr>
+							<td width="80%">Order reinstate, grant withdraw appellee counsel, and abate </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=0e6b0a5d-0b2d-4f7e-b61f-4e352663527e&amp;MediaID=d5e9b564-c745-47cc-a72c-83e2eaa7cccf&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">T-Mobile USA, Inc. v. FedEx Supply Chain Logistics &amp; Electronic, Inc.</span><br>Appeal from 68th Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">ABATED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__2">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl08_lnkCase1" href="Case.aspx?cn=05-26-00636-CV">05-26-00636-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl08_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl08_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl08_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl04_lnkCase" href="Case.aspx?cn=05-26-00636-CV">05-26-00636-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl08_ddlContainer">
-					<tr>
-						<td width="80%">Order grants appellants motion amend notice of appeal </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=6c2b0106-7aae-4eb4-b78a-c1902baa6b15&amp;MediaID=ff261b45-e15b-4581-afa6-0f0b178ecc0c&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl04_ddlContainer">
+						<tr>
+							<td width="80%">Order grants appellants motion amend notice of appeal </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=6c2b0106-7aae-4eb4-b78a-c1902baa6b15&amp;MediaID=ff261b45-e15b-4581-afa6-0f0b178ecc0c&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Cassandra Bryant Crawford v. City of Dallas, Texas</span><br>Appeal from 134th Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Chief Justice Koch <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__3" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl10_lnkCase1" href="Case.aspx?cn=05-26-00775-CV">05-26-00775-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl10_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl10_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl10_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl05_lnkCase" href="Case.aspx?cn=05-26-00775-CV">05-26-00775-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl10_ddlContainer">
-					<tr>
-						<td width="80%">Order strikes appellants brief and order brief that conforms with rules </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=aa3fb1ae-418a-4987-98d7-5400fdf09709&amp;MediaID=225b606e-0402-4e5f-bbe2-8596faad1632&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl05_ddlContainer">
+						<tr>
+							<td width="80%">Order strikes appellants brief and order brief that conforms with rules </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=aa3fb1ae-418a-4987-98d7-5400fdf09709&amp;MediaID=225b606e-0402-4e5f-bbe2-8596faad1632&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">In the Matter of the Marriage of Baylee Lauren Titlow Snelling and Jason James Snelling and in the Interest of B.J.S., A Child</span><br>Appeal from 354th Judicial District Court of Hunt County</td><td class="caseDisp" width="20%">STRIKE</td><td width="20%" nowrap>Chief Justice Koch <br></td>
-		</tr><tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__4">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl12_lnkCase1" href="Case.aspx?cn=05-26-00789-CV">05-26-00789-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl12_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl12_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl12_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl06_lnkCase" href="Case.aspx?cn=05-26-00789-CV">05-26-00789-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl12_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting Appellees' Second Unopposed Motion for Extension to file Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=4d62d85a-10ab-4a37-92f0-ba1c876e798d&amp;MediaID=c1f92068-4419-4754-b801-bf9860795bfa&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl06_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting Appellees' Second Unopposed Motion for Extension to file Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=4d62d85a-10ab-4a37-92f0-ba1c876e798d&amp;MediaID=c1f92068-4419-4754-b801-bf9860795bfa&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Erin Thornton v. City of Plano, Texas and Ed Drain</span><br>Appeal from 493rd District Court of Collin County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__5" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl14_lnkCase1" href="Case.aspx?cn=05-26-00849-CV">05-26-00849-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl14_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl14_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl14_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl07_lnkCase" href="Case.aspx?cn=05-26-00849-CV">05-26-00849-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl14_ddlContainer">
-					<tr>
-						<td width="80%">Order Denying Appellant's Motion to Reinstate Appeal and Resetting Appellees' Brief Deadline </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=4243ea5b-0514-48d4-a76e-21066371adc2&amp;MediaID=387ec004-105d-4f07-a4f6-a1d90e3f8ad7&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl07_ddlContainer">
+						<tr>
+							<td width="80%">Order Denying Appellant's Motion to Reinstate Appeal and Resetting Appellees' Brief Deadline </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=4243ea5b-0514-48d4-a76e-21066371adc2&amp;MediaID=387ec004-105d-4f07-a4f6-a1d90e3f8ad7&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Andrew Robertson, Esq v. Sun Holdings, Inc. d/b/a Popeyes Louisiana Kitchen and Popeyes Louisiana Kitchen, Inc.</span><br>Appeal from 44th Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT DENIED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__6">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl16_lnkCase1" href="Case.aspx?cn=05-26-00918-CV">05-26-00918-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl16_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl16_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl16_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl08_lnkCase" href="Case.aspx?cn=05-26-00918-CV">05-26-00918-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl16_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting Appellant's Second Agreed Motion for Extension to file Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=f7c9612d-bea2-429e-8b74-f449d4567d3a&amp;MediaID=58cccf0d-6ca8-4bb2-84de-695d4d8d3303&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl08_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting Appellant's Second Agreed Motion for Extension to file Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=f7c9612d-bea2-429e-8b74-f449d4567d3a&amp;MediaID=58cccf0d-6ca8-4bb2-84de-695d4d8d3303&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Next Restaurants, LLC v. Sun Frisco Corner, LLC</span><br>Appeal from County Court at Law No. 7 of Collin County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__7" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl18_lnkCase1" href="Case.aspx?cn=05-26-00961-CV">05-26-00961-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl18_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl18_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl18_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl09_lnkCase" href="Case.aspx?cn=05-26-00961-CV">05-26-00961-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl18_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting Appellant's Motion for Extension to file Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=45175813-e683-44e4-8f27-a1e205a93784&amp;MediaID=1c05a152-7f48-4ff4-aa24-09775499b5a9&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl09_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting Appellant's Motion for Extension to file Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=45175813-e683-44e4-8f27-a1e205a93784&amp;MediaID=1c05a152-7f48-4ff4-aa24-09775499b5a9&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">In The Interest Of S.M.K., A Child</span><br>Appeal from 489th District Court of Kaufman County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Justice Garcia <br></td>
-		</tr><tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__8">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl20_lnkCase1" href="Case.aspx?cn=05-26-00974-CV">05-26-00974-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl20_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl20_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl20_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl10_lnkCase" href="Case.aspx?cn=05-26-00974-CV">05-26-00974-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl20_ddlContainer">
-					<tr>
-						<td width="80%">Order findings of fact, hearing record, and set appellants brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=7b87e13a-4771-4ddc-82cb-836d3fab8240&amp;MediaID=61d1e663-edc2-44c5-9994-8fcc3d1df6f9&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl10_ddlContainer">
+						<tr>
+							<td width="80%">Order findings of fact, hearing record, and set appellants brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=7b87e13a-4771-4ddc-82cb-836d3fab8240&amp;MediaID=61d1e663-edc2-44c5-9994-8fcc3d1df6f9&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">In the Interest of A.L. and M.L., Children</span><br>Appeal from County Court At Law No. 1 of Kaufman County</td><td class="caseDisp" width="20%">ABATED</td><td width="20%" nowrap>Justice Breedlove <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__9" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl22_lnkCase1" href="Case.aspx?cn=05-26-01275-CV">05-26-01275-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl22_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl22_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl22_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl11_lnkCase" href="Case.aspx?cn=05-26-01275-CV">05-26-01275-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl22_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting Appellant's Motion for Extension to file Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=a0ce4342-b3e2-4da6-b6ce-99ecbdb32424&amp;MediaID=d7a258e2-60f0-4c7a-bc2d-e617e42165d2&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl11_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting Appellant's Motion for Extension to file Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=a0ce4342-b3e2-4da6-b6ce-99ecbdb32424&amp;MediaID=d7a258e2-60f0-4c7a-bc2d-e617e42165d2&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Marija Radovic v. Nayra Salamanca</span><br>Appeal from County Court at Law No. 5 of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Justice Goldstein <br></td>
-		</tr><tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__10">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl24_lnkCase1" href="Case.aspx?cn=05-26-01471-CV">05-26-01471-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl24_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl24_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl24_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl12_lnkCase" href="Case.aspx?cn=05-26-01471-CV">05-26-01471-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl24_ddlContainer">
-					<tr>
-						<td width="80%">Order Denying Appellant's Motion to Establish Specific Methods of Service and Notice </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=98378cc7-a05b-4220-a604-ad7bea960c4b&amp;MediaID=73e06454-8764-41df-947e-05638aef6fbc&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl12_ddlContainer">
+						<tr>
+							<td width="80%">Order Denying Appellant's Motion to Establish Specific Methods of Service and Notice </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=98378cc7-a05b-4220-a604-ad7bea960c4b&amp;MediaID=73e06454-8764-41df-947e-05638aef6fbc&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Josephine Peck v. Lawrence Hengst and Michael Fritz</span><br>Appeal from 95th District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT DENIED</td><td width="20%" nowrap>Justice Goldstein <br></td>
-		</tr><tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00__11" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl26_lnkCase1" href="Case.aspx?cn=05-26-01507-CV">05-26-01507-CV</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl26_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl26_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl26_rttlnkCase1_ClientState" type="hidden">
-			</div>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders1_ctl13_lnkCase" href="Case.aspx?cn=05-26-01507-CV">05-26-01507-CV</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl00_ctl26_ddlContainer">
-					<tr>
-						<td width="80%">order.pdf </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=ee409e91-cc8e-460e-9c4b-4f43e52324e1&amp;MediaID=38190e0f-8295-4a81-80c2-55be8fe2fc2e&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders1_ctl13_ddlContainer">
+						<tr>
+							<td width="80%">order.pdf </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=ee409e91-cc8e-460e-9c4b-4f43e52324e1&amp;MediaID=38190e0f-8295-4a81-80c2-55be8fe2fc2e&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">In Re: America Nieves</span><br>Appeal from 162nd Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT DENIED</td><td width="20%" nowrap>Justice Rossini <br></td>
-		</tr>
-		</tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdOrders1_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdOrders1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders1_ClientState" type="hidden">	</div>
-	
+			</tr>
+		</table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -528,40 +473,25 @@
                             Criminal Causes Decided
                             <span id="ctl00_ContentPlaceHolder1_Label1"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdDocket2" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdDocket2" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgAltRow" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00__3" bgcolor="WhiteSmoke">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl10_lnkCase1" href="txctapp5_subexample_3.html">05-25-01040-CR</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl10_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl10_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl10_rttlnkCase1_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr bgcolor="WhiteSmoke">
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdDocket2_ctl05_lnkCase" href="txctapp5_subexample_3.html">05-25-01040-CR</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl00_ctl10_ddlContainer">
-					<tr>
-						<td width="80%">Memorandum Opinion by Justice Goldstein </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=938037d0-e2ae-48f2-b9d6-d559934d260f&amp;MediaID=c7d37a68-9714-4bf9-ade6-5f09e3ceec25&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Opinion' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdDocket2_ctl05_ddlContainer">
+						<tr>
+							<td width="80%">Memorandum Opinion by Justice Goldstein </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=938037d0-e2ae-48f2-b9d6-d559934d260f&amp;MediaID=c7d37a68-9714-4bf9-ade6-5f09e3ceec25&amp;coa=coa05&amp;DT=Opinion" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">Davonta Deshon Foreman v. The State of Texas</span><br>Appeal from 204th Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">AFFIRMED</td><td width="20%" nowrap>Justice Goldstein <br>Justice Garcia <br>Justice Barbare <br></td>
-		</tr></tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdDocket2_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdDocket2_ClientState" name="ctl00_ContentPlaceHolder1_grdDocket2_ClientState" type="hidden">	</div>
-	
+			</tr></table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
@@ -575,54 +505,32 @@
                             Criminal Orders
                             <span id="ctl00_ContentPlaceHolder1_Label3"></span>
                         </h3>
-                        <div id="ctl00_ContentPlaceHolder1_grdOrders2" class="RadGrid RadGrid_Default outerGrid">
-
-	<table class="rgMasterTable" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00" width="100%" style="table-layout:auto;empty-cells:show;">
-		<colgroup>
-		<col>
-		<col>
-		<col>
-		<col>
-	</colgroup>
-<thead>
+                        <div class="data-grid-frame outerGrid">
+                            <div>
+		<table class="data-grid" cellspacing="0" rules="all" border="1" id="ctl00_ContentPlaceHolder1_grdOrders2" width="100%">
 			<tr>
-				<th scope="col" class="rgHeader">Case Number</th><th scope="col" class="rgHeader">Style</th><th scope="col" class="rgHeader">Disposition</th><th scope="col" class="rgHeader">Judges</th>
-			</tr>
-		</thead><tbody>
-		<tr class="rgRow" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00__0">
-			<td class="caseLink" width="20%">
-                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_lnkCase1" href="Case.aspx?cn=05-25-01470-CR">05-25-01470-CR</a>
-                                            <div id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1" style="display:none;position:absolute;">
-				<input id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_rttlnkCase1_ClientState" type="hidden">
-			</div>
+				<th scope="col">Case Number</th><th scope="col">Style</th><th scope="col">Disposition</th><th scope="col">Judges</th>
+			</tr><tr>
+				<td class="caseLink" width="20%">
+                                            <a id="ctl00_ContentPlaceHolder1_grdOrders2_ctl02_lnkCase" href="Case.aspx?cn=05-25-01470-CR">05-25-01470-CR</a>
                                             <div>
-				<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl00_ctl04_ddlContainer">
-					<tr>
-						<td width="80%">Order Granting State's Second Motion for Extension of Time to File Brief </td><td nowrap><a href='SearchMedia.aspx?MediaVersionID=f7163854-3eb6-4c0a-ae32-becb439ffe6e&amp;MediaID=c9e2f547-9d5b-452b-adca-da2b70bed188&amp;coa="%20+%20this.CurrentWebState.CurrentCourt%20+%20@"&amp;DT=Order' target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
-					</tr>
-				</table>
-			</div>
+					<table class="docGrid" cellspacing="0" border="0" id="ctl00_ContentPlaceHolder1_grdOrders2_ctl02_ddlContainer">
+						<tr>
+							<td width="80%">Order Granting State's Second Motion for Extension of Time to File Brief </td><td nowrap><a href="SearchMedia.aspx?MediaVersionID=f7163854-3eb6-4c0a-ae32-becb439ffe6e&amp;MediaID=c9e2f547-9d5b-452b-adca-da2b70bed188&amp;coa=coa05&amp;DT=Order" target="_blank" style="display:inline-block;"> [ PDF ] </a></td>
+						</tr>
+					</table>
+				</div>
                                         </td><td class="caseStyle"><span style="font-weight:bold">John Michael Ramirez v. The State of Texas</span><br>Appeal from 363rd Judicial District Court of Dallas County</td><td class="caseDisp" width="20%">MOTION OR WRIT GRANTED</td><td width="20%" nowrap>Chief Justice Koch <br></td>
-		</tr>
-		</tbody>
-
-	</table><div id="ctl00_ContentPlaceHolder1_grdOrders2_SharedCalendarContainer" style="display:none;">
-
-	</div><input id="ctl00_ContentPlaceHolder1_grdOrders2_ClientState" name="ctl00_ContentPlaceHolder1_grdOrders2_ClientState" type="hidden">	</div>
-	
+			</tr>
+		</table>
+	</div>
+                        </div>
                     
 </div>
                 </div>
             </div>
             <div id="ctl00_ContentPlaceHolder1_divData">
             </div>
-            <div id="adobeNote">
-                <hr>
-                <p style="font-size: 12px; font-family: Tahoma, Arial, sans-serif;">
-                    To view or print PDF files you must have the Adobe Acrobat® reader. This software
-                    may be obtained without charge from Adobe. <a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank">Download the reader from the Adobe Web site</a>
-                </p>
-            </div>
         </div>
     </div>
 
@@ -630,17 +538,15 @@
     
     
 
-                
-
-</form>
+                </form>
             </div>
         </div>
     </div>
-    <footer class="footer no-print">
+  <footer class="footer no-print">
         <div class="page">
             <div class="container-fluid">
                 <div class="row-fluid">
-                    <div class="headpad">
+                   <div class="headpad">
                         <div class="span1">
                             <a href="https://www.txcourts.gov/">
                             <img src="img/brand/tjb-seal-144.png" id="ctl00_seal" alt="Texas Judicial Branch home page">
@@ -673,5 +579,36 @@
     </footer>
 
     <!-- like it or not!!!!! -- tidc.js has the main navigation event handlers! --->
-    </body>
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/tidc.js"></script>
+    <script type="text/javascript" src="https://www.txcourts.gov/Scripts/widgets-ck.js"></script>
+    <script type="text/javascript">
+        $(".panel-heading").click(function () {
+            var self = $(this),
+                arrow = $("i", self);
+
+            if (arrow.is(":visible")) {
+                var sibling = self.next(".nav"),
+                    panel = self.parent();
+                if (sibling.is(":visible")) {
+                    arrow.attr('class', 'icon-caret-right pull-right');
+                    panel.addClass('panel-phone');
+                } else {
+                    arrow.attr('class', 'icon-caret-down pull-right');
+                    panel.removeClass('panel-phone');
+                }
+                sibling.toggle();
+            }
+        });
+    </script>
+
+    <script>
+        var _gaq = [['_setAccount', 'UA-XXXXX-X'], ['_trackPageview']];
+        (function (d, t) {
+            var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            g.src = '//www.google-analytics.com/ga.js';
+            s.parentNode.insertBefore(g, s)
+        }(document, 'script'));
+    </script>
+
+</body>
 </html>
