@@ -37,7 +37,8 @@ Changes:
 - Add models for California appellate courts docket data
 
 Fixes:
--
+- `lactapp_1` `extract_from_text` finds the date and the case name in more
+  documents, and drops OCR noise from the case name.
 
 ## 4.0.9 - 2026-12-16
 

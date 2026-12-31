@@ -50,20 +50,37 @@ class Site(OpinionSiteLinear):
         r"|\bRecord\s+Vol"
     )
     archive_opinion_regex = re.compile(r"Decision\s+Appeal")
-    # The decision date is stamped next to "Judgment Rendered:", and the
-    # OCR reads it like "NOV O 1 2017", "_S_E_P_l_5_2_01_7_" or "1JAN 2 3 2018"
+    # The date is stamped next to "Judgment Rendered:", or on the line below
+    # or above it. The OCR reads it like "NOV O 1 2017" or "1JAN 2 3 2018"
     judgment_regex = re.compile(
-        r"(?:Judgmen\s?t\s+Rendered|Date\s+of\s+Judgment)(?P<stamp>[^\n]*)",
-        re.I,
+        r"^(?P<above>.*)\s*\n.*?(?:Rendered|Date\s+\w+\s*Judgment)"
+        r"(?P<stamp>.*)\s*(?P<below>.*)",
+        re.I | re.M,
     )
     stamp_regex = re.compile(
         r"(?P<month>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*?"
-        r"(?P<day>[\dOoIl]{1,2}?)(?P<year>20[\dOoIl]{2})(?![\dOoIl])",
+        r"(?P<day>[\dOoIl]{2})(?P<year>20[\dOoIl]{2})(?![\dOoIl])",
         re.I,
     )
-    docket_regex = re.compile(r"\b(?P<year>20\d{2})\s?[A-Z]{2}\s?\d{4}\b")
+    docket_regex = re.compile(
+        r"\b20\d{2}\s?[A-Z]{2}\s?\d{4}(?:\s?R\d?)?\b", re.I
+    )
+    # Consolidated cases have a caption for each docket number
+    consolidated_regex = re.compile(
+        r"(?:\bAND\b|\bNO\.|\bNUMBER\b|[\s-])*"
+        rf"(?:\bCONSOLIDATED\s+WITH\b|\bC/ ?W\b|{docket_regex.pattern})",
+        re.I,
+    )
+    # Columns of the layout are 3 or more spaces apart
+    segment_regex = re.compile(r"\S+(?: {1,2}\S+)*")
     # Captions with characters out of this set have OCR noise
-    clean_name_regex = re.compile(r"[A-Z0-9 .,'&()/#:;-]{5,400}", re.I)
+    clean_name_regex = re.compile(r"[A-Z0-9][A-Z0-9 .,'&()/#:;-]{4,399}", re.I)
+    # A caption without these words lost a line, or is OCR noise
+    name_structure_regex = re.compile(
+        r"\S V(?:ERSU)?S\.? \S|^IN RE\b"
+        r"|\b(?:SUCCESSIONS?|INTEREST|MATTER|INTERDICTION) OF ",
+        re.I,
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -227,14 +244,20 @@ class Site(OpinionSiteLinear):
         :return: a dictionary in the shape of Courtlistener's models
         """
         first_page = scraped_text[:3000]
-        judgment = self.judgment_regex.search(first_page)
-        docket = self.docket_regex.search(first_page)
-        if not judgment or not docket:
+        label = self.judgment_regex.search(first_page)
+        if not label:
+            return {}
+        docket = self.docket_regex.search(first_page, 0, label.start("stamp"))
+        if not docket:
             return {}
 
-        stamp = re.sub(r"[^A-Za-z0-9]", "", judgment.group("stamp"))
-        match = self.stamp_regex.search(stamp)
-        if not match:
+        for line in ("stamp", "below", "above"):
+            stamp = re.sub(r"[^A-Za-z0-9]", "", label.group(line))
+            match = self.stamp_regex.search(stamp)
+            # A longer line is a sentence of the opinion, not a stamp
+            if match and len(stamp) < 20:
+                break
+        else:
             return {}
 
         digits = match.group("day") + " " + match.group("year")
@@ -247,7 +270,7 @@ class Site(OpinionSiteLinear):
             return {}
 
         # Protects against a misread year
-        if not 0 <= date_filed.year - int(docket.group("year")) <= 3:
+        if not 0 <= date_filed.year - int(docket.group()[:4]) <= 3:
             return {}
 
         result: ExtractedMetaData = {
@@ -257,14 +280,60 @@ class Site(OpinionSiteLinear):
             }
         }
 
-        name = re.sub(
-            r"\s+", " ", first_page[docket.end() : judgment.start()]
-        ).strip()
-        if self.clean_name_regex.fullmatch(name) and not re.search(
-            r"^VERSUS|VERSUS$", name
-        ):
-            name = re.sub(r" Versus ", " v. ", titlecase(name.upper()))
+        caption_end = (
+            label.start(line) if line == "above" else label.end("above")
+        )
+        if name := self.get_name_from_caption(first_page, docket, caption_end):
             result["OpinionCluster"]["case_name"] = name
             result["Docket"] = {"case_name": name}
 
         return result
+
+    def get_name_from_caption(
+        self, first_page: str, docket: re.Match[str], caption_end: int
+    ) -> str:
+        """Get the case name from the caption under the docket number
+
+        Only the text in the columns of the docket number is used, because
+        the margins have OCR noise from signatures and stamps
+
+        :param first_page: the first page of the document
+        :param docket: the match of the docket number
+        :param caption_end: the index of `first_page` where the caption ends
+        :return: the case name, or an empty string if it is not reliable
+        """
+        line_start = first_page.rfind("\n", 0, docket.start()) + 1
+        docket_end = docket.end() - line_start
+        lines = first_page[line_start:caption_end].split("\n")
+        number = next(
+            (
+                segment
+                for segment in self.segment_regex.finditer(lines[0])
+                if segment.end() >= docket_end
+            ),
+            None,
+        )
+        # Without a layout the noise can't be told apart from the caption
+        if not number or number.start() == 0:
+            return ""
+
+        # The caption starts after the docket number
+        lines[0] = " " * docket_end + lines[0][docket_end:]
+        caption = []
+        for caption_line in lines:
+            for segment in self.segment_regex.finditer(caption_line):
+                # Text at the right can be a displaced part of the caption
+                if segment.start() >= number.end():
+                    return ""
+                # Text at the left is noise of the margin
+                if segment.end() > number.start():
+                    caption.append(" ".join(segment.group().split()))
+
+        names = self.consolidated_regex.split(" ".join(caption))
+        name = next(filter(None, names), "").strip()
+        if not self.clean_name_regex.fullmatch(
+            name
+        ) or not self.name_structure_regex.search(name):
+            return ""
+
+        return re.sub(r" (?:Versus|vs\.) ", " v. ", titlecase(name.upper()))

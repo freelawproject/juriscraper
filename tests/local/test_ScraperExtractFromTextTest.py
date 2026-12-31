@@ -1259,6 +1259,94 @@ class ScraperExtractFromText(unittest.TestCase):
                 "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\nNO. 2016 CA 1530\nCONNIE B. VILLENUVE\nVERSUS\nMICHAEL EUGENE CASH AND BRENDA SUE CASH\nJudgment Rendered:   ,SEP 2 1 2011\n",
                 {},
             ),
+            (
+                # stamp below its label, and noise in the left margin
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2022%20KA%200520%20Decision%20Appeal.pdf
+                "                        NOT DESIGNATED FOR PUBLICATION\n                                  STATE OF LOUISIANA\n                                    COURT OF APPEAL\n                                      FIRST CIRCUIT\n                                  NUMBER 2022 KA 0520\n                                  STATE OF LOUISIANA\n       IV                                 VERSUS\n       AQ(                          MARKELL WOODS\nL --\n       A                                            Judgment Rendered:\n                                                                           DEC 2 2 2022\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2022-12-22",
+                        "date_filed_is_approximate": False,
+                        "case_name": "State of Louisiana v. Markell Woods",
+                    },
+                    "Docket": {
+                        "case_name": "State of Louisiana v. Markell Woods"
+                    },
+                },
+            ),
+            (
+                # stamp above its label
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2023%20CA%201318%20Decision%20Appeal.pdf
+                "                              STATE OF LOUISIANA\n                                COURT OF APPEAL\n                                 FIRST CIRCUIT\n                                DOCKET NUMBER\n                                  2023 CA 1318\n                                  RANDY PEREZ\n                                    VERSUS\n                           LOUISIANA DEPARTMENT OF\n                         PUBLIC SAFETY AND CORRECTIONS\n                                                                   JUL 1 7 2024\n                                          Judgment Rendered: _____ _\n                              ON APPEAL FROM THE\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2024-07-17",
+                        "date_filed_is_approximate": False,
+                        "case_name": "Randy Perez v. Louisiana Department of Public Safety and Corrections",
+                    },
+                    "Docket": {
+                        "case_name": "Randy Perez v. Louisiana Department of Public Safety and Corrections"
+                    },
+                },
+            ),
+            (
+                # consolidated cases: the first caption is used
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2022%20CA%200814%20Decision%20Appeal.pdf
+                "                            STATE OF LOUISIANA\n                             COURT OF APPEAL\n                                FIRST CIRCUIT\n     r-                        NO. 2022 CA 0814\nA/                   DARNELLE BORDELON ARCENEAUX\n                                    VERSUS\n                        BRYAN DAVID ARCENEAUX\n                            CONSOLIDATED WITH\n                               NO. 2022 CA 0815\n                     DARNELLE BORDELON ARCENEAUX\n                                    VERSUS\n                        BRYAN DAVID ARCENEAUX\n                               Judgment Rendered.     APR 0 3 2023\n                               Appealed from the\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2023-04-03",
+                        "date_filed_is_approximate": False,
+                        "case_name": "Darnelle Bordelon Arceneaux v. Bryan David Arceneaux",
+                    },
+                    "Docket": {
+                        "case_name": "Darnelle Bordelon Arceneaux v. Bryan David Arceneaux"
+                    },
+                },
+            ),
+            (
+                # "Decision Rendered" label
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2020%20KA%200187%20Decision%20Appeal.pdf
+                "                       NOT DESIGNATED FOR PUBLICATION\n                          STATE OF LOUISIANA\n                           COURT OF APPEAL\n                               FIRST CIRCUIT\n                               2020 KA 0187\n                          STATE OF LOUISIANA\n                                  VERSUS\n                          KEITH A. TROSCLAIR\n                                              Decision Rendered:\n                                                                   DEC 2 12020\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2020-12-21",
+                        "date_filed_is_approximate": False,
+                        "case_name": "State of Louisiana v. Keith A. Trosclair",
+                    },
+                    "Docket": {
+                        "case_name": "State of Louisiana v. Keith A. Trosclair"
+                    },
+                },
+            ),
+            (
+                # text with no layout: only the date is returned
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2023%20CA%201209%20Decision%20Appeal.pdf
+                "STATE OF LOUISIANA\nCOURT OF APPEAL\nFIRST CIRCUIT\nNO. 2023 CA 1209\nTHEOPHOLIA THOMAS\nVERSUS\nA BNSF RAILWAY COMPANY\n“ < Judgment Rendered: AUG 06 2024\nAy OK OK Kk\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2024-08-06",
+                        "date_filed_is_approximate": False,
+                    }
+                },
+            ),
+            (
+                # displaced text at the right: only the date is returned
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2018%20CA%201240%20Decision%20Appeal.pdf
+                "                                    STATE OF LOUISIANA\n                                     COURT OF APPEAL\n                                          FIRST CIRCUIT\n                                           2018 CA 1240\n                        MARK W. JACK, SR. AND CATINA JACK\n                                               VERSUS\n     SUCCESSIONS OF WILBERT ALBERT AND VICTORIA 1.                             ALBERT\n                                                                           i\n                                                    Judgment rendered SEP 0 4 2019\n                                          On Appeal from the\n",
+                {
+                    "OpinionCluster": {
+                        "date_filed": "2019-09-04",
+                        "date_filed_is_approximate": False,
+                    }
+                },
+            ),
+            (
+                # the OCR lost a day digit: nothing is returned
+                # https://www.la-fcca.org/opiniongrid/opinionpdf/2019%20KA%200614%20Decision%20Appeal.pdf
+                "                            STATE OF LOUISIANA\n                              COURT OF APPEAL\n                               FIRST CIRCUIT\n                               NO. 2019 KA 0614\n                            STATE OF LOUISIANA\n                                   VERSUS\n i\n                      CHRISTOPHER NICHOLLS EASON\n                                         Judgment Rendered:   DEC '   7 2019\n                      Appealed from the 21\" District Court\n",
+                {},
+            ),
         ],
         "juriscraper.opinions.united_states.state.lactapp_2": [
             (
