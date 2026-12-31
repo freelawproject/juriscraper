@@ -37,7 +37,10 @@ Changes:
 - Add models for California appellate courts docket data
 
 Fixes:
--
+- Fix the `superctguam` scraper, which read every row of the Superior Court
+  of Guam's decisions page wrongly since the site's August 2026 redesign. It
+  reads both the new and the old row layout, and logs an error for a row with
+  no docket or case name (#2509)
 
 ## 4.0.9 - 2026-12-16
 
