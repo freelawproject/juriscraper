@@ -26,6 +26,12 @@ class Site(ClusterSite):
     judge_key = "AuthorCode"
     regional_cite_regex = re.compile(r"\d{1,3} A\.3d \d+")
     post_type_key = "PostingTypeId"
+    lead_post_types = (
+        "Majority Opinion",
+        "Opinion Announcing the Judgment of the Court",
+        "Opinion",
+        "Memorandum",
+    )
 
     def __init__(self, *args, **kwargs):
         """About postTypes values in self.params
@@ -105,7 +111,10 @@ class Site(ClusterSite):
                         if author_str not in parsed_cluster["judge"]:
                             parsed_cluster["judge"] += f"; {author_str}"
 
-                if opinion_type == OpinionType.UNANIMOUS:
+                if opinion_type == OpinionType.UNANIMOUS or post_type in (
+                    "Opinion Per Curiam",
+                    "Per Curiam Order",
+                ):
                     per_curiam = True
                     author_str = ""
 
@@ -198,17 +207,22 @@ class Site(ClusterSite):
             type = OpinionType.CONCURRING_IN_PART_AND_DISSENTING_IN_PART
         elif post_type == "Complete Opinion":
             type = OpinionType.COMBINED
-        elif (
-            post_type
-            in [
-                "Majority Opinion",
-                "Opinion Announcing the Judgment of the Court",
-                "Opinion",
-                "Memorandum",
-            ]
-            or not is_single_opinion
-        ):
+        elif post_type in self.lead_post_types:
             type = OpinionType.MAJORITY
+        elif not is_single_opinion:
+            has_lead_posting = any(
+                posting.get("PostType", {}).get(self.post_type_key, "")
+                in self.lead_post_types
+                for posting in cluster["Postings"]
+            )
+            # If this case already has a lead opinion (for example, an early
+            # Per Curiam Order followed later by a Majority Opinion), mark the
+            # extra posting as an addendum instead of a second lead opinion.
+            type = (
+                OpinionType.ADDENDUM
+                if has_lead_posting
+                else OpinionType.MAJORITY
+            )
         else:
             # default value in CL
             type = OpinionType.COMBINED
