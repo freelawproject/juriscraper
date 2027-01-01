@@ -1,6 +1,7 @@
 import pathlib
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from typing import Never, final
 
 from lxml import html
@@ -337,7 +338,7 @@ class SCOTUSDocketReportHTML(SCOTUSDocketReportBase):
                 # Normalize party_name
                 party_name = ""
                 if data_div is not None:
-                    party_name_raw = data_div.xpath(
+                    party_name_raw: Iterable[str] = data_div.xpath(
                         ".//span[contains(@class,'partyname')]/text()"
                     )
                     party_name = (
@@ -373,13 +374,10 @@ class SCOTUSDocketReportHTML(SCOTUSDocketReportBase):
             if tr.xpath(
                 "./td[contains(concat(' ', normalize-space(@class), ' '), ' ContactSubHeader ')]"
             ):
-                header_text = clean_whitespace(
-                    "".join(
-                        tr.xpath(
-                            ".//span[contains(@class,'tableheadertext')]/text()"
-                        )
-                    )
+                tr_texts: Iterable[str] = tr.xpath(
+                    ".//span[contains(@class,'tableheadertext')]/text()"
                 )
+                header_text = clean_whitespace("".join(tr_texts))
                 current_type = map_contacts_header_to_type(header_text)
                 continue
 
@@ -637,7 +635,7 @@ class SCOTUSDocketReportHTML(SCOTUSDocketReportBase):
         ).strip()
 
 
-def _main():
+def _main() -> None:
     """Parse a local HTML file and pretty-print normalized data.
 
     :return: None

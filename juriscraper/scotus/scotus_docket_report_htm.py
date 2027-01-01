@@ -1,6 +1,7 @@
 import pathlib
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import date
 from enum import Enum
 from typing import Never, TypedDict, final
@@ -447,9 +448,8 @@ class SCOTUSDocketReportHTM(SCOTUSDocketReportBase):
             # Match table header e.g: "Attorneys for Petitioner:"
             # New format wraps in <B>; old format uses plain text.
             first_td_text = clean_whitespace(tds[0].text_content())
-            header_text = clean_whitespace(
-                "".join(tr.xpath("./td[1]//b/text()"))
-            )
+            td_b_texts: Iterable[str] = tr.xpath("./td[1]//b/text()")
+            header_text = clean_whitespace("".join(td_b_texts))
             if not header_text and re.match(
                 r"Attorneys for \w+", first_td_text
             ):
@@ -578,7 +578,7 @@ class SCOTUSDocketReportHTM(SCOTUSDocketReportBase):
         )
 
 
-def _main():
+def _main() -> None:
     """Parse a local HTML file and pretty-print normalized data.
 
     :return: None
