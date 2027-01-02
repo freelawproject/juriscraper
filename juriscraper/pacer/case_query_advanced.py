@@ -178,7 +178,7 @@ class CaseQueryAdvancedBankruptcy(BaseCaseQueryAdvanced):
         last_entry_from: date | None = None,
         last_entry_to: date | None = None,
         natures_of_suit: object = "",  # TODO: This is unused and could be removed.
-    ):
+    ) -> None:
         """Use a bankruptcy court's PACER query function to look up cases
 
         At the top of every district PACER court, there's a button that says,
@@ -272,7 +272,7 @@ class CaseQueryAdvancedDistrict(BaseCaseQueryAdvanced):
     def __init__(self):
         raise NotImplementedError("This object is a stub.")
 
-    async def query(self, *args, **kwargs):
+    async def query(self, *args, **kwargs) -> None:
         raise NotImplementedError("This object is a stub")
 
 

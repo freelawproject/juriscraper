@@ -18,10 +18,23 @@ Features:
 -
 
 Changes:
+-
+
+Fixes:
+-
+
+## 4.0.10 - 2026-12-30
+
+Features:
+-
+
+Changes:
 - Remove the old `contributor_license_agreement.txt` form, which told
   contributors to sign it and email a PDF. The CLA is signed online through
   CLA Assistant, as `CONTRIBUTING.md` describes.
 - `DownloadConfirmationPage.data()` return value is structured; failure cases yield a `dict[Never, Never]`.
+- Update the type of the `court` parameter of `BaseStateScraper.backfill()` from `list` to `Sequence`.
+- Add models for California appellate courts docket data
 
 Fixes:
 -

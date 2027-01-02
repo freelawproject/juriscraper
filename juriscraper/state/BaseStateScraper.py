@@ -201,7 +201,7 @@ class BaseStateScraper(ABC):
     @abstractmethod
     def backfill(
         self,
-        courts: list[str],
+        courts: Sequence[str],
         date_range: tuple[date, date],
     ) -> AsyncGenerator[HasCaseUrl, None]:
         """Backfill dockets for multiple courts over a date range.

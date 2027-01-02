@@ -17,7 +17,8 @@ Court has started publishing something new.
 """
 
 from dataclasses import dataclass
-from enum import StrEnum
+
+from juriscraper.state.common_models import CourtVocabulary
 
 __all__ = [
     "COURT_GENERATED_DOCTYPES",
@@ -34,31 +35,6 @@ __all__ = [
     "classify_issue",
     "filing_type_from_value",
 ]
-
-
-class CourtVocabulary(StrEnum):
-    """Base for the vocabularies below.
-
-    A member is the string Court-PASS prints, so it compares and serializes as
-    that string, and carries two more things: ``code``, a small integer that is
-    part of the published vocabulary and never changes or gets reused, and
-    ``label``, its display form.
-
-    Codes 0 and 999 are reserved and never belong to a member, so that a
-    consumer storing codes has a value for "the Court stated nothing" and one
-    for "the Court stated something this vocabulary does not cover" -- the two
-    cases these enums express as ``None``.
-    """
-
-    code: int
-    label: str
-
-    def __new__(cls, value: str, code: int, label: str) -> "CourtVocabulary":
-        member = str.__new__(cls, value)
-        member._value_ = value
-        member.code = code
-        member.label = label
-        return member
 
 
 class FilingType(CourtVocabulary):

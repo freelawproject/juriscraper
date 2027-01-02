@@ -102,7 +102,7 @@ class AppellateDocketReport(BaseDocketReport, BaseReport):
         date_start: datetime.date | None = None,
         date_end: datetime.date | None = None,
         output_format: Literal["html", "xml"] = "html",
-    ):
+    ) -> None:
         """
         Query PACER to get a docket report.
 
